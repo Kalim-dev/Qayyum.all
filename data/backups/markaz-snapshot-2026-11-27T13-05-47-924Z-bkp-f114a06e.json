@@ -1,0 +1,2508 @@
+{
+  "version": 2,
+  "settings": {
+    "brandName": "Markaz Group OS",
+    "brandTagline": "Executive Multi-Business Command",
+    "logoDataUrl": "",
+    "primaryAccent": "emerald",
+    "currencyLabel": "PKR",
+    "taxRatePct": 0,
+    "approvalThresholdPkr": 50000,
+    "defaultLanguage": "en",
+    "defaultHijriCalendar": false,
+    "invoiceFooterNote": "Thank you for doing business with Markaz Group. System-verified digital voucher.",
+    "allowOverlappingCncSessions": false,
+    "categories": [
+      {
+        "id": "cat-1",
+        "scope": "Expense",
+        "name": "Office & Utilities",
+        "active": true
+      },
+      {
+        "id": "cat-2",
+        "scope": "Expense",
+        "name": "Ad Spend",
+        "active": true
+      },
+      {
+        "id": "cat-3",
+        "scope": "Expense",
+        "name": "Factory Maintenance",
+        "active": true
+      },
+      {
+        "id": "cat-4",
+        "scope": "Expense",
+        "name": "Fuel & Logistics",
+        "active": true
+      },
+      {
+        "id": "cat-5",
+        "scope": "Expense",
+        "name": "Raw Material Purchase",
+        "active": true
+      },
+      {
+        "id": "cat-6",
+        "scope": "Income",
+        "name": "Consultancy & Commission",
+        "active": true
+      },
+      {
+        "id": "cat-7",
+        "scope": "Income",
+        "name": "Scrap & Offcut Sale",
+        "active": true
+      },
+      {
+        "id": "cat-8",
+        "scope": "Income",
+        "name": "Rental / Service Fee",
+        "active": true
+      },
+      {
+        "id": "cat-9",
+        "scope": "Bag Product",
+        "name": "Retail Shopping Bag",
+        "active": true
+      },
+      {
+        "id": "cat-10",
+        "scope": "Bag Product",
+        "name": "Boutique Gift Bag",
+        "active": true
+      },
+      {
+        "id": "cat-11",
+        "scope": "Inventory",
+        "name": "Finished Bags Stock",
+        "active": true
+      },
+      {
+        "id": "cat-12",
+        "scope": "Inventory",
+        "name": "Finished Doors & Frames",
+        "active": true
+      },
+      {
+        "id": "cat-13",
+        "scope": "Carpenter Design",
+        "name": "Luxury Solid Doors",
+        "active": true
+      }
+    ]
+  },
+  "cms": {
+    "heroKicker": "FOUR INTEGRATED ENTERPRISES · LAHORE & ISLAMABAD",
+    "heroTitle": "Real Estate, Custom Packaging & Architectural Timber Under One Roof.",
+    "heroSubtitle": "From verified housing society allotments and targeted investor campaigns to precision retail bag manufacturing with reusable layout blueprints and 5-axis CNC carpentry.",
+    "heroPrimaryCtaLabel": "Request Business Quote",
+    "heroSecondaryCtaLabel": "Explore Divisions",
+    "heroImageUrl": "/src/assets/images/marketing_group_hero_1795364748777.jpg",
+    "aboutHeadline": "Built on Accountability, Blueprint Continuity & Direct Delivery",
+    "aboutSummary": "Markaz Group operates four specialized divisions connected through a unified executive platform. Every booking, digital campaign, packaging print blueprint, and CNC millwork schedule runs with full client traceability and scheduled delivery milestones.",
+    "showDivisions": true,
+    "showShowcase": true,
+    "showTestimonials": true,
+    "showLiveInventoryStats": true,
+    "inquiriesEnabled": true,
+    "contactPhone": "+92-42-35761900",
+    "contactWhatsApp": "+92-300-8451200",
+    "contactEmail": "desk@markazgroup.pk",
+    "officeAddress": "Suite 402, Gulberg Heights Commercial, Main Boulevard Gulberg III, Lahore",
+    "businessHours": "Monday – Saturday · 9:30 AM to 7:00 PM PKT",
+    "footerNote": "Markaz Group Enterprises · Real Estate, Property Marketing, Packaging & Architectural Joinery.",
+    "metrics": [
+      {
+        "id": "met-1",
+        "value": "4 Units",
+        "label": "Operating Divisions",
+        "detail": "Dealership, CRM Marketing, Bag Factory & CNC Carpenter JV"
+      },
+      {
+        "id": "met-2",
+        "value": "100%",
+        "label": "Reusable Print Blueprints",
+        "detail": "First-time bag layout designs archived for zero-setup repeat runs"
+      },
+      {
+        "id": "met-3",
+        "value": "91.4%",
+        "label": "CNC Timber Utilization",
+        "detail": "5-axis nested DXF sheet routing with 12-month workmanship warranty"
+      },
+      {
+        "id": "met-4",
+        "value": "3 Cities",
+        "label": "Active Delivery Corridor",
+        "detail": "Lahore, Islamabad/Rawalpindi & Faisalabad commercial clients"
+      }
+    ],
+    "divisions": [
+      {
+        "id": "div-re",
+        "businessUnitId": "unit-re",
+        "numberLabel": "01",
+        "title": "Real Estate Dealership",
+        "subtitle": "Verified Societies & Commercial Allotments",
+        "summary": "Direct residential plots, commercial boulevards, and flexible installment schedules across NOC-approved housing developments in Lahore and Islamabad.",
+        "highlights": [
+          "DHA Phase 9 Prism, Bahria Phase 8 Extension & Capital Smart City",
+          "Transparent down payment receipts & digital installment ledgers",
+          "Dedicated legal transfer & possession coordination"
+        ],
+        "imageUrl": "/src/assets/images/division_real_estate_1795364750314.jpg",
+        "ctaLabel": "Inquire About Plots",
+        "visible": true
+      },
+      {
+        "id": "div-mkt",
+        "businessUnitId": "unit-mkt",
+        "numberLabel": "02",
+        "title": "Property Marketing & CRM",
+        "subtitle": "Developer Campaigns & Overseas Investor Desk",
+        "summary": "Targeted digital acquisition, Meta/Google performance funnels, and WhatsApp investor briefings tailored for housing projects and retail launches.",
+        "highlights": [
+          "High-intent domestic & overseas buyer qualification",
+          "Tracked campaign ROI from ad click through site visit & booking",
+          "Structured follow-up cadence for developer inventory clearance"
+        ],
+        "imageUrl": "/src/assets/images/marketing_group_hero_1795364748777.jpg",
+        "ctaLabel": "Book Campaign Consultation",
+        "visible": true
+      },
+      {
+        "id": "div-bag",
+        "businessUnitId": "unit-bag",
+        "numberLabel": "03",
+        "title": "Shopping Bag Factory",
+        "subtitle": "Custom Print & Reusable Customer Blueprints",
+        "summary": "High-volume Virgin Kraft paper and ultrasonic Non-Woven shopping bags. First-time buyers receive a dedicated plate & layout blueprint reused automatically on every reorder.",
+        "highlights": [
+          "80–210 GSM Non-Woven, Kraft Paper, Matte Ivory & Foil Stamping",
+          "Saved plate code & gusset blueprint eliminates repeat setup delays",
+          "MOQ starting from 3,000 units with nationwide dispatch"
+        ],
+        "imageUrl": "/src/assets/images/division_bag_factory_1795364750474.jpg",
+        "ctaLabel": "Design First Bag Blueprint",
+        "visible": true
+      },
+      {
+        "id": "div-carp",
+        "businessUnitId": "unit-carp",
+        "numberLabel": "04",
+        "title": "Carpenter & CNC Joinery",
+        "subtitle": "50% JV Architectural Doors, Windows & Millwork",
+        "summary": "Precision 5-axis CNC timber routing, solid seasoned ash doors, uPVC thermal casement windows, and custom wardrobe joinery for residences and plazas.",
+        "highlights": [
+          "CAD/DXF & G-code machining from architectural measurements",
+          "On-site survey, crew installation & 12-month hardware warranty",
+          "Bulk plaza contracts and custom villa door packages"
+        ],
+        "imageUrl": "/src/assets/images/division_carpenter_cnc_1795364751544.jpg",
+        "ctaLabel": "Schedule Site Measurement",
+        "visible": true
+      }
+    ],
+    "showcaseItems": [
+      {
+        "id": "shw-1",
+        "division": "Real Estate",
+        "title": "10 Marla Residential Boulevard Plot — DHA Phase 9 Prism",
+        "specSummary": "Block J · Corner / Park Corridor · 25% Down Payment + 12 Monthly Installments",
+        "priceLabel": "PKR 12,000,000",
+        "imageUrl": "/src/assets/images/division_real_estate_1795364750314.jpg",
+        "featured": true,
+        "visible": true
+      },
+      {
+        "id": "shw-2",
+        "division": "Real Estate",
+        "title": "4 Marla Commercial Shop — Capital Smart City",
+        "specSummary": "Executive Block · Main Boulevard Frontage · High Footfall Retail Zoning",
+        "priceLabel": "PKR 24,500,000",
+        "imageUrl": "/src/assets/images/marketing_group_hero_1795364748777.jpg",
+        "featured": false,
+        "visible": true
+      },
+      {
+        "id": "shw-3",
+        "division": "Bag Factory",
+        "title": "Ultrasonic Loop Non-Woven Tote (80 GSM · Saved Blueprint)",
+        "specSummary": "14x18x4 in · 2-Color Metallic Print · Zero Re-Setup on Repeat Orders",
+        "priceLabel": "From PKR 38 / unit",
+        "imageUrl": "/src/assets/images/division_bag_factory_1795364750474.jpg",
+        "featured": true,
+        "visible": true
+      },
+      {
+        "id": "shw-4",
+        "division": "Bag Factory",
+        "title": "Virgin Kraft Paper Twisted-Handle Retail Bag (170 GSM)",
+        "specSummary": "10x12x4 in · Double-Sided Offset Print · Food, Herbal & Apparel Ready",
+        "priceLabel": "From PKR 52 / unit",
+        "imageUrl": "/src/assets/images/division_bag_factory_1795364750474.jpg",
+        "featured": false,
+        "visible": true
+      },
+      {
+        "id": "shw-5",
+        "division": "Carpenter CNC",
+        "title": "Geometric Mashrabiya Solid Ash Door (CNC Routed)",
+        "specSummary": "36x84 in · Seasoned Ash Wood · Matte Walnut Polish · Installed w/ 12m Warranty",
+        "priceLabel": "PKR 3,200 / sq.ft",
+        "imageUrl": "/src/assets/images/division_carpenter_cnc_1795364751544.jpg",
+        "featured": true,
+        "visible": true
+      },
+      {
+        "id": "shw-6",
+        "division": "Property Marketing",
+        "title": "Full-Funnel Housing Society Lead Engine",
+        "specSummary": "Meta + Google Performance Ads · WhatsApp Auto-Follow-up · Live Conversion Tracking",
+        "priceLabel": "Custom Retainer",
+        "imageUrl": "/src/assets/images/marketing_group_hero_1795364748777.jpg",
+        "featured": false,
+        "visible": true
+      }
+    ],
+    "testimonials": [
+      {
+        "id": "tst-1",
+        "quote": "Our supermarket chain reorders 25,000 non-woven bags every quarter using our archived blueprint code. Color, gusset strength, and delivery schedule never vary.",
+        "authorName": "Tariq Shafiq",
+        "authorTitle": "Head of Retail Procurement",
+        "companyOrCity": "Lahore Supermart Network",
+        "visible": true
+      },
+      {
+        "id": "tst-2",
+        "quote": "Every DHA allotment transfer and installment receipt was shared transparently from booking day through possession.",
+        "authorName": "Brig (R) Tahir Mehmood",
+        "authorTitle": "Commercial Property Investor",
+        "companyOrCity": "Islamabad",
+        "visible": true
+      },
+      {
+        "id": "tst-3",
+        "quote": "The CNC ash doors and walnut polish matched our architectural elevations millimeter for millimeter across 14 apartments.",
+        "authorName": "Ar. Hamza Siddiqui",
+        "authorTitle": "Principal Architect",
+        "companyOrCity": "DHA Phase 6, Lahore",
+        "visible": true
+      }
+    ]
+  },
+  "websiteInquiries": [
+    {
+      "id": "inq-1",
+      "name": "Ayesha Kiani",
+      "phone": "+92-321-5519820",
+      "email": "procurement@kianibakery.pk",
+      "division": "Bag Factory",
+      "subject": "First-Time Kraft Bag Blueprint (10,000 Pcs)",
+      "message": "Need 170 GSM kraft paper carry bags with twisted handles for our Gulberg flagship branch.",
+      "status": "Contacted",
+      "linkedLeadId": "ld-2",
+      "createdAt": "2026-11-20"
+    },
+    {
+      "id": "inq-2",
+      "name": "Farhan Masood",
+      "phone": "+92-300-9142288",
+      "email": "f.masood@gmail.com",
+      "division": "Real Estate",
+      "subject": "10 Marla Plot Inquiry — DHA Phase 9",
+      "message": "Interested in installment payment plan options for a corner or park-facing plot.",
+      "status": "New",
+      "createdAt": "2026-11-21"
+    }
+  ],
+  "ownerAuth": {
+    "claimed": false,
+    "passcodeHash": "[REDACTED]",
+    "claimedAt": null
+  },
+  "businessUnits": [
+    {
+      "id": "unit-re",
+      "code": "RE-01",
+      "name": "Real Estate Dealership",
+      "nameUr": "رئیل اسٹیٹ ڈیلرشپ",
+      "type": "real_estate",
+      "ownershipPercent": 100,
+      "health": "attention",
+      "healthReason": "3 overdue client installments (30–60 days)",
+      "cashInHand": 1850000,
+      "bankBalance": 14200000,
+      "monthlyTarget": 45000000,
+      "active": true
+    },
+    {
+      "id": "unit-mkt",
+      "code": "MK-02",
+      "name": "Property Marketing & CRM",
+      "nameUr": "پراپرٹی مارکیٹنگ",
+      "type": "marketing",
+      "ownershipPercent": 100,
+      "health": "nominal",
+      "healthReason": "Lead conversion at 14.2%, 38 active follow-ups",
+      "cashInHand": 320000,
+      "bankBalance": 2450000,
+      "monthlyTarget": 1500000,
+      "active": true
+    },
+    {
+      "id": "unit-bag",
+      "code": "BF-03",
+      "name": "Shopping Bag Factory",
+      "nameUr": "شاپنگ بیگ فیکٹری",
+      "type": "bag_factory",
+      "ownershipPercent": 100,
+      "health": "critical",
+      "healthReason": "2 raw materials below reorder level; 1 delayed batch",
+      "cashInHand": 640000,
+      "bankBalance": 5180000,
+      "monthlyTarget": 8500000,
+      "active": true
+    },
+    {
+      "id": "unit-carp",
+      "code": "CF-04",
+      "name": "Carpenter Factory (50% JV)",
+      "nameUr": "کارپینٹر فیکٹری (50% شراکت)",
+      "type": "carpenter",
+      "ownershipPercent": 50,
+      "partnerName": "Tariq Mahmood",
+      "health": "nominal",
+      "healthReason": "CNC Router #1 running 94% uptime; 50/50 books balanced",
+      "cashInHand": 490000,
+      "bankBalance": 6750000,
+      "monthlyTarget": 7000000,
+      "active": true
+    }
+  ],
+  "users": [
+    {
+      "id": "u-owner",
+      "name": "Kaleem Ullah (Owner)",
+      "email": "owner@markazgroup.pk",
+      "phone": "+92-300-8410001",
+      "role": "owner",
+      "businessUnitIds": [],
+      "active": true
+    },
+    {
+      "id": "u-mgr-re",
+      "name": "Salman Raza",
+      "email": "salman@markazgroup.pk",
+      "phone": "+92-321-4402190",
+      "role": "manager",
+      "businessUnitIds": [
+        "unit-re",
+        "unit-mkt"
+      ],
+      "active": true
+    },
+    {
+      "id": "u-agent-1",
+      "name": "Bilal Ahmed",
+      "email": "bilal@markazgroup.pk",
+      "phone": "+92-333-4198821",
+      "role": "agent",
+      "businessUnitIds": [
+        "unit-re",
+        "unit-mkt"
+      ],
+      "active": true
+    },
+    {
+      "id": "u-agent-2",
+      "name": "Usman Farooq",
+      "email": "usman@markazgroup.pk",
+      "phone": "+92-301-7721104",
+      "role": "agent",
+      "businessUnitIds": [
+        "unit-re",
+        "unit-mkt"
+      ],
+      "active": true
+    },
+    {
+      "id": "u-acc",
+      "name": "Faisal Nadeem",
+      "email": "accounts@markazgroup.pk",
+      "phone": "+92-300-9421800",
+      "role": "accountant",
+      "businessUnitIds": [],
+      "active": true
+    },
+    {
+      "id": "u-sup",
+      "name": "Imran Qureshi",
+      "email": "production@markazgroup.pk",
+      "phone": "+92-345-8109200",
+      "role": "supervisor",
+      "businessUnitIds": [
+        "unit-bag",
+        "unit-carp"
+      ],
+      "active": true
+    },
+    {
+      "id": "u-store",
+      "name": "Kamran Siddiq",
+      "email": "store@markazgroup.pk",
+      "phone": "+92-312-6021199",
+      "role": "storekeeper",
+      "businessUnitIds": [
+        "unit-bag",
+        "unit-carp"
+      ],
+      "active": true
+    },
+    {
+      "id": "u-partner",
+      "name": "Tariq Mahmood (50% Partner)",
+      "email": "tariq@carpenterjv.pk",
+      "phone": "+92-300-4119090",
+      "role": "partner",
+      "businessUnitIds": [
+        "unit-carp"
+      ],
+      "active": true
+    }
+  ],
+  "webauthnCredentials": [],
+  "sessions": [],
+  "societies": [
+    {
+      "id": "soc-1",
+      "businessUnitId": "unit-re",
+      "name": "Bahria Town Phase 8 Extension",
+      "location": "Rawalpindi / Islamabad",
+      "developer": "Bahria Town Pvt Ltd",
+      "nocStatus": "Approved",
+      "commissionRatePct": 4.5,
+      "blocks": [
+        "Sector A",
+        "Sector B",
+        "Overseas Block"
+      ],
+      "documents": [
+        {
+          "name": "Master Layout Map",
+          "version": "v3.2",
+          "updatedAt": "2026-09-12"
+        },
+        {
+          "name": "Dealer Agreement & Commission Slab",
+          "version": "v2.0",
+          "updatedAt": "2026-08-01"
+        }
+      ]
+    },
+    {
+      "id": "soc-2",
+      "businessUnitId": "unit-re",
+      "name": "DHA Phase 9 Prism",
+      "location": "Lahore",
+      "developer": "Defence Housing Authority",
+      "nocStatus": "Approved",
+      "commissionRatePct": 2.5,
+      "blocks": [
+        "Block J",
+        "Block K",
+        "Commercial Zone"
+      ],
+      "documents": [
+        {
+          "name": "Balloting Price List Q4",
+          "version": "v1.4",
+          "updatedAt": "2026-10-18"
+        }
+      ]
+    },
+    {
+      "id": "soc-3",
+      "businessUnitId": "unit-re",
+      "name": "Capital Smart City",
+      "location": "M-2 Motorway, Islamabad",
+      "developer": "FDHL & HRL",
+      "nocStatus": "Approved",
+      "commissionRatePct": 5,
+      "blocks": [
+        "Executive Block",
+        "Harmony Park"
+      ],
+      "documents": [
+        {
+          "name": "RDA NOC Approval Copy",
+          "version": "v1.0",
+          "updatedAt": "2026-06-15"
+        }
+      ]
+    }
+  ],
+  "plots": [
+    {
+      "id": "plt-1",
+      "businessUnitId": "unit-re",
+      "societyId": "soc-1",
+      "block": "Sector A",
+      "unitNumber": "Plot 14-A",
+      "itemType": "Plot",
+      "sizeLabel": "10 Marla",
+      "category": "Corner",
+      "price": 12500000,
+      "status": "Booked"
+    },
+    {
+      "id": "plt-2",
+      "businessUnitId": "unit-re",
+      "societyId": "soc-1",
+      "block": "Sector B",
+      "unitNumber": "Plot 88-B",
+      "itemType": "Plot",
+      "sizeLabel": "5 Marla",
+      "category": "Park Facing",
+      "price": 8500000,
+      "status": "Booked"
+    },
+    {
+      "id": "plt-3",
+      "businessUnitId": "unit-re",
+      "societyId": "soc-2",
+      "block": "Block J",
+      "unitNumber": "Plot 304-J",
+      "itemType": "Plot",
+      "sizeLabel": "1 Kanal",
+      "category": "Main Boulevard",
+      "price": 24500000,
+      "status": "Booked"
+    },
+    {
+      "id": "plt-4",
+      "businessUnitId": "unit-re",
+      "societyId": "soc-1",
+      "block": "Overseas Block",
+      "unitNumber": "Plot 212-OV",
+      "itemType": "Plot",
+      "sizeLabel": "10 Marla",
+      "category": "Park Facing",
+      "price": 13200000,
+      "status": "Available"
+    },
+    {
+      "id": "plt-5",
+      "businessUnitId": "unit-re",
+      "societyId": "soc-2",
+      "block": "Commercial Zone",
+      "unitNumber": "Shop C-19",
+      "itemType": "Commercial",
+      "sizeLabel": "4 Marla",
+      "category": "Main Boulevard",
+      "price": 34000000,
+      "status": "Available"
+    },
+    {
+      "id": "plt-6",
+      "businessUnitId": "unit-re",
+      "societyId": "soc-3",
+      "block": "Executive Block",
+      "unitNumber": "File CSC-908",
+      "itemType": "File",
+      "sizeLabel": "7 Marla",
+      "category": "General",
+      "price": 6800000,
+      "status": "Hold",
+      "holdExpiresAt": "2026-11-28"
+    },
+    {
+      "id": "plt-7",
+      "businessUnitId": "unit-re",
+      "societyId": "soc-3",
+      "block": "Harmony Park",
+      "unitNumber": "Apt H-402",
+      "itemType": "Apartment",
+      "sizeLabel": "1,450 Sq.ft",
+      "category": "Corner",
+      "price": 11800000,
+      "status": "Available"
+    }
+  ],
+  "clients": [
+    {
+      "id": "cli-1",
+      "businessUnitId": "unit-re",
+      "name": "Chaudhry Aslam Gujjar",
+      "cnic": "35202-4819201-3",
+      "phone": "+92-300-4881920",
+      "nomineeName": "Hamza Aslam",
+      "nomineeRelation": "Son",
+      "address": "House 42, Gulberg III, Lahore",
+      "assignedAgentId": "u-agent-1"
+    },
+    {
+      "id": "cli-2",
+      "businessUnitId": "unit-re",
+      "name": "Dr. Ayesha Siddiqui",
+      "cnic": "61101-7721902-4",
+      "phone": "+92-321-5519082",
+      "nomineeName": "Dr. Omar Siddiqui",
+      "nomineeRelation": "Spouse",
+      "address": "Sector F-10/3, Islamabad",
+      "assignedAgentId": "u-agent-2"
+    },
+    {
+      "id": "cli-3",
+      "businessUnitId": "unit-re",
+      "name": "Brig (R) Tahir Mehmood",
+      "cnic": "37405-9182019-1",
+      "phone": "+92-333-5112098",
+      "nomineeName": "Sana Tahir",
+      "nomineeRelation": "Daughter",
+      "address": "Askari 14, Rawalpindi",
+      "assignedAgentId": "u-agent-1"
+    }
+  ],
+  "customers": [
+    {
+      "id": "cus-1",
+      "businessUnitId": "unit-bag",
+      "name": "Al-Fatah Supermart",
+      "phone": "+92-300-8451200",
+      "email": "procurement@alfatah.pk",
+      "cnic": "35202-0001122-1",
+      "address": "Liberty Market, Gulberg III, Lahore",
+      "notes": "Repeat non-woven grocery bag account",
+      "createdAt": "2026-09-10",
+      "customerCode": "CUST-0001",
+      "creditBalance": 0
+    },
+    {
+      "id": "cus-2",
+      "businessUnitId": "unit-bag",
+      "name": "Saeed Ghani Herbal",
+      "phone": "+92-321-8401992",
+      "email": "supply@saeedghani.pk",
+      "cnic": "42101-0099112-3",
+      "address": "Shahrah-e-Quaid-e-Azam, Lahore",
+      "notes": "Kraft paper cosmetic bag account",
+      "createdAt": "2026-10-02",
+      "customerCode": "CUST-0002",
+      "creditBalance": 0
+    },
+    {
+      "id": "cus-3",
+      "businessUnitId": "unit-bag",
+      "name": "Khaadi Outlet Lahore",
+      "phone": "+92-300-4410912",
+      "email": "packaging@khaadi.pk",
+      "cnic": "35201-5521009-7",
+      "address": "Packages Mall, Walton Road, Lahore",
+      "notes": "Premium foil-stamped boutique bags",
+      "createdAt": "2026-11-12",
+      "customerCode": "CUST-0003",
+      "creditBalance": 0
+    },
+    {
+      "id": "cus-4",
+      "businessUnitId": "unit-carp",
+      "name": "Zainab Residency DHA Phase 6",
+      "phone": "+92-300-9918273",
+      "email": "projects@zainabresidency.pk",
+      "cnic": "35202-7744110-5",
+      "address": "Block H, DHA Phase 6, Lahore",
+      "notes": "Bulk CNC Mashrabiya doors contractor",
+      "createdAt": "2026-10-18",
+      "customerCode": "CUST-0004",
+      "creditBalance": 0
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "sup-1",
+      "businessUnitId": "unit-bag",
+      "name": "Faisalabad Polymers",
+      "contactPerson": "Haji Ashfaq",
+      "phone": "+92-300-8661204",
+      "category": "Non-Woven Rolls & PP",
+      "paymentTerms": "15 Days Credit",
+      "payableBalance": 140000,
+      "createdAt": "2026-08-15"
+    },
+    {
+      "id": "sup-2",
+      "businessUnitId": "unit-bag",
+      "name": "Century Paper Mills",
+      "contactPerson": "Kamran Tariq",
+      "phone": "+92-321-2201944",
+      "category": "Virgin Kraft Paper",
+      "paymentTerms": "30 Days Credit",
+      "payableBalance": 95000,
+      "createdAt": "2026-09-01"
+    },
+    {
+      "id": "sup-3",
+      "businessUnitId": "unit-bag",
+      "name": "Lahore Ink Works",
+      "contactPerson": "Sajid Mehmood",
+      "phone": "+92-333-4118902",
+      "category": "Flexo & Metallic Inks",
+      "paymentTerms": "Cash on Delivery",
+      "payableBalance": 0,
+      "createdAt": "2026-09-20"
+    },
+    {
+      "id": "sup-4",
+      "businessUnitId": "unit-carp",
+      "name": "Changa Manga Timber",
+      "contactPerson": "Mian Yousaf",
+      "phone": "+92-301-7721094",
+      "category": "Seasoned Ash & Oak Wood",
+      "paymentTerms": "15 Days Credit",
+      "payableBalance": 185000,
+      "createdAt": "2026-09-12"
+    },
+    {
+      "id": "sup-5",
+      "businessUnitId": "unit-carp",
+      "name": "ZRK Board Distributors",
+      "contactPerson": "Adeel Anwar",
+      "phone": "+92-345-5501928",
+      "category": "MDF & Veneer Sheets",
+      "paymentTerms": "7 Days Credit",
+      "payableBalance": 72000,
+      "createdAt": "2026-10-05"
+    }
+  ],
+  "inventoryItems": [
+    {
+      "id": "inv-1",
+      "businessUnitId": "unit-bag",
+      "sku": "FG-NW-1418",
+      "name": "Ready Stock Plain Non-Woven Bags (14x18 Loop)",
+      "category": "Finished Bags Stock",
+      "unit": "Pcs",
+      "stockQty": 4500,
+      "reorderLevel": 2000,
+      "unitCost": 26,
+      "salePrice": 38,
+      "updatedAt": "2026-11-20"
+    },
+    {
+      "id": "inv-2",
+      "businessUnitId": "unit-bag",
+      "sku": "FG-KRF-1012",
+      "name": "Standard Kraft Takeaway Bags (Unprinted)",
+      "category": "Finished Bags Stock",
+      "unit": "Pcs",
+      "stockQty": 1800,
+      "reorderLevel": 2500,
+      "unitCost": 30,
+      "salePrice": 44,
+      "updatedAt": "2026-11-18"
+    },
+    {
+      "id": "inv-3",
+      "businessUnitId": "unit-carp",
+      "sku": "FG-DR-ASH36",
+      "name": "Ready Solid Ash Interior Door Panel (36x84 in)",
+      "category": "Finished Doors & Frames",
+      "unit": "Units",
+      "stockQty": 6,
+      "reorderLevel": 4,
+      "unitCost": 42000,
+      "salePrice": 67200,
+      "updatedAt": "2026-11-19"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "bk-101",
+      "bookingNo": "MRK-RE-2026-101",
+      "businessUnitId": "unit-re",
+      "societyId": "soc-1",
+      "plotId": "plt-1",
+      "clientId": "cli-1",
+      "agentId": "u-agent-1",
+      "salePrice": 12500000,
+      "discount": 500000,
+      "netPrice": 12000000,
+      "downPayment": 3000000,
+      "months": 12,
+      "bookingDate": "2026-07-01",
+      "status": "Active",
+      "installments": [
+        {
+          "id": "bk-101-inst-0",
+          "sequence": 0,
+          "title": "Down Payment / Booking Token",
+          "dueDate": "2026-07-01",
+          "amount": 3000000,
+          "paidAmount": 3000000,
+          "status": "Paid"
+        },
+        {
+          "id": "bk-101-inst-1",
+          "sequence": 1,
+          "title": "Installment #1",
+          "dueDate": "2026-08-01",
+          "amount": 750000,
+          "paidAmount": 750000,
+          "status": "Paid"
+        },
+        {
+          "id": "bk-101-inst-2",
+          "sequence": 2,
+          "title": "Installment #2",
+          "dueDate": "2026-09-01",
+          "amount": 750000,
+          "paidAmount": 750000,
+          "status": "Paid"
+        },
+        {
+          "id": "bk-101-inst-3",
+          "sequence": 3,
+          "title": "Installment #3",
+          "dueDate": "2026-10-01",
+          "amount": 750000,
+          "paidAmount": 0,
+          "status": "Overdue"
+        },
+        {
+          "id": "bk-101-inst-4",
+          "sequence": 4,
+          "title": "Installment #4",
+          "dueDate": "2026-11-01",
+          "amount": 750000,
+          "paidAmount": 0,
+          "status": "Overdue"
+        },
+        {
+          "id": "bk-101-inst-5",
+          "sequence": 5,
+          "title": "Installment #5",
+          "dueDate": "2026-12-01",
+          "amount": 750000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-101-inst-6",
+          "sequence": 6,
+          "title": "Installment #6",
+          "dueDate": "2027-01-01",
+          "amount": 750000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-101-inst-7",
+          "sequence": 7,
+          "title": "Installment #7",
+          "dueDate": "2027-02-01",
+          "amount": 750000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-101-inst-8",
+          "sequence": 8,
+          "title": "Installment #8",
+          "dueDate": "2027-03-01",
+          "amount": 750000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-101-inst-9",
+          "sequence": 9,
+          "title": "Installment #9",
+          "dueDate": "2027-04-01",
+          "amount": 750000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-101-inst-10",
+          "sequence": 10,
+          "title": "Installment #10",
+          "dueDate": "2027-05-01",
+          "amount": 750000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-101-inst-11",
+          "sequence": 11,
+          "title": "Installment #11",
+          "dueDate": "2027-06-01",
+          "amount": 750000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-101-inst-12",
+          "sequence": 12,
+          "title": "Installment #12",
+          "dueDate": "2027-07-01",
+          "amount": 750000,
+          "paidAmount": 0,
+          "status": "Pending"
+        }
+      ]
+    },
+    {
+      "id": "bk-102",
+      "bookingNo": "MRK-RE-2026-102",
+      "businessUnitId": "unit-re",
+      "societyId": "soc-1",
+      "plotId": "plt-2",
+      "clientId": "cli-2",
+      "agentId": "u-agent-2",
+      "salePrice": 8500000,
+      "discount": 0,
+      "netPrice": 8500000,
+      "downPayment": 2500000,
+      "months": 10,
+      "bookingDate": "2026-09-01",
+      "status": "Active",
+      "installments": [
+        {
+          "id": "bk-102-inst-0",
+          "sequence": 0,
+          "title": "Down Payment / Booking Token",
+          "dueDate": "2026-09-01",
+          "amount": 2500000,
+          "paidAmount": 2500000,
+          "status": "Paid"
+        },
+        {
+          "id": "bk-102-inst-1",
+          "sequence": 1,
+          "title": "Installment #1",
+          "dueDate": "2026-10-01",
+          "amount": 600000,
+          "paidAmount": 600000,
+          "status": "Paid"
+        },
+        {
+          "id": "bk-102-inst-2",
+          "sequence": 2,
+          "title": "Installment #2",
+          "dueDate": "2026-11-01",
+          "amount": 600000,
+          "paidAmount": 0,
+          "status": "Overdue"
+        },
+        {
+          "id": "bk-102-inst-3",
+          "sequence": 3,
+          "title": "Installment #3",
+          "dueDate": "2026-12-01",
+          "amount": 600000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-102-inst-4",
+          "sequence": 4,
+          "title": "Installment #4",
+          "dueDate": "2027-01-01",
+          "amount": 600000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-102-inst-5",
+          "sequence": 5,
+          "title": "Installment #5",
+          "dueDate": "2027-02-01",
+          "amount": 600000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-102-inst-6",
+          "sequence": 6,
+          "title": "Installment #6",
+          "dueDate": "2027-03-01",
+          "amount": 600000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-102-inst-7",
+          "sequence": 7,
+          "title": "Installment #7",
+          "dueDate": "2027-04-01",
+          "amount": 600000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-102-inst-8",
+          "sequence": 8,
+          "title": "Installment #8",
+          "dueDate": "2027-05-01",
+          "amount": 600000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-102-inst-9",
+          "sequence": 9,
+          "title": "Installment #9",
+          "dueDate": "2027-06-01",
+          "amount": 600000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-102-inst-10",
+          "sequence": 10,
+          "title": "Installment #10",
+          "dueDate": "2027-07-01",
+          "amount": 600000,
+          "paidAmount": 0,
+          "status": "Pending"
+        }
+      ]
+    },
+    {
+      "id": "bk-103",
+      "bookingNo": "MRK-RE-2026-103",
+      "businessUnitId": "unit-re",
+      "societyId": "soc-2",
+      "plotId": "plt-3",
+      "clientId": "cli-3",
+      "agentId": "u-agent-1",
+      "salePrice": 24500000,
+      "discount": 0,
+      "netPrice": 24500000,
+      "downPayment": 6500000,
+      "months": 18,
+      "bookingDate": "2026-10-15",
+      "status": "Active",
+      "installments": [
+        {
+          "id": "bk-103-inst-0",
+          "sequence": 0,
+          "title": "Down Payment / Booking Token",
+          "dueDate": "2026-10-15",
+          "amount": 6500000,
+          "paidAmount": 6500000,
+          "status": "Paid"
+        },
+        {
+          "id": "bk-103-inst-1",
+          "sequence": 1,
+          "title": "Installment #1",
+          "dueDate": "2026-11-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-103-inst-2",
+          "sequence": 2,
+          "title": "Installment #2",
+          "dueDate": "2026-12-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-103-inst-3",
+          "sequence": 3,
+          "title": "Installment #3",
+          "dueDate": "2027-01-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-103-inst-4",
+          "sequence": 4,
+          "title": "Installment #4",
+          "dueDate": "2027-02-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-103-inst-5",
+          "sequence": 5,
+          "title": "Installment #5",
+          "dueDate": "2027-03-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-103-inst-6",
+          "sequence": 6,
+          "title": "Installment #6",
+          "dueDate": "2027-04-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-103-inst-7",
+          "sequence": 7,
+          "title": "Installment #7",
+          "dueDate": "2027-05-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-103-inst-8",
+          "sequence": 8,
+          "title": "Installment #8",
+          "dueDate": "2027-06-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-103-inst-9",
+          "sequence": 9,
+          "title": "Installment #9",
+          "dueDate": "2027-07-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-103-inst-10",
+          "sequence": 10,
+          "title": "Installment #10",
+          "dueDate": "2027-08-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-103-inst-11",
+          "sequence": 11,
+          "title": "Installment #11",
+          "dueDate": "2027-09-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-103-inst-12",
+          "sequence": 12,
+          "title": "Installment #12",
+          "dueDate": "2027-10-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-103-inst-13",
+          "sequence": 13,
+          "title": "Installment #13",
+          "dueDate": "2027-11-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-103-inst-14",
+          "sequence": 14,
+          "title": "Installment #14",
+          "dueDate": "2027-12-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-103-inst-15",
+          "sequence": 15,
+          "title": "Installment #15",
+          "dueDate": "2028-01-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-103-inst-16",
+          "sequence": 16,
+          "title": "Installment #16",
+          "dueDate": "2028-02-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-103-inst-17",
+          "sequence": 17,
+          "title": "Installment #17",
+          "dueDate": "2028-03-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        },
+        {
+          "id": "bk-103-inst-18",
+          "sequence": 18,
+          "title": "Installment #18",
+          "dueDate": "2028-04-15",
+          "amount": 1000000,
+          "paidAmount": 0,
+          "status": "Pending"
+        }
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "id": "rcp-1",
+      "receiptNo": "RCP-2026-0891",
+      "businessUnitId": "unit-re",
+      "bookingId": "bk-101",
+      "clientId": "cli-1",
+      "amount": 4500000,
+      "method": "Bank Transfer",
+      "referenceNo": "HBL-IBFT-89102",
+      "date": "2026-09-02",
+      "reconciled": true,
+      "notes": "Down payment + Installments #1-#2"
+    },
+    {
+      "id": "rcp-2",
+      "receiptNo": "RCP-2026-0914",
+      "businessUnitId": "unit-re",
+      "bookingId": "bk-102",
+      "clientId": "cli-2",
+      "amount": 3100000,
+      "method": "Cheque",
+      "referenceNo": "MCB-CHQ-441209",
+      "date": "2026-10-03",
+      "reconciled": true,
+      "notes": "Down payment + Installment #1"
+    },
+    {
+      "id": "rcp-3",
+      "receiptNo": "RCP-2026-0942",
+      "businessUnitId": "unit-re",
+      "bookingId": "bk-103",
+      "clientId": "cli-3",
+      "amount": 6500000,
+      "method": "Bank Transfer",
+      "referenceNo": "MEEZAN-RTGS-1120",
+      "date": "2026-10-16",
+      "reconciled": true,
+      "notes": "Initial Down Payment"
+    }
+  ],
+  "commissions": [
+    {
+      "id": "com-1",
+      "businessUnitId": "unit-re",
+      "bookingId": "bk-101",
+      "agentId": "u-agent-1",
+      "agentName": "Bilal Ahmed",
+      "receivableFromSociety": 540000,
+      "payableToAgent": 216000,
+      "status": "Approved",
+      "updatedAt": "2026-11-05"
+    },
+    {
+      "id": "com-2",
+      "businessUnitId": "unit-re",
+      "bookingId": "bk-102",
+      "agentId": "u-agent-2",
+      "agentName": "Usman Farooq",
+      "receivableFromSociety": 382500,
+      "payableToAgent": 153000,
+      "status": "Accrued",
+      "updatedAt": "2026-11-10"
+    },
+    {
+      "id": "com-3",
+      "businessUnitId": "unit-re",
+      "bookingId": "bk-103",
+      "agentId": "u-agent-1",
+      "agentName": "Bilal Ahmed",
+      "receivableFromSociety": 612500,
+      "payableToAgent": 245000,
+      "status": "Paid",
+      "updatedAt": "2026-11-12"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "cmp-1",
+      "businessUnitId": "unit-mkt",
+      "name": "DHA Prism Q4 Overseas Drive",
+      "channel": "Meta Ads",
+      "budget": 450000,
+      "spend": 312000,
+      "leadsCount": 186,
+      "bookingsCount": 4,
+      "revenueGenerated": 3200000,
+      "active": true
+    },
+    {
+      "id": "cmp-2",
+      "businessUnitId": "unit-mkt",
+      "name": "Bahria Phase 8 Plot Search",
+      "channel": "Google Ads",
+      "budget": 350000,
+      "spend": 268000,
+      "leadsCount": 112,
+      "bookingsCount": 3,
+      "revenueGenerated": 2450000,
+      "active": true
+    },
+    {
+      "id": "cmp-3",
+      "businessUnitId": "unit-mkt",
+      "name": "Smart City Investor Broadcast",
+      "channel": "WhatsApp Broadcast",
+      "budget": 120000,
+      "spend": 84000,
+      "leadsCount": 74,
+      "bookingsCount": 2,
+      "revenueGenerated": 1150000,
+      "active": true
+    }
+  ],
+  "leads": [
+    {
+      "id": "ld-1",
+      "businessUnitId": "unit-mkt",
+      "name": "Sheikh Kashif Mehmood",
+      "phone": "+92-300-4455120",
+      "source": "Meta Ads",
+      "campaignId": "cmp-1",
+      "interestedSociety": "DHA Phase 9 Prism",
+      "preferredSize": "1 Kanal",
+      "budget": 25000000,
+      "assignedAgentId": "u-agent-1",
+      "assignedAgentName": "Bilal Ahmed",
+      "stage": "Negotiation",
+      "score": 92,
+      "nextFollowUp": "2026-11-22",
+      "notes": "Visited Block J site; reviewing payment schedule.",
+      "createdAt": "2026-11-14"
+    },
+    {
+      "id": "ld-2",
+      "businessUnitId": "unit-mkt",
+      "name": "Engr. Saad Mansoor",
+      "phone": "+92-322-8812041",
+      "source": "Google Ads",
+      "campaignId": "cmp-2",
+      "interestedSociety": "Bahria Town Phase 8 Extension",
+      "preferredSize": "10 Marla",
+      "budget": 13500000,
+      "assignedAgentId": "u-agent-2",
+      "assignedAgentName": "Usman Farooq",
+      "stage": "Site Visit",
+      "score": 84,
+      "nextFollowUp": "2026-11-23",
+      "notes": "Wants park-facing plot near Overseas Block.",
+      "createdAt": "2026-11-17"
+    },
+    {
+      "id": "ld-3",
+      "businessUnitId": "unit-mkt",
+      "name": "Mian Waqar Yousaf",
+      "phone": "+92-334-9091122",
+      "source": "WhatsApp",
+      "campaignId": "cmp-3",
+      "interestedSociety": "Capital Smart City",
+      "preferredSize": "7 Marla",
+      "budget": 7200000,
+      "assignedAgentId": "u-agent-1",
+      "assignedAgentName": "Bilal Ahmed",
+      "stage": "Interested",
+      "score": 76,
+      "nextFollowUp": "2026-11-24",
+      "notes": "Requested brochure and 3-year installment sheet.",
+      "createdAt": "2026-11-19"
+    },
+    {
+      "id": "ld-4",
+      "businessUnitId": "unit-mkt",
+      "name": "Hina Jabbar",
+      "phone": "+92-302-1190441",
+      "source": "Web Form",
+      "campaignId": "cmp-1",
+      "interestedSociety": "DHA Phase 9 Prism",
+      "preferredSize": "4 Marla Commercial",
+      "budget": 35000000,
+      "assignedAgentId": "u-agent-2",
+      "assignedAgentName": "Usman Farooq",
+      "stage": "New",
+      "score": 71,
+      "nextFollowUp": "2026-11-21",
+      "notes": "Inbound commercial inquiry for Shop C-19.",
+      "createdAt": "2026-11-21"
+    }
+  ],
+  "bagBlueprints": [
+    {
+      "id": "blp-1",
+      "blueprintCode": "BLP-BAG-001",
+      "customerName": "Al-Fatah Supermart",
+      "customerPhone": "+92-300-8451200",
+      "bagType": "Non-Woven",
+      "widthIn": 14,
+      "heightIn": 18,
+      "gussetIn": 4,
+      "gsm": 80,
+      "baseColor": "#14532d",
+      "inkColor": "#fbbf24",
+      "handleType": "Loop",
+      "printText": "AL-FATAH SUPERMART",
+      "printPlacement": "Center",
+      "sidesPrinted": "Double Side",
+      "plateNo": "CYL-AF-1418",
+      "designNotes": "Gold metallic crest centered both sides; reinforced ultrasonic loop handle.",
+      "version": "v1.0",
+      "usageCount": 3,
+      "createdAt": "2026-09-10",
+      "lastUsedAt": "2026-11-18"
+    },
+    {
+      "id": "blp-2",
+      "blueprintCode": "BLP-BAG-002",
+      "customerName": "Saeed Ghani Herbal",
+      "customerPhone": "+92-321-8401992",
+      "bagType": "Paper",
+      "widthIn": 10,
+      "heightIn": 12,
+      "gussetIn": 4,
+      "gsm": 170,
+      "baseColor": "#92400e",
+      "inkColor": "#0f172a",
+      "handleType": "Twisted Paper",
+      "printText": "SAEED GHANI SINCE 1888",
+      "printPlacement": "Top Crest",
+      "sidesPrinted": "Double Side",
+      "plateNo": "PLT-SG-1012",
+      "designNotes": "Botanical black line artwork on virgin kraft brown; twisted brown paper handle.",
+      "version": "v1.2",
+      "usageCount": 2,
+      "createdAt": "2026-10-02",
+      "lastUsedAt": "2026-11-19"
+    },
+    {
+      "id": "blp-3",
+      "blueprintCode": "BLP-BAG-003",
+      "customerName": "Khaadi Outlet Lahore",
+      "customerPhone": "+92-300-4410912",
+      "bagType": "Paper",
+      "widthIn": 16,
+      "heightIn": 14,
+      "gussetIn": 5,
+      "gsm": 210,
+      "baseColor": "#f5f5f4",
+      "inkColor": "#b45309",
+      "handleType": "Twisted Paper",
+      "printText": "KHAADI",
+      "printPlacement": "Center",
+      "sidesPrinted": "Double Side",
+      "plateNo": "FOIL-KH-1614",
+      "designNotes": "Matte ivory 210 GSM board with copper foil brandmark.",
+      "version": "v1.0",
+      "usageCount": 1,
+      "createdAt": "2026-11-12",
+      "lastUsedAt": "2026-11-20"
+    }
+  ],
+  "bagOrders": [
+    {
+      "id": "bo-1",
+      "orderNo": "BAG-2026-412",
+      "businessUnitId": "unit-bag",
+      "customerName": "Al-Fatah Supermart",
+      "customerPhone": "+92-300-8451200",
+      "bagType": "Non-Woven",
+      "sizeSpec": "14x18 in",
+      "gsm": 80,
+      "color": "Forest Green",
+      "handleType": "Loop",
+      "printingDesign": "2-Color Gold Crest Logo",
+      "artworkStatus": "Sample Approved",
+      "quantity": 25000,
+      "ratePerUnit": 38,
+      "totalAmount": 950000,
+      "advancePaid": 450000,
+      "materialCost": 510000,
+      "laborOverheadCost": 145000,
+      "deliveryDate": "2026-11-26",
+      "status": "In Production",
+      "blueprintId": "blp-1",
+      "blueprintCode": "BLP-BAG-001",
+      "isRepeatBlueprint": true
+    },
+    {
+      "id": "bo-2",
+      "orderNo": "BAG-2026-418",
+      "businessUnitId": "unit-bag",
+      "customerName": "Saeed Ghani Herbal",
+      "customerPhone": "+92-321-8401992",
+      "bagType": "Paper",
+      "sizeSpec": "10x12x4 in",
+      "gsm": 170,
+      "color": "Kraft Brown",
+      "handleType": "Twisted Paper",
+      "printingDesign": "Botanical Black Ink",
+      "artworkStatus": "Sample Approved",
+      "quantity": 15000,
+      "ratePerUnit": 52,
+      "totalAmount": 780000,
+      "advancePaid": 390000,
+      "materialCost": 420000,
+      "laborOverheadCost": 120000,
+      "deliveryDate": "2026-11-29",
+      "status": "In Production",
+      "blueprintId": "blp-2",
+      "blueprintCode": "BLP-BAG-002",
+      "isRepeatBlueprint": true
+    },
+    {
+      "id": "bo-3",
+      "orderNo": "BAG-2026-421",
+      "businessUnitId": "unit-bag",
+      "customerName": "Khaadi Outlet Lahore",
+      "customerPhone": "+92-300-4410912",
+      "bagType": "Paper",
+      "sizeSpec": "16x14x5 in",
+      "gsm": 210,
+      "color": "Matte Ivory",
+      "handleType": "Twisted Paper",
+      "printingDesign": "Foil Stamped Brandmark",
+      "artworkStatus": "Pending",
+      "quantity": 12000,
+      "ratePerUnit": 68,
+      "totalAmount": 816000,
+      "advancePaid": 200000,
+      "materialCost": 465000,
+      "laborOverheadCost": 135000,
+      "deliveryDate": "2026-12-04",
+      "status": "Quoted",
+      "blueprintId": "blp-3",
+      "blueprintCode": "BLP-BAG-003",
+      "isRepeatBlueprint": false
+    }
+  ],
+  "bagJobCards": [
+    {
+      "id": "bj-1",
+      "jobNo": "JOB-BAG-881",
+      "businessUnitId": "unit-bag",
+      "orderId": "bo-1",
+      "customerName": "Al-Fatah Supermart",
+      "stage": "Stitching",
+      "plannedQty": 25000,
+      "actualQty": 18400,
+      "wastageQty": 310,
+      "shiftLeader": "Riaz Ahmad (Shift A)",
+      "delayed": true,
+      "dueDate": "2026-11-24"
+    },
+    {
+      "id": "bj-2",
+      "jobNo": "JOB-BAG-884",
+      "businessUnitId": "unit-bag",
+      "orderId": "bo-2",
+      "customerName": "Saeed Ghani Herbal",
+      "stage": "Printing",
+      "plannedQty": 15000,
+      "actualQty": 11200,
+      "wastageQty": 140,
+      "shiftLeader": "Nadeem Iqbal (Shift B)",
+      "delayed": false,
+      "dueDate": "2026-11-28"
+    }
+  ],
+  "rawMaterials": [
+    {
+      "id": "rm-1",
+      "businessUnitId": "unit-bag",
+      "sku": "NW-80-GRN",
+      "name": "Non-Woven Fabric Roll 80 GSM (Forest Green)",
+      "unit": "Kg",
+      "stockQty": 180,
+      "reorderLevel": 300,
+      "unitCost": 680,
+      "supplierName": "Faisalabad Polymers",
+      "lastRestockedAt": "2026-11-05"
+    },
+    {
+      "id": "rm-2",
+      "businessUnitId": "unit-bag",
+      "sku": "KRF-170-BRN",
+      "name": "Virgin Kraft Paper 170 GSM",
+      "unit": "Kg",
+      "stockQty": 920,
+      "reorderLevel": 500,
+      "unitCost": 340,
+      "supplierName": "Century Paper Mills",
+      "lastRestockedAt": "2026-11-12"
+    },
+    {
+      "id": "rm-3",
+      "businessUnitId": "unit-bag",
+      "sku": "INK-GLD-01",
+      "name": "Flexo Metallic Gold Ink",
+      "unit": "Litre",
+      "stockQty": 14,
+      "reorderLevel": 25,
+      "unitCost": 2450,
+      "supplierName": "Lahore Ink Works",
+      "lastRestockedAt": "2026-10-28"
+    },
+    {
+      "id": "rm-4",
+      "businessUnitId": "unit-carp",
+      "sku": "WD-ASH-18",
+      "name": "Seasoned Ash Wood Plank (18mm)",
+      "unit": "Sq.ft",
+      "stockQty": 1450,
+      "reorderLevel": 600,
+      "unitCost": 890,
+      "supplierName": "Changa Manga Timber",
+      "lastRestockedAt": "2026-11-10"
+    },
+    {
+      "id": "rm-5",
+      "businessUnitId": "unit-carp",
+      "sku": "MDF-UV-16",
+      "name": "High-Density Moisture Resistant MDF 16mm",
+      "unit": "Sheet (8x4)",
+      "stockQty": 32,
+      "reorderLevel": 40,
+      "unitCost": 6200,
+      "supplierName": "ZRK Board Distributors",
+      "lastRestockedAt": "2026-11-02"
+    }
+  ],
+  "carpenterDesigns": [
+    {
+      "id": "cd-1",
+      "designCode": "DR-CNC-104",
+      "businessUnitId": "unit-carp",
+      "category": "Door",
+      "name": "Geometric Mashrabiya Solid Ash Door",
+      "material": "Solid Wood",
+      "finish": "Matte Walnut Polish",
+      "defaultWidthIn": 36,
+      "defaultHeightIn": 84,
+      "ratePerSqFt": 3200,
+      "cadFileName": "DR-CNC-104_v2.dxf",
+      "cadFormat": "DXF",
+      "version": "v2.1"
+    },
+    {
+      "id": "cd-2",
+      "designCode": "WN-UPVC-208",
+      "businessUnitId": "unit-carp",
+      "category": "Window",
+      "name": "Double-Glazed Thermal Casement Window",
+      "material": "uPVC",
+      "finish": "Anthracite Grey",
+      "defaultWidthIn": 48,
+      "defaultHeightIn": 60,
+      "ratePerSqFt": 2450,
+      "cadFileName": "WN-UPVC-208_v1.dwg",
+      "cadFormat": "DWG",
+      "version": "v1.3"
+    },
+    {
+      "id": "cd-3",
+      "designCode": "CB-MDF-312",
+      "businessUnitId": "unit-carp",
+      "category": "Cabinet",
+      "name": "Fluted CNC Wardrobe Shutter Set",
+      "material": "MDF",
+      "finish": "PU Satin Ivory",
+      "defaultWidthIn": 72,
+      "defaultHeightIn": 96,
+      "ratePerSqFt": 1850,
+      "cadFileName": "CB-MDF-312_gcode.nc",
+      "cadFormat": "G-code",
+      "version": "v3.0"
+    }
+  ],
+  "carpenterOrders": [
+    {
+      "id": "co-1",
+      "orderNo": "CRP-2026-209",
+      "businessUnitId": "unit-carp",
+      "customerName": "Zainab Residency DHA Phase 6",
+      "customerPhone": "+92-300-8499110",
+      "siteAddress": "Plot 19-Z, DHA Phase 6, Lahore",
+      "designId": "cd-1",
+      "designName": "Geometric Mashrabiya Solid Ash Door",
+      "material": "Solid Wood",
+      "widthIn": 36,
+      "heightIn": 84,
+      "quantity": 8,
+      "totalAmount": 537600,
+      "advancePaid": 300000,
+      "materialCost": 235000,
+      "machiningLaborCost": 78000,
+      "deliveryDate": "2026-11-27",
+      "installationCrew": "Crew Alpha (Ustad Akram)",
+      "warrantyStatus": "Active 12m",
+      "status": "In Production",
+      "invoiceNo": "QACNC-INV-2026-0001",
+      "paymentStatus": "Partial",
+      "measurementUnit": "in"
+    },
+    {
+      "id": "co-2",
+      "orderNo": "CRP-2026-214",
+      "businessUnitId": "unit-carp",
+      "customerName": "Skyline Corporate Plaza",
+      "customerPhone": "+92-321-4100991",
+      "siteAddress": "Blue Area, Islamabad",
+      "designId": "cd-2",
+      "designName": "Double-Glazed Thermal Casement Window",
+      "material": "uPVC",
+      "widthIn": 48,
+      "heightIn": 60,
+      "quantity": 14,
+      "totalAmount": 686000,
+      "advancePaid": 400000,
+      "materialCost": 310000,
+      "machiningLaborCost": 92000,
+      "deliveryDate": "2026-12-03",
+      "installationCrew": "Crew Beta (Sajid)",
+      "warrantyStatus": "Active 12m",
+      "status": "Design Approved",
+      "invoiceNo": "QACNC-INV-2026-0002",
+      "paymentStatus": "Partial",
+      "measurementUnit": "in"
+    }
+  ],
+  "carpenterPayments": [
+    {
+      "id": "cpay-1",
+      "receiptNo": "CNC-RCP-2026-01",
+      "businessUnitId": "unit-carp",
+      "orderId": "co-1",
+      "orderNo": "CRP-2026-209",
+      "customerId": "cus-4",
+      "customerName": "Zainab Residency DHA Phase 6",
+      "customerPhone": "+92-300-8499110",
+      "date": "2026-11-06",
+      "amount": 200000,
+      "method": "Bank",
+      "paymentType": "Advance",
+      "referenceNo": "HBL-IBFT-44210",
+      "receivedBy": "Faisal Nadeem",
+      "notes": "Initial 37% booking advance via HBL IBFT"
+    },
+    {
+      "id": "cpay-2",
+      "receiptNo": "CNC-RCP-2026-02",
+      "businessUnitId": "unit-carp",
+      "orderId": "co-1",
+      "orderNo": "CRP-2026-209",
+      "customerId": "cus-4",
+      "customerName": "Zainab Residency DHA Phase 6",
+      "customerPhone": "+92-300-8499110",
+      "date": "2026-11-14",
+      "amount": 100000,
+      "method": "Cash",
+      "paymentType": "Partial",
+      "receivedBy": "Ustad Akram",
+      "notes": "Further running payment on CNC machining start"
+    },
+    {
+      "id": "cpay-3",
+      "receiptNo": "CNC-RCP-2026-03",
+      "businessUnitId": "unit-carp",
+      "orderId": "co-2",
+      "orderNo": "CRP-2026-214",
+      "customerId": "cus-5",
+      "customerName": "Skyline Corporate Plaza",
+      "customerPhone": "+92-321-4100991",
+      "date": "2026-11-11",
+      "amount": 400000,
+      "method": "Bank",
+      "paymentType": "Advance",
+      "referenceNo": "MZN-882190",
+      "receivedBy": "Faisal Nadeem",
+      "notes": "Advance deposit on CAD sign-off"
+    },
+    {
+      "id": "cpay-4",
+      "receiptNo": "CNC-RCP-2026-04",
+      "businessUnitId": "unit-carp",
+      "orderId": "co-3",
+      "orderNo": "CRP-2026-215",
+      "customerId": "cus-6",
+      "customerName": "Al-Madina Interiors",
+      "customerPhone": "+92-333-4510922",
+      "date": "2026-11-14",
+      "amount": 20000,
+      "method": "Cash",
+      "paymentType": "Advance",
+      "receivedBy": "Imran Qureshi",
+      "notes": "Order advance receipt"
+    },
+    {
+      "id": "cpay-5",
+      "receiptNo": "CNC-RCP-2026-05",
+      "businessUnitId": "unit-carp",
+      "orderId": "co-3",
+      "orderNo": "CRP-2026-215",
+      "customerId": "cus-6",
+      "customerName": "Al-Madina Interiors",
+      "customerPhone": "+92-333-4510922",
+      "date": "2026-11-19",
+      "amount": 10000,
+      "method": "JazzCash",
+      "paymentType": "Balance",
+      "referenceNo": "JC-901244",
+      "receivedBy": "Faisal Nadeem",
+      "notes": "Further part payment via JazzCash"
+    }
+  ],
+  "carpenterJobCards": [
+    {
+      "id": "cj-1",
+      "jobNo": "JOB-CRP-501",
+      "businessUnitId": "unit-carp",
+      "orderId": "co-1",
+      "customerName": "Zainab Residency DHA Phase 6",
+      "designCode": "DR-CNC-104",
+      "stage": "CNC Machining",
+      "sheetUtilizationPct": 91.4,
+      "offcutSavedSqFt": 14.5,
+      "machineAssigned": "Robotic CNC Router #1 (KUKA-5Axis)",
+      "dueDate": "2026-11-25"
+    },
+    {
+      "id": "cj-2",
+      "jobNo": "JOB-CRP-504",
+      "businessUnitId": "unit-carp",
+      "orderId": "co-2",
+      "customerName": "Skyline Corporate Plaza",
+      "designCode": "WN-UPVC-208",
+      "stage": "Cutting",
+      "sheetUtilizationPct": 88,
+      "offcutSavedSqFt": 9.2,
+      "machineAssigned": "Panel Saw & uPVC Welder #2",
+      "dueDate": "2026-11-30"
+    }
+  ],
+  "cncMachines": [
+    {
+      "id": "mch-1",
+      "businessUnitId": "unit-carp",
+      "name": "Robotic CNC Router #1",
+      "model": "KUKA-5Axis TimberMill Pro",
+      "status": "Running",
+      "currentJobNo": "JOB-CRP-501",
+      "queueCount": 3,
+      "runtimeHours": 1428,
+      "toolLifePct": 74,
+      "nextMaintenanceDate": "2026-12-05",
+      "integrationMode": "Shared Folder DXF/G-Code"
+    },
+    {
+      "id": "mch-2",
+      "businessUnitId": "unit-carp",
+      "name": "Edge Banding & Boring Cell #2",
+      "model": "Biesse Stream B2",
+      "status": "Idle",
+      "currentJobNo": "—",
+      "queueCount": 1,
+      "runtimeHours": 980,
+      "toolLifePct": 86,
+      "nextMaintenanceDate": "2026-12-15",
+      "integrationMode": "OPC-UA Bridge"
+    }
+  ],
+  "cncMachineLogs": [
+    {
+      "id": "mlog-1",
+      "businessUnitId": "unit-carp",
+      "machineId": "mch-1",
+      "machineName": "Robotic CNC Router #1",
+      "date": "2026-11-18",
+      "orderId": "co-1",
+      "orderNo": "CRP-2026-209",
+      "logType": "Production Run",
+      "hoursRun": 8.5,
+      "downtimeHours": 0,
+      "electricityCost": 6800,
+      "toolBitType": "12mm V-Carve Carbide",
+      "outputSqFt": 96,
+      "notes": "3D door face carving batch (4 ash doors)"
+    },
+    {
+      "id": "mlog-2",
+      "businessUnitId": "unit-carp",
+      "machineId": "mch-1",
+      "machineName": "Robotic CNC Router #1",
+      "date": "2026-11-19",
+      "orderId": "co-3",
+      "orderNo": "CRP-2026-215",
+      "logType": "Production Run",
+      "hoursRun": 4.5,
+      "downtimeHours": 0.5,
+      "electricityCost": 3400,
+      "toolBitType": "6mm Upcut Spiral Bit",
+      "outputSqFt": 64,
+      "notes": "MDF Jali lattice 2D routing for Al-Madina Interiors"
+    },
+    {
+      "id": "mlog-3",
+      "businessUnitId": "unit-carp",
+      "machineId": "mch-1",
+      "machineName": "Robotic CNC Router #1",
+      "date": "2026-11-20",
+      "logType": "Tool Bit Change",
+      "hoursRun": 0,
+      "downtimeHours": 0.5,
+      "electricityCost": 0,
+      "toolBitType": "6mm Ball Nose Solid Carbide",
+      "outputSqFt": 0,
+      "notes": "Replaced dulled roughing endmill before final pass"
+    },
+    {
+      "id": "mlog-4",
+      "businessUnitId": "unit-carp",
+      "machineId": "mch-1",
+      "machineName": "Robotic CNC Router #1",
+      "date": "2026-11-21",
+      "orderId": "co-1",
+      "orderNo": "CRP-2026-209",
+      "logType": "Machine Repair",
+      "hoursRun": 6,
+      "downtimeHours": 1.5,
+      "electricityCost": 4800,
+      "toolBitType": "12mm V-Carve Carbide",
+      "outputSqFt": 72,
+      "notes": "Spindle coolant pump seal replaced & 6h production resumed"
+    }
+  ],
+  "cncProductionSessions": [
+    {
+      "id": "cses-1",
+      "sessionNo": "SES-2026-001",
+      "businessUnitId": "unit-carp",
+      "machineId": "mch-1",
+      "machineName": "Robotic CNC Router #1",
+      "orderId": "co-1",
+      "orderNo": "CRP-2026-209",
+      "operator": "Ustad Akram",
+      "productionDate": "2026-11-18",
+      "startTime": "2026-11-18T08:30:00.000Z",
+      "endTime": "2026-11-18T17:00:00.000Z",
+      "status": "Completed",
+      "pauseEvents": [],
+      "downtimeMinutes": 0,
+      "runningMinutes": 510,
+      "outputQty": 96,
+      "outputUnit": "Sq.ft",
+      "electricityCost": 6800,
+      "toolBitReplacement": "12mm V-Carve Carbide",
+      "notes": "Completed initial 4 ash doors batch cleanly"
+    }
+  ],
+  "stockMovements": [
+    {
+      "id": "smov-1",
+      "movementNo": "STK-2026-001",
+      "businessUnitId": "unit-carp",
+      "itemKind": "Raw Material",
+      "itemId": "rm-5",
+      "itemName": "High-Density Moisture Resistant MDF 16mm",
+      "unit": "Sheet (8x4)",
+      "movementType": "Purchase",
+      "qtyDelta": 10,
+      "previousQty": 26,
+      "newQty": 36,
+      "unitCost": 6200,
+      "totalValue": 62000,
+      "date": "2026-11-02",
+      "supplierId": "sup-5",
+      "supplierName": "ZRK Board Distributors",
+      "billId": "sbill-1",
+      "reason": "Received against ZRK Board Bill #ZRK-9012",
+      "performedBy": "Kamran Siddiq",
+      "createdAt": "2026-11-02T11:00:00.000Z"
+    },
+    {
+      "id": "smov-2",
+      "movementNo": "STK-2026-002",
+      "businessUnitId": "unit-carp",
+      "itemKind": "Raw Material",
+      "itemId": "rm-5",
+      "itemName": "High-Density Moisture Resistant MDF 16mm",
+      "unit": "Sheet (8x4)",
+      "movementType": "Order Usage",
+      "qtyDelta": -4,
+      "previousQty": 36,
+      "newQty": 32,
+      "unitCost": 6200,
+      "totalValue": 24800,
+      "date": "2026-11-18",
+      "orderId": "co-3",
+      "orderNo": "CRP-2026-215",
+      "reason": "Issued for Al-Madina Interiors MDF Jali screens",
+      "performedBy": "Ustad Akram",
+      "createdAt": "2026-11-18T09:15:00.000Z"
+    }
+  ],
+  "supplierBills": [
+    {
+      "id": "sbill-1",
+      "billNo": "SB-QACNC-001",
+      "businessUnitId": "unit-carp",
+      "supplierId": "sup-5",
+      "supplierName": "ZRK Board Distributors",
+      "date": "2026-11-02",
+      "dueDate": "2026-11-09",
+      "items": [
+        {
+          "id": "sbi-1",
+          "itemKind": "Raw Material",
+          "itemId": "rm-5",
+          "description": "HD Moisture Resistant MDF 16mm (8ft x 4ft)",
+          "specs": "16mm · ZRK Green Core",
+          "qty": 10,
+          "unit": "Sheet (8x4)",
+          "unitCost": 6200,
+          "lineTotal": 62000
+        },
+        {
+          "id": "sbi-2",
+          "itemKind": "Raw Material",
+          "itemId": "rm-6",
+          "description": "6mm Solid Carbide Ball Nose Router Bit",
+          "specs": "6mm 2-Flute",
+          "qty": 4,
+          "unit": "Pcs",
+          "unitCost": 2500,
+          "lineTotal": 10000
+        }
+      ],
+      "totalAmount": 72000,
+      "paidAmount": 0,
+      "notes": "Stock purchase — 7 days credit terms",
+      "createdBy": "Faisal Nadeem",
+      "createdAt": "2026-11-02T11:00:00.000Z"
+    }
+  ],
+  "supplierPayments": [],
+  "backupSnapshots": [],
+  "partnerShares": [
+    {
+      "id": "ps-1",
+      "businessUnitId": "unit-carp",
+      "date": "2026-10-01",
+      "type": "Capital Injection",
+      "partnerName": "Owner (50%)",
+      "amount": 2500000,
+      "notes": "Initial working capital & CNC tooling share",
+      "verifiedByPartner": true
+    },
+    {
+      "id": "ps-2",
+      "businessUnitId": "unit-carp",
+      "date": "2026-10-01",
+      "type": "Capital Injection",
+      "partnerName": "Tariq Mahmood (50% Partner)",
+      "amount": 2500000,
+      "notes": "Equal 50% partner capital deposit",
+      "verifiedByPartner": true
+    },
+    {
+      "id": "ps-3",
+      "businessUnitId": "unit-carp",
+      "date": "2026-11-10",
+      "type": "Partner Drawing",
+      "partnerName": "Tariq Mahmood (50% Partner)",
+      "amount": 75000,
+      "notes": "Mid-month partner drawing via Meezan Bank",
+      "verifiedByPartner": true
+    }
+  ],
+  "accounts": [
+    {
+      "id": "acc-1001",
+      "code": "1001",
+      "name": "Group Cash in Hand",
+      "type": "Asset",
+      "businessUnitId": "group",
+      "balance": 3300000
+    },
+    {
+      "id": "acc-1002",
+      "code": "1002",
+      "name": "Group Bank Accounts (HBL/Meezan)",
+      "type": "Asset",
+      "businessUnitId": "group",
+      "balance": 28580000
+    },
+    {
+      "id": "acc-1100",
+      "code": "1100",
+      "name": "Accounts Receivable",
+      "type": "Asset",
+      "businessUnitId": "group",
+      "balance": 31923600
+    },
+    {
+      "id": "acc-2001",
+      "code": "2001",
+      "name": "Commissions & Vendor Payables",
+      "type": "Liability",
+      "businessUnitId": "group",
+      "balance": 554000
+    },
+    {
+      "id": "acc-3001",
+      "code": "3001",
+      "name": "Owner & Partner Equity",
+      "type": "Equity",
+      "businessUnitId": "group",
+      "balance": 35000000
+    },
+    {
+      "id": "acc-4001",
+      "code": "4001",
+      "name": "Group Operating Revenue",
+      "type": "Revenue",
+      "businessUnitId": "group",
+      "balance": 48769600
+    },
+    {
+      "id": "acc-5001",
+      "code": "5001",
+      "name": "Direct Cost & Operating Expenses",
+      "type": "Expense",
+      "businessUnitId": "group",
+      "balance": 20520000
+    }
+  ],
+  "journals": [
+    {
+      "id": "jrn-1",
+      "entryNo": "JV-2026-0411",
+      "businessUnitId": "unit-re",
+      "date": "2026-10-16",
+      "description": "Down payment received from Brig (R) Tahir for DHA Plot 304-J",
+      "reference": "RCP-2026-0942",
+      "isInterBusiness": false,
+      "lines": [
+        {
+          "accountId": "acc-1002",
+          "accountName": "Group Bank Accounts (HBL/Meezan)",
+          "debit": 6500000,
+          "credit": 0
+        },
+        {
+          "accountId": "acc-1100",
+          "accountName": "Accounts Receivable",
+          "debit": 0,
+          "credit": 6500000
+        }
+      ],
+      "createdBy": "Faisal Nadeem"
+    },
+    {
+      "id": "jrn-2",
+      "entryNo": "JV-2026-0415",
+      "businessUnitId": "unit-mkt",
+      "date": "2026-11-08",
+      "description": "Inter-business marketing service fee (Real Estate -> Property Marketing)",
+      "reference": "IBT-2026-019",
+      "isInterBusiness": true,
+      "lines": [
+        {
+          "accountId": "acc-5001",
+          "accountName": "Direct Cost & Operating Expenses",
+          "debit": 350000,
+          "credit": 0
+        },
+        {
+          "accountId": "acc-4001",
+          "accountName": "Group Operating Revenue",
+          "debit": 0,
+          "credit": 350000
+        }
+      ],
+      "createdBy": "Faisal Nadeem"
+    }
+  ],
+  "incomes": [
+    {
+      "id": "inc-1",
+      "businessUnitId": "unit-mkt",
+      "date": "2026-11-16",
+      "category": "Consultancy & Commission",
+      "payer": "Park View City Developer Retainer",
+      "amount": 320000,
+      "paymentMode": "Bank",
+      "referenceNo": "PVC-RET-112",
+      "notes": "November digital campaign management retainer"
+    },
+    {
+      "id": "inc-2",
+      "businessUnitId": "unit-carp",
+      "date": "2026-11-19",
+      "category": "Scrap & Offcut Sale",
+      "payer": "Ravi Wood Briquettes",
+      "amount": 42000,
+      "paymentMode": "Cash",
+      "referenceNo": "SCRAP-88",
+      "notes": "Sawdust & CNC offcut bulk sale (50/50 JV pool)"
+    }
+  ],
+  "expenses": [
+    {
+      "id": "exp-1",
+      "businessUnitId": "unit-re",
+      "date": "2026-11-12",
+      "category": "Office Rent & Utilities",
+      "vendor": "Gulberg Heights Management",
+      "amount": 245000,
+      "paymentMode": "Bank",
+      "status": "Approved",
+      "notes": "November head office rent",
+      "expenseNo": "EXP-2026-0001"
+    },
+    {
+      "id": "exp-2",
+      "businessUnitId": "unit-bag",
+      "date": "2026-11-15",
+      "category": "Factory Electricity (WAPDA)",
+      "vendor": "LESCO Industrial",
+      "amount": 192000,
+      "paymentMode": "Bank",
+      "status": "Approved",
+      "notes": "Bag extrusion & stitching unit power",
+      "expenseNo": "EXP-2026-0002"
+    },
+    {
+      "id": "exp-3",
+      "businessUnitId": "unit-carp",
+      "date": "2026-11-18",
+      "category": "CNC Spindle & Cooling Maintenance",
+      "vendor": "Precision Tech Lahore",
+      "amount": 68000,
+      "paymentMode": "Cash",
+      "status": "Approved",
+      "notes": "50/50 JV scheduled tool calibration",
+      "expenseNo": "EXP-2026-0003"
+    },
+    {
+      "id": "exp-4",
+      "businessUnitId": "unit-mkt",
+      "date": "2026-11-20",
+      "category": "Meta Ads Top-Up",
+      "vendor": "Meta Platforms Ireland",
+      "amount": 185000,
+      "paymentMode": "Bank",
+      "status": "Pending",
+      "notes": "Q4 overseas buyer campaign boost",
+      "expenseNo": "EXP-2026-0004"
+    }
+  ],
+  "employees": [
+    {
+      "id": "emp-1",
+      "businessUnitId": "unit-re",
+      "name": "Salman Raza",
+      "designation": "Real Estate Unit Manager",
+      "role": "manager",
+      "payType": "Fixed Monthly",
+      "baseSalary": 145000,
+      "pieceOrCommissionEarned": 0,
+      "advanceBalance": 0,
+      "attendanceStatusToday": "Present",
+      "checkInTime": "09:04"
+    },
+    {
+      "id": "emp-2",
+      "businessUnitId": "unit-re",
+      "name": "Bilal Ahmed",
+      "designation": "Senior Sales Dealer",
+      "role": "agent",
+      "payType": "Base + Commission",
+      "baseSalary": 55000,
+      "pieceOrCommissionEarned": 216000,
+      "advanceBalance": 25000,
+      "attendanceStatusToday": "Present",
+      "checkInTime": "09:18"
+    },
+    {
+      "id": "emp-3",
+      "businessUnitId": "unit-bag",
+      "name": "Riaz Ahmad",
+      "designation": "Bag Stitching Shift Supervisor",
+      "role": "supervisor",
+      "payType": "Piece Rate",
+      "baseSalary": 45000,
+      "pieceOrCommissionEarned": 38500,
+      "advanceBalance": 10000,
+      "attendanceStatusToday": "Present",
+      "checkInTime": "08:02"
+    },
+    {
+      "id": "emp-4",
+      "businessUnitId": "unit-carp",
+      "name": "Ustad Akram",
+      "designation": "Lead CNC & Wood Craftsman",
+      "role": "supervisor",
+      "payType": "Fixed Monthly",
+      "baseSalary": 95000,
+      "pieceOrCommissionEarned": 15000,
+      "advanceBalance": 0,
+      "attendanceStatusToday": "Late",
+      "checkInTime": "09:42"
+    }
+  ],
+  "approvals": [
+    {
+      "id": "apr-1",
+      "businessUnitId": "unit-re",
+      "type": "Commission Payout",
+      "title": "Release Bilal Ahmed Commission (Plot 14-A)",
+      "requestedBy": "Salman Raza",
+      "amount": 216000,
+      "date": "2026-11-19",
+      "status": "Pending",
+      "targetEntityId": "com-1",
+      "notes": "Client down payment & 2 installments cleared."
+    },
+    {
+      "id": "apr-2",
+      "businessUnitId": "unit-mkt",
+      "type": "Expense",
+      "title": "Approve Meta Ads Q4 Campaign Top-Up",
+      "requestedBy": "Usman Farooq",
+      "amount": 185000,
+      "date": "2026-11-20",
+      "status": "Pending",
+      "targetEntityId": "exp-4",
+      "notes": "Cost per lead currently PKR 1,677 (below 2,000 target)."
+    },
+    {
+      "id": "apr-3",
+      "businessUnitId": "unit-bag",
+      "type": "Purchase Order",
+      "title": "Restock 80 GSM Forest Green Fabric (500 Kg)",
+      "requestedBy": "Kamran Siddiq",
+      "amount": 340000,
+      "date": "2026-11-21",
+      "status": "Pending",
+      "targetEntityId": "rm-1",
+      "notes": "Urgent reorder for Al-Fatah Supermart 25,000 bag batch."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "tsk-1",
+      "businessUnitId": "unit-re",
+      "title": "Call Chaudhry Aslam regarding 2 overdue installments",
+      "assignedTo": "Bilal Ahmed",
+      "dueDate": "2026-11-21",
+      "priority": "High",
+      "completed": false
+    },
+    {
+      "id": "tsk-2",
+      "businessUnitId": "unit-bag",
+      "title": "Approve Al-Fatah bag sample print sign-off",
+      "assignedTo": "Imran Qureshi",
+      "dueDate": "2026-11-22",
+      "priority": "High",
+      "completed": true
+    },
+    {
+      "id": "tsk-3",
+      "businessUnitId": "unit-carp",
+      "title": "Review November 50/50 profit-share statement with Tariq Mahmood",
+      "assignedTo": "Faisal Nadeem",
+      "dueDate": "2026-11-25",
+      "priority": "Medium",
+      "completed": false
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "aud-1",
+      "timestamp": "2026-11-21T09:15:00.000Z",
+      "userId": "u-acc",
+      "userName": "Faisal Nadeem",
+      "role": "accountant",
+      "module": "accounting",
+      "action": "RECONCILE_RECEIPT",
+      "details": "Verified HBL IBFT reference for RCP-2026-0942 (PKR 6,500,000)"
+    },
+    {
+      "id": "aud-2",
+      "timestamp": "2026-11-21T10:30:00.000Z",
+      "userId": "u-sup",
+      "userName": "Imran Qureshi",
+      "role": "supervisor",
+      "module": "carpenter",
+      "action": "CNC_JOB_START",
+      "details": "Loaded DR-CNC-104_v2.dxf onto Robotic CNC Router #1"
+    }
+  ],
+  "messageLogs": [
+    {
+      "id": "msg-1",
+      "channel": "WhatsApp",
+      "recipient": "+92-300-4881920",
+      "message": "Reminder: Installment #3 for Plot 14-A (PKR 750,000) is overdue. Please share payment slip.",
+      "sentAt": "2026-11-20T14:20:00.000Z"
+    }
+  ],
+  "purchaseOrders": [
+    {
+      "id": "po-1",
+      "poNo": "PO-2026-101",
+      "businessUnitId": "unit-bag",
+      "supplierId": "sup-1",
+      "supplierName": "Faisalabad Polymers",
+      "itemType": "Raw Material",
+      "itemId": "rm-1",
+      "itemName": "80 GSM Forest Green Non-Woven Fabric",
+      "qty": 500,
+      "unitCost": 680,
+      "totalAmount": 340000,
+      "status": "Ordered",
+      "createdAt": "2026-11-21"
+    },
+    {
+      "id": "po-2",
+      "poNo": "PO-2026-100",
+      "businessUnitId": "unit-bag",
+      "supplierId": "sup-2",
+      "supplierName": "Century Kraft Mills",
+      "itemType": "Raw Material",
+      "itemId": "rm-2",
+      "itemName": "170 GSM Virgin Brown Kraft Reel",
+      "qty": 400,
+      "unitCost": 420,
+      "totalAmount": 168000,
+      "status": "Received",
+      "grnNo": "GRN-2026-088",
+      "receivedAt": "2026-11-18",
+      "createdAt": "2026-11-16"
+    }
+  ]
+}

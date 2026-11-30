@@ -1,0 +1,6 @@
+{
+  "name": "Markaz Group OS",
+  "description": "Multi-Business Executive Command & Operations Platform with Biometric Fingerprint Access",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
