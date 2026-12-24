@@ -3,7 +3,6 @@ import crypto from 'crypto';
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
-import { createServer as createViteServer } from 'vite';
 import type {
   BagLayoutBlueprint,
   CarpenterOrderStatus,
@@ -52,13 +51,20 @@ import {
   verifyWebAuthnRegistration,
   type AuthenticatedRequest,
 } from './server/auth';
+import { getStore } from '@netlify/blobs';
 import { createInitialDatabase } from './server/seedData';
 
+const IS_NETLIFY = Boolean(
+  process.env.NETLIFY_BLOBS_CONTEXT || process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME
+);
 const DATA_DIR = process.env.MARKAZ_DATA_DIR
   ? path.resolve(process.env.MARKAZ_DATA_DIR)
-  : path.resolve(process.cwd(), 'data');
+  : IS_NETLIFY
+    ? path.join('/tmp', 'markaz-data')
+    : path.resolve(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'markaz-db.json');
 const BACKUP_DIR = path.join(DATA_DIR, 'backups');
+const SEED_DB_FILE = path.resolve(process.cwd(), 'data', 'markaz-db.json');
 
 const recentIdempotencyKeys = new Map<string, { at: number; response: unknown }>();
 function checkIdempotencyReplay(key?: unknown): unknown | null {
@@ -172,9 +178,13 @@ function loadDatabase(): GroupDatabase {
     fs.mkdirSync(BACKUP_DIR, { recursive: true });
   }
   if (!fs.existsSync(DB_FILE)) {
-    const initial = hydrateDatabaseCollections(createInitialDatabase());
-    fs.writeFileSync(DB_FILE, JSON.stringify(initial, null, 2), 'utf8');
-    return initial;
+    if (fs.existsSync(SEED_DB_FILE) && path.resolve(SEED_DB_FILE) !== path.resolve(DB_FILE)) {
+      fs.copyFileSync(SEED_DB_FILE, DB_FILE);
+    } else {
+      const initial = hydrateDatabaseCollections(createInitialDatabase());
+      fs.writeFileSync(DB_FILE, JSON.stringify(initial, null, 2), 'utf8');
+      return initial;
+    }
   }
   try {
     const raw = fs.readFileSync(DB_FILE, 'utf8');
@@ -267,6 +277,27 @@ function createBackupSnapshotRecord(
   }
 })();
 
+const BLOB_KEY = 'markaz-db.json';
+let pendingPersist: Promise<unknown> | null = null;
+
+function netlifyStore() {
+  return getStore({ name: 'markaz', consistency: 'strong' });
+}
+
+async function refreshFromBlobs() {
+  try {
+    const store = netlifyStore();
+    const stored = (await store.get(BLOB_KEY, { type: 'json' })) as GroupDatabase | null;
+    if (stored && typeof stored === 'object') {
+      db = hydrateDatabaseCollections(stored);
+    } else {
+      pendingPersist = store.set(BLOB_KEY, JSON.stringify(db));
+    }
+  } catch (err) {
+    console.error('[netlify] Failed to read database from Blobs:', err);
+  }
+}
+
 function saveDatabase() {
   if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -274,6 +305,13 @@ function saveDatabase() {
   const tmpFile = `${DB_FILE}.tmp`;
   fs.writeFileSync(tmpFile, JSON.stringify(db, null, 2), 'utf8');
   fs.renameSync(tmpFile, DB_FILE);
+  if (IS_NETLIFY) {
+    try {
+      pendingPersist = netlifyStore().set(BLOB_KEY, JSON.stringify(db));
+    } catch (err) {
+      console.error('[netlify] Failed to persist database to Blobs:', err);
+    }
+  }
 }
 
 function appendAudit(
@@ -341,6 +379,24 @@ async function startServer() {
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '4mb' }));
+
+  if (IS_NETLIFY) {
+    app.use(async (req, res, next) => {
+      await refreshFromBlobs();
+      if (req.method !== 'GET' && req.method !== 'HEAD' && req.method !== 'OPTIONS') {
+        const sendJson = res.json.bind(res);
+        res.json = ((body: unknown) => {
+          const pending = pendingPersist;
+          if (!pending) return sendJson(body);
+          pending
+            .catch((err) => console.error('[netlify] Failed to persist database to Blobs:', err))
+            .finally(() => sendJson(body));
+          return res;
+        }) as typeof res.json;
+      }
+      next();
+    });
+  }
 
   const requireAuth = buildAuthMiddleware(() => db);
 
@@ -4472,28 +4528,38 @@ async function startServer() {
     }
   );
 
-  // Vite dev middleware or production static build
-  if (process.env.NODE_ENV !== 'production') {
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    });
-    app.use(vite.middlewares);
-  } else {
-    const distDir = path.resolve(process.cwd(), 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+  if (!IS_NETLIFY) {
+    // Vite dev middleware or production static build
+    if (process.env.NODE_ENV !== 'production') {
+      // Variable specifier keeps Netlify's function bundler from pulling in vite.
+      const vitePkg: string = 'vite';
+      const { createServer: createViteServer } = (await import(vitePkg)) as any;
+      const vite = await createViteServer({
+        server: { middlewareMode: true },
+        appType: 'spa',
+      });
+      app.use(vite.middlewares);
+    } else {
+      const distDir = path.resolve(process.cwd(), 'dist');
+      app.use(express.static(distDir));
+      app.get('*', (_req, res) => {
+        res.sendFile(path.join(distDir, 'index.html'));
+      });
+    }
+
+    const PORT = Number(process.env.PORT) || 3000;
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`Markaz Group OS running on http://0.0.0.0:${PORT}`);
     });
   }
 
-  const PORT = Number(process.env.PORT) || 3000;
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Markaz Group OS running on http://0.0.0.0:${PORT}`);
-  });
+  return app;
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+export const appPromise = startServer();
+if (!IS_NETLIFY) {
+  appPromise.catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
+  });
+}
