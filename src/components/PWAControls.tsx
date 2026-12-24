@@ -115,7 +115,7 @@ export const PWAInstallButton: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="crystal-btn mt-4 w-full rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] py-2 text-sm font-bold text-white"
+                className="crystal-btn mt-4 w-full rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] py-2 text-sm font-bold text-white"
               >
                 Close
               </button>

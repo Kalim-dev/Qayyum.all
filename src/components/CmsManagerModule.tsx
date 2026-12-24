@@ -156,7 +156,7 @@ export const CmsManagerModule: React.FC<CmsManagerModuleProps> = ({
       <div className="crystal-card rounded-xl overflow-hidden">
         <div className="crystal-card-header px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <Globe className="h-5 w-5 text-[#5E72E4] dark:text-sky-300" />
+            <Globe className="h-5 w-5 text-[#4F46E5] dark:text-sky-300" />
             <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
               <strong>Website Content Management Center (CMC)</strong>
             </h2>
@@ -177,7 +177,7 @@ export const CmsManagerModule: React.FC<CmsManagerModuleProps> = ({
                 type="button"
                 onClick={handlePublish}
                 disabled={saving}
-                className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-4 py-2 text-xs font-bold text-white disabled:opacity-60"
+                className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-4 py-2 text-xs font-bold text-white disabled:opacity-60"
               >
                 <Save className="h-3.5 w-3.5" />
                 <span>
@@ -215,7 +215,7 @@ export const CmsManagerModule: React.FC<CmsManagerModuleProps> = ({
               onClick={() => setActiveTab(id)}
               className={`crystal-btn inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-bold ${
                 active
-                  ? 'bg-[#5E72E4] text-white shadow-sm'
+                  ? 'bg-[#4F46E5] text-white shadow-sm'
                   : 'crystal-card text-slate-800 dark:text-slate-200 hover:bg-white/90 dark:hover:bg-slate-800/80'
               }`}
             >
@@ -400,7 +400,7 @@ export const CmsManagerModule: React.FC<CmsManagerModuleProps> = ({
                       onChange={(e) =>
                         updateDraft((p) => ({ ...p, [toggle.key]: e.target.checked }))
                       }
-                      className="h-4 w-4 accent-[#059669]"
+                      className="h-4 w-4 accent-[#047857]"
                     />
                   </label>
                 );
@@ -428,7 +428,7 @@ export const CmsManagerModule: React.FC<CmsManagerModuleProps> = ({
               className="crystal-card crystal-hover rounded-xl p-5 space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-bold text-[#059669] dark:text-emerald-400">
+                <span className="font-mono text-xs font-bold text-[#047857] dark:text-emerald-400">
                   Division {div.numberLabel}
                 </span>
                 <button
@@ -444,7 +444,7 @@ export const CmsManagerModule: React.FC<CmsManagerModuleProps> = ({
                   }
                   className="crystal-btn inline-flex items-center gap-1 rounded-md border border-slate-200/80 dark:border-slate-700/80 px-2 py-1 text-[11px] font-bold"
                 >
-                  {div.visible ? <Eye className="h-3 w-3 text-[#059669]" /> : <EyeOff className="h-3 w-3 text-slate-400" />}
+                  {div.visible ? <Eye className="h-3 w-3 text-[#047857]" /> : <EyeOff className="h-3 w-3 text-slate-400" />}
                   <span>{div.visible ? 'Visible' : 'Hidden'}</span>
                 </button>
               </div>
@@ -623,7 +623,7 @@ export const CmsManagerModule: React.FC<CmsManagerModuleProps> = ({
                 />
                 <button
                   type="submit"
-                  className="crystal-btn inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-4 py-2 text-xs font-bold text-white shrink-0"
+                  className="crystal-btn inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-4 py-2 text-xs font-bold text-white shrink-0"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Add Listing</span>
@@ -639,7 +639,7 @@ export const CmsManagerModule: React.FC<CmsManagerModuleProps> = ({
                 className="crystal-card crystal-hover rounded-xl p-4 space-y-3"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#059669] dark:text-emerald-400">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#047857] dark:text-emerald-400">
                     {item.division}
                   </span>
                   <div className="flex items-center gap-2">
@@ -826,7 +826,7 @@ export const CmsManagerModule: React.FC<CmsManagerModuleProps> = ({
                 />
                 <button
                   type="submit"
-                  className="crystal-btn inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-4 py-2 text-xs font-bold text-white"
+                  className="crystal-btn inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-4 py-2 text-xs font-bold text-white"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Add Review</span>
@@ -1024,7 +1024,7 @@ export const CmsManagerModule: React.FC<CmsManagerModuleProps> = ({
                           {inq.status}
                         </span>
                       </div>
-                      <p className="text-xs font-bold text-[#059669] dark:text-emerald-400">
+                      <p className="text-xs font-bold text-[#047857] dark:text-emerald-400">
                         {inq.division} · {inq.subject}
                       </p>
                       <p className="text-xs font-normal text-slate-600 dark:text-slate-300">{inq.message}</p>
@@ -1040,7 +1040,7 @@ export const CmsManagerModule: React.FC<CmsManagerModuleProps> = ({
                             onClick={() => onUpdateInquiryStatus(inq.id, st)}
                             className={`crystal-btn rounded-lg px-2.5 py-1.5 text-xs font-bold border ${
                               inq.status === st
-                                ? 'bg-[#5E72E4] text-white border-[#5E72E4]'
+                                ? 'bg-[#4F46E5] text-white border-[#4F46E5]'
                                 : 'border-slate-200/80 dark:border-slate-700/80 text-slate-800 dark:text-slate-200 hover:bg-white/80 dark:hover:bg-slate-800/80'
                             }`}
                           >

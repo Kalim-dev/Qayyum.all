@@ -365,7 +365,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <KeyRound className="h-4 w-4 text-[#059669]" />
+              <KeyRound className="h-4 w-4 text-[#047857]" />
               <span>User Management & Cross-Device Portal Access ({db.users.length})</span>
             </h2>
             <p className="text-xs font-normal text-slate-600 dark:text-slate-400 mt-1 max-w-3xl">
@@ -379,7 +379,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
               onClick={handleCopyPortalLink}
               className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 px-3 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap"
             >
-              {copiedPortalLink ? <Check className="h-3.5 w-3.5 text-[#059669]" /> : <Copy className="h-3.5 w-3.5" />}
+              {copiedPortalLink ? <Check className="h-3.5 w-3.5 text-[#047857]" /> : <Copy className="h-3.5 w-3.5" />}
               <span>{copiedPortalLink ? 'Portal Link Copied' : 'Copy Portal Login Link'}</span>
             </button>
             <button
@@ -394,7 +394,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
                 setNewUserUnits([]);
                 setShowAddUser(true);
               }}
-              className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-1.5 text-xs font-bold text-white whitespace-nowrap shadow-sm"
+              className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-1.5 text-xs font-bold text-white whitespace-nowrap shadow-sm"
             >
               <Plus className="h-3.5 w-3.5" />
               Add User / Client Login
@@ -403,13 +403,13 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
         </div>
 
         <div className="rounded-lg border border-blue-200/80 dark:border-blue-900/40 bg-blue-50/70 dark:bg-blue-950/30 px-3.5 py-2.5 text-xs text-slate-700 dark:text-slate-300">
-          <strong className="font-bold text-[#344767] dark:text-white">Published URL Tip:</strong>{' '}
+          <strong className="font-bold text-[#0F172A] dark:text-white">Published URL Tip:</strong>{' '}
           The preview URL and your published URL each store their own local database. When sharing the published link with a client,
           create or verify their user passcode directly on the live published URL (and set <code className="font-mono font-bold">OWNER_PASSCODE</code> in Secrets if you want the Owner passcode synced automatically).
         </div>
 
         {(passcodeMsg || userBanner) && (
-          <p className="text-xs font-bold text-[#059669] dark:text-emerald-400">
+          <p className="text-xs font-bold text-[#047857] dark:text-emerald-400">
             {userBanner || passcodeMsg}
           </p>
         )}
@@ -452,7 +452,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
                           !u.active
                             ? 'bg-red-600/10 text-red-700 dark:text-red-400'
                             : hasPin
-                              ? 'bg-emerald-600/10 text-[#059669] dark:text-emerald-400'
+                              ? 'bg-emerald-600/10 text-[#047857] dark:text-emerald-400'
                               : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
                         }`}
                       >
@@ -533,7 +533,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Building2 className="h-4 w-4 text-[#5E72E4]" />
+              <Building2 className="h-4 w-4 text-[#4F46E5]" />
               <span>Multi-Business Organization ({db.businessUnits.length} Registered Businesses)</span>
             </h2>
             <p className="text-xs font-normal text-slate-500 mt-0.5">
@@ -543,14 +543,14 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
           <button
             type="button"
             onClick={openAddUnitModal}
-            className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-2 text-xs font-bold text-white shadow-sm"
+            className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-2 text-xs font-bold text-white shadow-sm"
           >
             <Plus className="h-3.5 w-3.5" />
             Add New Business
           </button>
         </div>
 
-        {buMsg && <p className="text-xs font-bold text-[#059669] dark:text-emerald-400">{buMsg}</p>}
+        {buMsg && <p className="text-xs font-bold text-[#047857] dark:text-emerald-400">{buMsg}</p>}
         {buErr && !unitModalMode && <p className="text-xs font-bold text-red-600 dark:text-red-400">{buErr}</p>}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -562,13 +562,13 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-mono text-[11px] font-bold text-[#5E72E4] dark:text-[#8294F2]">
+                    <span className="font-mono text-[11px] font-bold text-[#4F46E5] dark:text-[#A5B4FC]">
                       {u.code}
                     </span>
                     <span
                       className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
                         u.active
-                          ? 'bg-emerald-600/10 text-[#059669] dark:text-emerald-400'
+                          ? 'bg-emerald-600/10 text-[#047857] dark:text-emerald-400'
                           : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
                       }`}
                     >
@@ -669,7 +669,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Fingerprint className="h-5 w-5 text-[#059669]" />
+              <Fingerprint className="h-5 w-5 text-[#047857]" />
               <span>Fingerprint & Biometric Passkeys (WebAuthn)</span>
             </h2>
             <p className="mt-1 text-xs font-normal text-slate-600 dark:text-slate-400 max-w-2xl">
@@ -686,7 +686,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
               <Download className="h-3.5 w-3.5" />
               Export Full DB Backup (JSON)
             </button>
-            <label className="crystal-btn cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-blue-600/35 bg-blue-600/10 hover:bg-blue-600/20 px-3.5 py-2 text-xs font-bold text-[#5E72E4] dark:text-blue-300 whitespace-nowrap">
+            <label className="crystal-btn cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-blue-600/35 bg-blue-600/10 hover:bg-blue-600/20 px-3.5 py-2 text-xs font-bold text-[#4F46E5] dark:text-blue-300 whitespace-nowrap">
               <span>Restore Backup (JSON)</span>
               <input
                 type="file"
@@ -711,7 +711,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
             </label>
           </div>
         </div>
-        {restoreMsg && <p className="mt-2 text-xs font-bold text-[#059669] dark:text-emerald-400">{restoreMsg}</p>}
+        {restoreMsg && <p className="mt-2 text-xs font-bold text-[#047857] dark:text-emerald-400">{restoreMsg}</p>}
         {restoreErr && <p className="mt-2 text-xs font-bold text-red-600 dark:text-red-400">{restoreErr}</p>}
 
         <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -730,14 +730,14 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
             type="button"
             onClick={handleEnrollFingerprint}
             disabled={enrolling}
-            className="crystal-btn inline-flex items-center gap-2 rounded-lg bg-[#059669] hover:bg-emerald-700 px-4 py-2 text-xs font-bold text-white disabled:opacity-60 whitespace-nowrap shadow-sm"
+            className="crystal-btn inline-flex items-center gap-2 rounded-lg bg-[#047857] hover:bg-emerald-700 px-4 py-2 text-xs font-bold text-white disabled:opacity-60 whitespace-nowrap shadow-sm"
           >
             <Fingerprint className="h-4 w-4" />
             <span>{enrolling ? 'Touch Sensor...' : 'Enroll This Device Fingerprint'}</span>
           </button>
         </div>
 
-        {bioMsg && <p className="mt-3 text-xs font-bold text-[#059669] dark:text-emerald-400">{bioMsg}</p>}
+        {bioMsg && <p className="mt-3 text-xs font-bold text-[#047857] dark:text-emerald-400">{bioMsg}</p>}
         {bioErr && <p className="mt-3 text-xs font-bold text-red-600 dark:text-red-400">{bioErr}</p>}
 
         <div className="mt-4 divide-y divide-slate-200/70 dark:divide-slate-800 border-t border-slate-200/70 dark:border-slate-800 pt-3">
@@ -775,7 +775,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <DatabaseBackup className="h-4 w-4 text-[#5E72E4] dark:text-[#8294F2]" />
+              <DatabaseBackup className="h-4 w-4 text-[#4F46E5] dark:text-[#A5B4FC]" />
               <span>Verified Server Backup Snapshots ({(db.backupSnapshots || []).length})</span>
             </h2>
             <p className="text-xs font-normal text-slate-600 dark:text-slate-400">
@@ -798,7 +798,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
                 setSnapshotBusy(false);
               }
             }}
-            className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-2 text-xs font-bold text-white disabled:opacity-60 shadow-sm"
+            className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-2 text-xs font-bold text-white disabled:opacity-60 shadow-sm"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>{snapshotBusy ? 'Creating Snapshot...' : 'Create Server Snapshot'}</span>
@@ -844,7 +844,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
                       {snap.counts.orders} orders · {snap.counts.customers} cust · {snap.counts.expenses} exp
                     </td>
                     <td className="py-2.5 pr-3 font-mono text-[11px]">
-                      <span className="inline-flex items-center gap-1 rounded bg-emerald-600/10 px-2 py-0.5 font-bold text-[#059669] dark:text-emerald-400">
+                      <span className="inline-flex items-center gap-1 rounded bg-emerald-600/10 px-2 py-0.5 font-bold text-[#047857] dark:text-emerald-400">
                         <ShieldCheck className="h-3 w-3" />
                         {snap.checksumSha256.slice(0, 12)}...
                       </span>
@@ -885,7 +885,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
                         <button
                           type="button"
                           onClick={() => setConfirmRestoreId(snap.id)}
-                          className="crystal-btn inline-flex items-center gap-1 rounded-md border border-blue-600/35 bg-blue-600/10 px-2.5 py-1 text-[11px] font-bold text-[#5E72E4] dark:text-blue-300 hover:bg-blue-600/20"
+                          className="crystal-btn inline-flex items-center gap-1 rounded-md border border-blue-600/35 bg-blue-600/10 px-2.5 py-1 text-[11px] font-bold text-[#4F46E5] dark:text-blue-300 hover:bg-blue-600/20"
                         >
                           <RotateCcw className="h-3 w-3" />
                           Restore
@@ -1000,8 +1000,8 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
               onClick={() => setLogTab('audit')}
               className={`crystal-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold ${
                 logTab === 'audit'
-                  ? 'bg-[#5E72E4] text-white'
-                  : 'border border-slate-200 dark:border-slate-700 text-[#344767] dark:text-slate-200'
+                  ? 'bg-[#4F46E5] text-white'
+                  : 'border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-slate-200'
               }`}
             >
               <ScrollText className="h-3.5 w-3.5" />
@@ -1012,8 +1012,8 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
               onClick={() => setLogTab('messages')}
               className={`crystal-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold ${
                 logTab === 'messages'
-                  ? 'bg-[#5E72E4] text-white'
-                  : 'border border-slate-200 dark:border-slate-700 text-[#344767] dark:text-slate-200'
+                  ? 'bg-[#4F46E5] text-white'
+                  : 'border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-slate-200'
               }`}
             >
               <MessageSquare className="h-3.5 w-3.5" />
@@ -1130,7 +1130,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white"
                 >
                   Save Passcode
                 </button>
@@ -1355,7 +1355,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
                   type="checkbox"
                   checked={buActive}
                   onChange={(e) => setBuActive(e.target.checked)}
-                  className="h-4 w-4 accent-[#5E72E4]"
+                  className="h-4 w-4 accent-[#4F46E5]"
                 />
                 <span>Business Unit Active</span>
               </label>
@@ -1372,7 +1372,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white"
                 >
                   {unitModalMode === 'edit' ? 'Save Business Changes' : 'Add Business Unit'}
                 </button>
@@ -1517,7 +1517,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
                         type="checkbox"
                         checked={newUserUnits.includes(bu.id)}
                         onChange={() => toggleUnitInList(newUserUnits, bu.id, setNewUserUnits)}
-                        className="h-3.5 w-3.5 accent-[#5E72E4]"
+                        className="h-3.5 w-3.5 accent-[#4F46E5]"
                       />
                       <span className="truncate">{bu.code} · {bu.name}</span>
                     </label>
@@ -1536,7 +1536,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white"
                 >
                   Create Account
                 </button>
@@ -1676,7 +1676,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
                             type="checkbox"
                             checked={editUserUnits.includes(bu.id)}
                             onChange={() => toggleUnitInList(editUserUnits, bu.id, setEditUserUnits)}
-                            className="h-3.5 w-3.5 accent-[#5E72E4]"
+                            className="h-3.5 w-3.5 accent-[#4F46E5]"
                           />
                           <span className="truncate">{bu.code} · {bu.name}</span>
                         </label>
@@ -1689,7 +1689,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
                       type="checkbox"
                       checked={editUserActive}
                       onChange={(e) => setEditUserActive(e.target.checked)}
-                      className="h-4 w-4 accent-[#5E72E4]"
+                      className="h-4 w-4 accent-[#4F46E5]"
                     />
                     <span>Account Active</span>
                   </label>
@@ -1707,7 +1707,7 @@ export const SecurityAdminModule: React.FC<SecurityAdminModuleProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white"
                 >
                   Save Changes
                 </button>

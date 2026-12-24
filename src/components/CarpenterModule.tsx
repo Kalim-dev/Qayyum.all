@@ -654,7 +654,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
     <div className="space-y-5">
       {/* Top Navigation Bar */}
       <div className="crystal-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3 no-print">
-        <div className="inline-flex flex-wrap items-center rounded-xl bg-[#F8F9FA] dark:bg-[#0B173D] border border-[#E9ECEF] dark:border-white/10 p-1 gap-1">
+        <div className="inline-flex flex-wrap items-center rounded-xl bg-[#F1F5F9] dark:bg-[#0B1226] border border-[#E2E8F0] dark:border-white/10 p-1 gap-1">
           {(
             [
               ['orders', `Orders & Billing (${db.carpenterOrders.length})`],
@@ -673,8 +673,8 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
               onClick={() => setTab(key)}
               className={`px-3 py-1.5 text-xs font-bold rounded-lg whitespace-nowrap shrink-0 transition-all ${
                 tab === key
-                  ? 'crystal-btn bg-[#5E72E4] text-white shadow-xs'
-                  : 'text-[#344767] dark:text-slate-200 hover:bg-white dark:hover:bg-white/10'
+                  ? 'crystal-btn bg-[#4F46E5] text-white shadow-xs'
+                  : 'text-[#0F172A] dark:text-slate-200 hover:bg-white dark:hover:bg-white/10'
               }`}
             >
               {label}
@@ -686,7 +686,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
           <button
             type="button"
             onClick={handleOpenNewOrder}
-            className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap shadow-xs"
+            className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap shadow-xs"
           >
             <Plus className="h-3.5 w-3.5" />
             New CNC Order
@@ -712,7 +712,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
             </div>
             <div className="crystal-card crystal-hover rounded-xl p-3.5">
               <p className="text-[11px] font-bold uppercase text-slate-500">Collected (وصول شدہ)</p>
-              <p className="mt-1 text-lg font-bold font-mono text-[#059669] dark:text-emerald-400">
+              <p className="mt-1 text-lg font-bold font-mono text-[#047857] dark:text-emerald-400">
                 {formatPKR(db.carpenterOrders.reduce((s, o) => s + o.advancePaid, 0))}
               </p>
             </div>
@@ -776,7 +776,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                   return (
                     <tr key={o.id} className="hover:bg-blue-50/40 dark:hover:bg-slate-800/30 transition-colors">
                       <td className="px-3 py-3">
-                        <span className="font-mono font-bold text-[#5E72E4] dark:text-blue-400">
+                        <span className="font-mono font-bold text-[#4F46E5] dark:text-blue-400">
                           {o.orderNo}
                         </span>
                         {o.invoiceNo && (
@@ -810,7 +810,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                           {o.designName} ({o.material})
                         </span>
                         {o.designAttachmentName && (
-                          <span className="block text-[10px] font-bold text-[#5E72E4] dark:text-[#8294F2]">
+                          <span className="block text-[10px] font-bold text-[#4F46E5] dark:text-[#A5B4FC]">
                             File: {o.designAttachmentName}
                           </span>
                         )}
@@ -821,7 +821,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                         <span className="block text-[11px] text-slate-500">
                           Qty {o.quantity} · {o.pricingMode || 'Per Sq.ft'}
                         </span>
-                        <span className="block text-[11px] text-[#5E72E4] dark:text-sky-400">
+                        <span className="block text-[11px] text-[#4F46E5] dark:text-sky-400">
                           CNC Hours: {o.machineHoursSpent || 0}h
                         </span>
                       </td>
@@ -829,12 +829,12 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                         <span className="font-bold text-slate-900 dark:text-white">
                           {formatPKR(o.totalAmount)}
                         </span>
-                        <span className="block text-[11px] text-[#059669] dark:text-emerald-400">
+                        <span className="block text-[11px] text-[#047857] dark:text-emerald-400">
                           Paid: {formatPKR(o.advancePaid)}
                         </span>
                         <span
                           className={`block text-[11px] font-bold ${
-                            due > 0 ? 'text-amber-700 dark:text-amber-400' : 'text-[#059669]'
+                            due > 0 ? 'text-amber-700 dark:text-amber-400' : 'text-[#047857]'
                           }`}
                         >
                           Due: {formatPKR(due)}
@@ -860,7 +860,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                           <span
                             className={
                               payStat === 'Paid' || payStat === 'Overpaid'
-                                ? 'text-[#059669]'
+                                ? 'text-[#047857]'
                                 : payStat === 'Partial'
                                   ? 'text-amber-700'
                                   : 'text-red-600'
@@ -871,7 +871,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                           <button
                             type="button"
                             onClick={() => setHistoryOrder(o)}
-                            className="inline-flex items-center gap-0.5 text-[#5E72E4] dark:text-[#8294F2] hover:underline"
+                            className="inline-flex items-center gap-0.5 text-[#4F46E5] dark:text-[#A5B4FC] hover:underline"
                           >
                             <History className="h-3 w-3" />
                             Log
@@ -893,7 +893,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                               setPayError('');
                               setPayIdemKey(`pay-${o.id}-${Date.now()}`);
                             }}
-                            className="crystal-btn inline-flex items-center gap-1 rounded-md bg-[#059669] px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700"
+                            className="crystal-btn inline-flex items-center gap-1 rounded-md bg-[#047857] px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700"
                           >
                             <Receipt className="h-3 w-3" />
                             {due > 0 ? 'Collect' : 'Pay/Adjust'}
@@ -904,7 +904,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                           onClick={() => setBillOrder(o)}
                           className="crystal-btn inline-flex items-center gap-1 rounded-md border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900 px-2.5 py-1 text-xs font-bold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800"
                         >
-                          <Printer className="h-3 w-3 text-[#5E72E4] dark:text-[#8294F2]" />
+                          <Printer className="h-3 w-3 text-[#4F46E5] dark:text-[#A5B4FC]" />
                           Bill
                         </button>
                       </td>
@@ -1039,7 +1039,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
         <div className="space-y-4">
           <div className="crystal-card rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 no-print">
             <div className="flex items-center gap-3">
-              <CalendarRange className="h-4 w-4 text-[#5E72E4] dark:text-[#8294F2]" />
+              <CalendarRange className="h-4 w-4 text-[#4F46E5] dark:text-[#A5B4FC]" />
               <label htmlFor="cnc-report-month" className="text-xs font-bold">
                 Report Period (مہینہ منتخب کریں):
               </label>
@@ -1058,7 +1058,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
             <button
               type="button"
               onClick={() => window.print()}
-              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-1.5 text-xs font-bold text-white"
+              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-1.5 text-xs font-bold text-white"
             >
               <Printer className="h-3.5 w-3.5" />
               Print Monthly Report
@@ -1072,7 +1072,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
             </div>
             <div className="crystal-card rounded-xl p-4">
               <p className="text-xs font-bold text-slate-500">Completed</p>
-              <p className="mt-1 text-xl font-bold font-mono text-[#059669]">
+              <p className="mt-1 text-xl font-bold font-mono text-[#047857]">
                 {monthlyReport.ordersCompleted}
               </p>
             </div>
@@ -1088,7 +1088,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
             </div>
             <div className="crystal-card rounded-xl p-4">
               <p className="text-xs font-bold text-slate-500">Payments Received</p>
-              <p className="mt-1 text-xl font-bold font-mono text-[#059669]">
+              <p className="mt-1 text-xl font-bold font-mono text-[#047857]">
                 {formatPKR(monthlyReport.totalCollected)}
               </p>
             </div>
@@ -1100,15 +1100,15 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
             </div>
             <div className="crystal-card rounded-xl p-4">
               <p className="text-xs font-bold text-slate-500">Net Cash Flow</p>
-              <p className="mt-1 text-xl font-bold font-mono text-[#5E72E4] dark:text-[#8294F2]">
+              <p className="mt-1 text-xl font-bold font-mono text-[#4F46E5] dark:text-[#A5B4FC]">
                 {formatPKR(monthlyReport.netCashFlow)}
               </p>
             </div>
-            <div className="crystal-card rounded-xl p-4 border-2 border-[#059669]/40">
+            <div className="crystal-card rounded-xl p-4 border-2 border-[#047857]/40">
               <p className="text-xs font-bold text-slate-500">Net Profit (Accrual)</p>
               <p
                 className={`mt-1 text-xl font-bold font-mono ${
-                  monthlyReport.netProfit >= 0 ? 'text-[#059669]' : 'text-red-600'
+                  monthlyReport.netProfit >= 0 ? 'text-[#047857]' : 'text-red-600'
                 }`}
               >
                 {formatPKR(monthlyReport.netProfit)}
@@ -1175,7 +1175,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                   setCadCode(`CAD-DR-${101 + db.carpenterDesigns.length}`);
                   setShowDesignModal(true);
                 }}
-                className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#0d9488] hover:bg-teal-700 px-3.5 py-2 text-xs font-bold text-white"
+                className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] hover:bg-teal-700 px-3.5 py-2 text-xs font-bold text-white"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add CAD / CNC Design
@@ -1185,7 +1185,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {db.carpenterDesigns.map((d) => (
               <div key={d.id} className="crystal-card crystal-hover rounded-xl p-5">
-                <p className="text-xs font-mono font-bold text-[#5E72E4] dark:text-blue-400">
+                <p className="text-xs font-mono font-bold text-[#4F46E5] dark:text-blue-400">
                   {d.designCode} · {d.category} · {d.version}
                 </p>
                 <h3 className="mt-1 text-sm font-bold text-slate-900 dark:text-white">{d.name}</h3>
@@ -1203,7 +1203,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                   </div>
                   <div className="flex justify-between">
                     <span className="font-sans font-normal text-slate-500">CNC File</span>
-                    <span className="text-[#059669] dark:text-emerald-400 font-bold">{d.cadFileName}</span>
+                    <span className="text-[#047857] dark:text-emerald-400 font-bold">{d.cadFileName}</span>
                   </div>
                 </div>
               </div>
@@ -1224,7 +1224,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
             </div>
             <div className="crystal-card crystal-hover rounded-xl p-4">
               <p className="text-xs font-bold text-slate-500">Net Profit (After COGS &amp; OpEx)</p>
-              <p className="mt-1 text-lg font-bold font-mono tabular-nums text-[#059669] dark:text-emerald-400">
+              <p className="mt-1 text-lg font-bold font-mono tabular-nums text-[#047857] dark:text-emerald-400">
                 {formatPKR(partnerSummary.netProfit)}
               </p>
             </div>
@@ -1250,7 +1250,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
               <button
                 type="button"
                 onClick={() => setShowPartnerModal(true)}
-                className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3 py-1.5 text-xs font-bold text-white"
+                className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3 py-1.5 text-xs font-bold text-white"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add Partnership Entry
@@ -1284,7 +1284,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                     <td className="px-4 py-3 text-right font-mono font-bold">{formatPKR(entry.amount)}</td>
                     <td className="px-4 py-3 text-right">
                       {entry.verifiedByPartner ? (
-                        <span className="inline-flex items-center gap-1 text-[#059669] font-bold">
+                        <span className="inline-flex items-center gap-1 text-[#047857] font-bold">
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           Verified
                         </span>
@@ -1317,7 +1317,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
                   New Q&amp;A CNC Work Order
                 </h3>
-                <p className="text-xs font-mono font-bold text-[#5E72E4] dark:text-sky-400">
+                <p className="text-xs font-mono font-bold text-[#4F46E5] dark:text-sky-400">
                   Auto Order #: {autoOrderPreviewNo}
                 </p>
               </div>
@@ -1348,7 +1348,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowInlineCustBox((v) => !v)}
-                    className="inline-flex items-center gap-1 rounded border border-[#5E72E4] px-2 py-1 text-[11px] font-bold text-[#5E72E4] dark:text-[#8294F2] hover:bg-blue-50 dark:hover:bg-slate-800"
+                    className="inline-flex items-center gap-1 rounded border border-[#4F46E5] px-2 py-1 text-[11px] font-bold text-[#4F46E5] dark:text-[#A5B4FC] hover:bg-blue-50 dark:hover:bg-slate-800"
                   >
                     <UserPlus className="h-3 w-3" />
                     {showInlineCustBox ? 'Hide Quick Form' : '+ Quick Register Customer'}
@@ -1357,7 +1357,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
 
                 {showInlineCustBox ? (
                   <div className="rounded-lg bg-blue-50/60 dark:bg-slate-900/80 p-3 space-y-2 text-xs">
-                    <p className="font-bold text-[#5E72E4] dark:text-[#8294F2]">
+                    <p className="font-bold text-[#4F46E5] dark:text-[#A5B4FC]">
                       Register &amp; Link Customer Immediately (Preserves Order Inputs)
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -1387,7 +1387,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                       type="button"
                       disabled={busy}
                       onClick={handleCreateInlineCustomer}
-                      className="rounded-lg bg-[#059669] px-3 py-1.5 text-xs font-bold text-white"
+                      className="rounded-lg bg-[#047857] px-3 py-1.5 text-xs font-bold text-white"
                     >
                       Save &amp; Select Customer
                     </button>
@@ -1569,7 +1569,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                     className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-1.5 text-[11px]"
                   />
                   {designAttachName && (
-                    <span className="text-[10px] font-bold text-[#059669]">Attached: {designAttachName}</span>
+                    <span className="text-[10px] font-bold text-[#047857]">Attached: {designAttachName}</span>
                   )}
                 </div>
               </div>
@@ -1808,7 +1808,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                 <span className="font-bold text-slate-900 dark:text-white">
                   Net Bill: {formatPKR(liveEstimate.netAmount)}
                 </span>
-                <span className="font-bold text-[#059669] dark:text-emerald-400">
+                <span className="font-bold text-[#047857] dark:text-emerald-400">
                   Balance Due: {formatPKR(Math.max(0, liveEstimate.netAmount - (Number(advancePaid) || 0)))}
                 </span>
               </div>
@@ -1824,7 +1824,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                 <button
                   type="submit"
                   disabled={busy}
-                  className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white disabled:opacity-60"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60"
                 >
                   {busy ? 'Creating...' : 'Create Order & CNC Job'}
                 </button>
@@ -1960,7 +1960,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                 <button
                   type="submit"
                   disabled={busy}
-                  className="crystal-btn px-4 py-2 rounded-lg bg-[#059669] hover:bg-emerald-700 text-white font-bold"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#047857] hover:bg-emerald-700 text-white font-bold"
                 >
                   {busy ? 'Posting...' : 'Post Payment'}
                 </button>
@@ -2040,7 +2040,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                     <button
                       type="button"
                       onClick={() => window.print()}
-                      className="crystal-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#344767] hover:bg-[#1E293B] text-xs font-bold text-white"
+                      className="crystal-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-xs font-bold text-white"
                     >
                       <Printer className="h-3.5 w-3.5" />
                       Print Tag
@@ -2118,7 +2118,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                 >
                   Cancel
                 </button>
-                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white">
+                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white">
                   Post Entry
                 </button>
               </div>
@@ -2252,7 +2252,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                 >
                   Cancel
                 </button>
-                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#0d9488] text-xs font-bold text-white">
+                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#0F766E] text-xs font-bold text-white">
                   Save CAD Design
                 </button>
               </div>

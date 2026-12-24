@@ -1,4 +1,4 @@
-const CACHE_NAME = 'markaz-os-v1';
+const CACHE_NAME = 'markaz-os-v2';
 const APP_SHELL = ['/', '/manifest.webmanifest', '/icon.svg', '/pwa-192x192.png', '/pwa-512x512.png', '/apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {

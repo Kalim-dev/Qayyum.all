@@ -194,14 +194,14 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
     badgeGradient: string;
     Icon: React.ComponentType<{ className?: string }>;
   }[] = [
-    { key: 'sales', label: t.sales, value: kpis.sales, tone: 'text-[#344767] dark:text-white', badgeGradient: 'from-[#5E72E4] to-[#825EE4]', Icon: TrendingUp },
-    { key: 'collections', label: t.collections, value: kpis.collections, tone: 'text-[#2DCE89] dark:text-emerald-400', badgeGradient: 'from-[#2DCE89] to-[#2DCECC]', Icon: Coins },
-    { key: 'expenses', label: t.expenses, value: kpis.expenses, tone: 'text-[#FB6340] dark:text-amber-400', badgeGradient: 'from-[#F5365C] to-[#FB6340]', Icon: Receipt },
-    { key: 'netProfit', label: t.netProfit, value: kpis.netProfit, tone: kpis.netProfit >= 0 ? 'text-[#2DCE89] dark:text-emerald-400' : 'text-[#F5365C] dark:text-red-400', badgeGradient: 'from-[#11CDEF] to-[#1171EF]', Icon: Banknote },
-    { key: 'cashInHand', label: t.cashInHand, value: kpis.cashInHand, tone: 'text-[#344767] dark:text-white', badgeGradient: 'from-[#FB6340] to-[#FBB140]', Icon: Wallet },
-    { key: 'bankBalance', label: t.bankBalance, value: kpis.bankBalance, tone: 'text-[#5E72E4] dark:text-[#8294F2]', badgeGradient: 'from-[#5E72E4] to-[#1171EF]', Icon: Landmark },
-    { key: 'receivables', label: t.receivables, value: kpis.receivables, tone: 'text-[#344767] dark:text-white', badgeGradient: 'from-[#8965E0] to-[#BC65E0]', Icon: ArrowUpRight },
-    { key: 'payables', label: t.payables, value: kpis.payables, tone: 'text-[#F5365C] dark:text-red-400', badgeGradient: 'from-[#F5365C] to-[#F56036]', Icon: CreditCard },
+    { key: 'sales', label: t.sales, value: kpis.sales, tone: 'text-[#0F172A] dark:text-white', badgeGradient: 'from-[#4F46E5] to-[#7C3AED]', Icon: TrendingUp },
+    { key: 'collections', label: t.collections, value: kpis.collections, tone: 'text-[#10B981] dark:text-emerald-400', badgeGradient: 'from-[#10B981] to-[#0D9488]', Icon: Coins },
+    { key: 'expenses', label: t.expenses, value: kpis.expenses, tone: 'text-[#EA580C] dark:text-amber-400', badgeGradient: 'from-[#E11D48] to-[#EA580C]', Icon: Receipt },
+    { key: 'netProfit', label: t.netProfit, value: kpis.netProfit, tone: kpis.netProfit >= 0 ? 'text-[#10B981] dark:text-emerald-400' : 'text-[#E11D48] dark:text-red-400', badgeGradient: 'from-[#0EA5E9] to-[#2563EB]', Icon: Banknote },
+    { key: 'cashInHand', label: t.cashInHand, value: kpis.cashInHand, tone: 'text-[#0F172A] dark:text-white', badgeGradient: 'from-[#EA580C] to-[#D97706]', Icon: Wallet },
+    { key: 'bankBalance', label: t.bankBalance, value: kpis.bankBalance, tone: 'text-[#4F46E5] dark:text-[#A5B4FC]', badgeGradient: 'from-[#4F46E5] to-[#2563EB]', Icon: Landmark },
+    { key: 'receivables', label: t.receivables, value: kpis.receivables, tone: 'text-[#0F172A] dark:text-white', badgeGradient: 'from-[#7C3AED] to-[#9333EA]', Icon: ArrowUpRight },
+    { key: 'payables', label: t.payables, value: kpis.payables, tone: 'text-[#E11D48] dark:text-red-400', badgeGradient: 'from-[#E11D48] to-[#EA580C]', Icon: CreditCard },
   ];
 
   const handleTriggerDigest = async () => {
@@ -219,7 +219,7 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
       {/* Argon Minimal Filter Toolbar Card */}
       <div className="crystal-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center rounded-lg border border-[#E9ECEF] dark:border-white/15 bg-[#F8F9FA] dark:bg-[#051139] p-1">
+          <div className="inline-flex items-center rounded-lg border border-[#E2E8F0] dark:border-white/15 bg-[#F1F5F9] dark:bg-[#070B1E] p-1">
             {(['today', 'week', 'month', 'year'] as const).map((p) => (
               <button
                 key={p}
@@ -227,8 +227,8 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
                 onClick={() => setPeriod(p)}
                 className={`crystal-btn px-3 py-1.5 text-xs font-bold rounded-md whitespace-nowrap shrink-0 ${
                   period === p
-                    ? 'bg-[#5E72E4] text-white shadow-xs'
-                    : 'text-[#67748E] dark:text-[#A8B8D8] hover:text-[#344767] dark:hover:text-white'
+                    ? 'bg-[#4F46E5] text-white shadow-xs'
+                    : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white'
                 }`}
               >
                 {t[p]}
@@ -243,7 +243,7 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
             id="unit-filter"
             value={unitFilter}
             onChange={(e) => onUnitFilterChange(e.target.value)}
-            className="rounded-lg border border-[#E9ECEF] dark:border-white/15 bg-white dark:bg-[#051139] px-3 py-2 text-xs font-bold text-[#344767] dark:text-white focus:outline-none focus:border-[#5E72E4]"
+            className="rounded-lg border border-[#E2E8F0] dark:border-white/15 bg-white dark:bg-[#070B1E] px-3 py-2 text-xs font-bold text-[#0F172A] dark:text-white focus:outline-none focus:border-[#4F46E5]"
           >
             <option value="all">{t.allBusinesses}</option>
             {db.businessUnits.map((u) => (
@@ -259,7 +259,7 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
             <button
               type="button"
               onClick={() => onNavigateModule('reports')}
-              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-[#5E72E4]/35 bg-[#5E72E4]/10 px-3 py-2 text-xs font-bold text-[#5E72E4] dark:text-[#8294F2] hover:bg-[#5E72E4]/20 whitespace-nowrap shrink-0"
+              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-[#4F46E5]/35 bg-[#4F46E5]/10 px-3 py-2 text-xs font-bold text-[#4F46E5] dark:text-[#A5B4FC] hover:bg-[#4F46E5]/20 whitespace-nowrap shrink-0"
             >
               <span>Audits & PDF</span>
             </button>
@@ -268,7 +268,7 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
             <button
               type="button"
               onClick={handleTriggerDigest}
-              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-[#2DCE89]/40 bg-[#2DCE89]/10 px-3 py-2 text-xs font-bold text-[#1AAE6F] dark:text-emerald-400 hover:bg-[#2DCE89]/20 whitespace-nowrap shrink-0"
+              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-2 text-xs font-bold text-[#047857] dark:text-emerald-400 hover:bg-[#10B981]/20 whitespace-nowrap shrink-0"
             >
               <MessageSquareShare className="h-3.5 w-3.5" />
               <span>WhatsApp Digest</span>
@@ -277,7 +277,7 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
           <button
             type="button"
             onClick={handleDownloadDashboardPdf}
-            className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#2DCE89] hover:bg-[#24A46D] px-3 py-2 text-xs font-bold text-white shadow-xs whitespace-nowrap shrink-0"
+            className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#10B981] hover:bg-[#047857] px-3 py-2 text-xs font-bold text-white shadow-xs whitespace-nowrap shrink-0"
           >
             <FileDown className="h-3.5 w-3.5" />
             <span>{t.downloadPdf}</span>
@@ -285,7 +285,7 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
           <button
             type="button"
             onClick={exportGroupCsv}
-            className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-[#E9ECEF] dark:border-white/15 bg-white dark:bg-[#051139] px-3 py-2 text-xs font-bold text-[#344767] dark:text-white hover:bg-[#F8F9FA] dark:hover:bg-white/10 whitespace-nowrap shrink-0"
+            className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-white/15 bg-white dark:bg-[#070B1E] px-3 py-2 text-xs font-bold text-[#0F172A] dark:text-white hover:bg-[#F1F5F9] dark:hover:bg-white/10 whitespace-nowrap shrink-0"
           >
             <Download className="h-3.5 w-3.5" />
             <span>{t.exportCsv}</span>
@@ -293,7 +293,7 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
           <button
             type="button"
             onClick={() => window.print()}
-            className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-2 text-xs font-bold text-white shadow-xs whitespace-nowrap shrink-0"
+            className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-2 text-xs font-bold text-white shadow-xs whitespace-nowrap shrink-0"
           >
             <Printer className="h-3.5 w-3.5" />
             <span>{t.printReport}</span>
@@ -314,7 +314,7 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">
-                  <strong className="block text-[11px] font-bold uppercase tracking-wider text-[#67748E] dark:text-white/60 leading-snug truncate">
+                  <strong className="block text-[11px] font-bold uppercase tracking-wider text-[#475569] dark:text-white/60 leading-snug truncate">
                     {card.label}
                   </strong>
                   <p
@@ -335,7 +335,7 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
               </div>
               <p
                 dir="ltr"
-                className={`mt-2 text-xs font-normal font-mono tabular-nums text-[#8392AB] dark:text-white/60 whitespace-nowrap ${
+                className={`mt-2 text-xs font-normal font-mono tabular-nums text-[#64748B] dark:text-white/60 whitespace-nowrap ${
                   lang === 'ur' ? 'text-right' : 'text-left'
                 }`}
               >
@@ -349,11 +349,11 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
       {/* Per-Business Health Tiles */}
       <section aria-label="Business Units Overview" className="crystal-card rounded-2xl overflow-hidden">
         <div className="crystal-card-header px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-[#344767] dark:text-white">
+          <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">
             <strong>{t.businessHealthTitle}</strong>
           </h2>
           <div className="flex items-center gap-3">
-            <span className="text-xs font-bold text-[#67748E] dark:text-[#A8B8D8]">
+            <span className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">
               {db.businessUnits.length} {t.businessHealthSub}
             </span>
             {hasPermission(role, 'admin', 'view') && (
@@ -383,28 +383,28 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-xs font-mono font-bold text-[#8392AB] dark:text-white/60">
+                    <p className="text-xs font-mono font-bold text-[#64748B] dark:text-white/60">
                       {unit.code} · {unit.ownershipPercent}% Equity
                       {unit.active === false ? ' · Paused' : ''}
                     </p>
-                    <h3 className="mt-0.5 text-base font-bold text-[#344767] dark:text-white group-hover:text-[#5E72E4] dark:group-hover:text-[#8294F2] transition-colors">
+                    <h3 className="mt-0.5 text-base font-bold text-[#0F172A] dark:text-white group-hover:text-[#4F46E5] dark:group-hover:text-[#A5B4FC] transition-colors">
                       {lang === 'ur' ? unit.nameUr : unit.name}
                     </h3>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#8392AB] group-hover:text-[#5E72E4] dark:group-hover:text-white shrink-0" />
+                  <ArrowUpRight className="h-4 w-4 text-[#64748B] group-hover:text-[#4F46E5] dark:group-hover:text-white shrink-0" />
                 </div>
 
                 <div className={`mt-3 inline-flex items-center gap-1.5 text-xs font-bold ${hm.cls}`}>
                   <HIcon className="h-3.5 w-3.5 shrink-0" />
                   <span>{hm.label}</span>
                 </div>
-                <p className="mt-1 text-xs font-normal text-[#67748E] dark:text-[#A8B8D8] line-clamp-2">
+                <p className="mt-1 text-xs font-normal text-[#475569] dark:text-[#94A3B8] line-clamp-2">
                   {unit.healthReason}
                 </p>
 
-                <div className="mt-3 pt-3 border-t border-[#E9ECEF] dark:border-white/10 flex items-center justify-between text-xs font-mono tabular-nums">
-                  <span className="font-bold text-[#67748E] dark:text-[#A8B8D8]">Cash + Bank</span>
-                  <strong className="font-bold text-[#344767] dark:text-white">
+                <div className="mt-3 pt-3 border-t border-[#E2E8F0] dark:border-white/10 flex items-center justify-between text-xs font-mono tabular-nums">
+                  <span className="font-bold text-[#475569] dark:text-[#94A3B8]">Cash + Bank</span>
+                  <strong className="font-bold text-[#0F172A] dark:text-white">
                     {formatPKR(unit.cashInHand + unit.bankBalance, true)}
                   </strong>
                 </div>
@@ -419,10 +419,10 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
         <div className="lg:col-span-2 crystal-card rounded-2xl overflow-hidden">
           <div className="crystal-card-header px-5 py-3.5 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-bold text-[#344767] dark:text-white">
+              <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">
                 <strong>{t.salesTrendTitle}</strong>
               </h2>
-              <p className="text-xs font-normal text-[#67748E] dark:text-[#A8B8D8]">
+              <p className="text-xs font-normal text-[#475569] dark:text-[#94A3B8]">
                 {t.salesTrendSub}
               </p>
             </div>
@@ -435,10 +435,10 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
         <div className="crystal-card rounded-2xl overflow-hidden">
           <div className="crystal-card-header px-5 py-3.5 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-bold text-[#344767] dark:text-white">
+              <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">
                 <strong>{t.leadFunnelTitle}</strong>
               </h2>
-              <p className="text-xs font-normal text-[#67748E] dark:text-[#A8B8D8]">
+              <p className="text-xs font-normal text-[#475569] dark:text-[#94A3B8]">
                 {db.leads.length} active pipeline inquiries
               </p>
             </div>
@@ -460,33 +460,33 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <section className="crystal-card rounded-2xl overflow-hidden">
           <div className="crystal-card-header px-5 py-3.5 flex items-center justify-between">
-            <h2 className="text-sm font-bold text-[#344767] dark:text-white">
+            <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">
               <strong>{t.pendingApprovals} ({pendingApprovals.length})</strong>
             </h2>
-            <span className="text-xs font-bold text-[#67748E] dark:text-[#A8B8D8]">
+            <span className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">
               Owner / Manager Authorization
             </span>
           </div>
 
           <div className="p-5">
             {pendingApprovals.length === 0 ? (
-              <div className="py-8 text-center text-xs font-normal text-[#67748E] dark:text-[#A8B8D8]">
+              <div className="py-8 text-center text-xs font-normal text-[#475569] dark:text-[#94A3B8]">
                 All approval requests have been processed.
               </div>
             ) : (
-              <div className="divide-y divide-[#E9ECEF] dark:divide-white/10">
+              <div className="divide-y divide-[#E2E8F0] dark:divide-white/10">
                 {pendingApprovals.map((item) => (
                   <div key={item.id} className="py-3.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <p className="text-xs font-mono font-bold text-[#67748E] dark:text-[#A8B8D8]">
+                      <p className="text-xs font-mono font-bold text-[#475569] dark:text-[#94A3B8]">
                         {item.type} · {item.requestedBy} · {formatDateLocalized(item.date, hijri)}
                       </p>
-                      <p className="mt-0.5 text-sm font-bold text-[#344767] dark:text-white">
+                      <p className="mt-0.5 text-sm font-bold text-[#0F172A] dark:text-white">
                         {item.title}
                       </p>
-                      <p className="mt-0.5 text-xs font-normal text-[#67748E] dark:text-[#A8B8D8]">
+                      <p className="mt-0.5 text-xs font-normal text-[#475569] dark:text-[#94A3B8]">
                         {item.notes} ·{' '}
-                        <strong className="font-mono font-bold text-[#344767] dark:text-white">
+                        <strong className="font-mono font-bold text-[#0F172A] dark:text-white">
                           {formatPKR(item.amount)}
                         </strong>
                       </p>
@@ -496,14 +496,14 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
                         <button
                           type="button"
                           onClick={() => onDecideApproval(item.id, 'Approved')}
-                          className="crystal-btn px-3 py-1.5 rounded-lg bg-[#2DCE89] text-xs font-bold text-white hover:bg-[#24A46D] whitespace-nowrap"
+                          className="crystal-btn px-3 py-1.5 rounded-lg bg-[#10B981] text-xs font-bold text-white hover:bg-[#047857] whitespace-nowrap"
                         >
                           {t.approve}
                         </button>
                         <button
                           type="button"
                           onClick={() => onDecideApproval(item.id, 'Rejected')}
-                          className="crystal-btn px-3 py-1.5 rounded-lg border border-[#E9ECEF] dark:border-white/15 text-xs font-bold text-[#344767] dark:text-white hover:bg-[#F8F9FA] dark:hover:bg-white/10 whitespace-nowrap"
+                          className="crystal-btn px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-white/15 text-xs font-bold text-[#0F172A] dark:text-white hover:bg-[#F1F5F9] dark:hover:bg-white/10 whitespace-nowrap"
                         >
                           {t.reject}
                         </button>
@@ -518,34 +518,34 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
 
         <section className="crystal-card rounded-2xl overflow-hidden">
           <div className="crystal-card-header px-5 py-3.5 flex items-center justify-between">
-            <h2 className="text-sm font-bold text-[#344767] dark:text-white">
+            <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">
               <strong>{t.alerts}</strong>
             </h2>
-            <span className="text-xs font-bold text-[#67748E] dark:text-[#A8B8D8]">Live Exceptions</span>
+            <span className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">Live Exceptions</span>
           </div>
 
           <div className="p-5 space-y-3 text-xs">
             {overdueInstallments.map(({ booking, installment, clientName }) => (
               <div
                 key={installment.id}
-                className="flex items-center justify-between gap-3 py-2 border-b border-[#E9ECEF] dark:border-white/10 last:border-0"
+                className="flex items-center justify-between gap-3 py-2 border-b border-[#E2E8F0] dark:border-white/10 last:border-0"
               >
                 <div>
-                  <strong className="font-bold text-[#F5365C] dark:text-rose-400">
+                  <strong className="font-bold text-[#E11D48] dark:text-rose-400">
                     Overdue Installment
                   </strong>{' '}
-                  <span className="text-[#8392AB]">·</span>{' '}
-                  <strong className="font-bold text-[#344767] dark:text-slate-100">
+                  <span className="text-[#64748B]">·</span>{' '}
+                  <strong className="font-bold text-[#0F172A] dark:text-slate-100">
                     {clientName} ({booking.bookingNo})
                   </strong>
-                  <p className="font-normal text-[#67748E] dark:text-[#A8B8D8] mt-0.5">
+                  <p className="font-normal text-[#475569] dark:text-[#94A3B8] mt-0.5">
                     {installment.title} due {formatDateLocalized(installment.dueDate, hijri)}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => onNavigateModule('real_estate')}
-                  className="water-link font-mono font-bold text-[#5E72E4] dark:text-[#8294F2] hover:text-[#324CDD] dark:hover:text-white whitespace-nowrap shrink-0"
+                  className="water-link font-mono font-bold text-[#4F46E5] dark:text-[#A5B4FC] hover:text-[#4338CA] dark:hover:text-white whitespace-nowrap shrink-0"
                 >
                   {formatPKR(installment.amount - installment.paidAmount)}
                 </button>
@@ -555,15 +555,15 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
             {lowStock.map((mat) => (
               <div
                 key={mat.id}
-                className="flex items-center justify-between gap-3 py-2 border-b border-[#E9ECEF] dark:border-white/10 last:border-0"
+                className="flex items-center justify-between gap-3 py-2 border-b border-[#E2E8F0] dark:border-white/10 last:border-0"
               >
                 <div>
-                  <strong className="font-bold text-[#FB6340] dark:text-amber-400">
+                  <strong className="font-bold text-[#EA580C] dark:text-amber-400">
                     Low Stock Alert
                   </strong>{' '}
-                  <span className="text-[#8392AB]">·</span>{' '}
-                  <strong className="font-bold text-[#344767] dark:text-slate-100">{mat.name}</strong>
-                  <p className="font-normal text-[#67748E] dark:text-[#A8B8D8] mt-0.5">
+                  <span className="text-[#64748B]">·</span>{' '}
+                  <strong className="font-bold text-[#0F172A] dark:text-slate-100">{mat.name}</strong>
+                  <p className="font-normal text-[#475569] dark:text-[#94A3B8] mt-0.5">
                     Remaining: {mat.stockQty} {mat.unit} (Reorder at {mat.reorderLevel} {mat.unit})
                   </p>
                 </div>
@@ -582,14 +582,14 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
               .map((job) => (
                 <div key={job.id} className="flex items-center justify-between gap-3 py-2">
                   <div>
-                    <strong className="font-bold text-[#F5365C] dark:text-rose-400">
+                    <strong className="font-bold text-[#E11D48] dark:text-rose-400">
                       Delayed Factory Job
                     </strong>{' '}
-                    <span className="text-[#8392AB]">·</span>{' '}
-                    <strong className="font-bold text-[#344767] dark:text-slate-100">
+                    <span className="text-[#64748B]">·</span>{' '}
+                    <strong className="font-bold text-[#0F172A] dark:text-slate-100">
                       {job.jobNo} ({job.customerName})
                     </strong>
-                    <p className="font-normal text-[#67748E] dark:text-[#A8B8D8] mt-0.5">
+                    <p className="font-normal text-[#475569] dark:text-[#94A3B8] mt-0.5">
                       Stage: {job.stage} · {job.actualQty.toLocaleString()} /{' '}
                       {job.plannedQty.toLocaleString()} bags
                     </p>
@@ -605,14 +605,14 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
               ))}
 
             {downMachines.map((m) => (
-              <div key={m.id} className="flex items-center justify-between gap-3 py-2 border-t border-[#E9ECEF] dark:border-white/10">
+              <div key={m.id} className="flex items-center justify-between gap-3 py-2 border-t border-[#E2E8F0] dark:border-white/10">
                 <div>
-                  <strong className="font-bold text-[#F5365C] dark:text-rose-400">
+                  <strong className="font-bold text-[#E11D48] dark:text-rose-400">
                     CNC Machine {m.status}
                   </strong>{' '}
-                  <span className="text-[#8392AB]">·</span>{' '}
-                  <strong className="font-bold text-[#344767] dark:text-slate-100">{m.name}</strong>
-                  <p className="font-normal text-[#67748E] dark:text-[#A8B8D8] mt-0.5">
+                  <span className="text-[#64748B]">·</span>{' '}
+                  <strong className="font-bold text-[#0F172A] dark:text-slate-100">{m.name}</strong>
+                  <p className="font-normal text-[#475569] dark:text-[#94A3B8] mt-0.5">
                     {m.lastDowntimeReason || `Tool life at ${m.toolLifePct}%`}
                   </p>
                 </div>
@@ -633,7 +633,7 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <section className="crystal-card rounded-2xl overflow-hidden">
           <div className="crystal-card-header px-5 py-3.5">
-            <h2 className="text-sm font-bold text-[#344767] dark:text-white">
+            <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">
               <strong>{t.tasksTitle}</strong>
             </h2>
           </div>
@@ -649,12 +649,12 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
                   value={newTaskTitle}
                   onChange={(e) => setNewTaskTitle(e.target.value)}
                   placeholder="Assign quick task or reminder..."
-                  className="flex-1 rounded-lg border border-[#E9ECEF] dark:border-white/15 bg-[#F8F9FA] dark:bg-[#0B173D] px-3 py-2 text-xs font-normal text-[#344767] dark:text-white focus:border-[#5E72E4] focus:outline-none"
+                  className="flex-1 rounded-lg border border-[#E2E8F0] dark:border-white/15 bg-[#F1F5F9] dark:bg-[#0B1226] px-3 py-2 text-xs font-normal text-[#0F172A] dark:text-white focus:border-[#4F46E5] focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={taskBusy}
-                  className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap shrink-0"
+                  className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap shrink-0"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Add Task</span>
@@ -662,7 +662,7 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
               </form>
             )}
 
-            <ul className="divide-y divide-[#E9ECEF] dark:divide-white/10">
+            <ul className="divide-y divide-[#E2E8F0] dark:divide-white/10">
               {db.tasks.map((task) => {
                 const canEditTasks = role !== 'client' && role !== 'partner';
                 return (
@@ -673,18 +673,18 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
                       checked={task.completed}
                       disabled={!canEditTasks}
                       onChange={(e) => canEditTasks && onToggleTask(task.id, e.target.checked)}
-                      className="mt-0.5 h-4 w-4 rounded border-[#8392AB] text-[#5E72E4] focus:ring-[#5E72E4] disabled:opacity-60"
+                      className="mt-0.5 h-4 w-4 rounded border-[#64748B] text-[#4F46E5] focus:ring-[#4F46E5] disabled:opacity-60"
                     />
                     <label
                       htmlFor={`task-${task.id}`}
                       className={`flex-1 text-xs ${canEditTasks ? 'cursor-pointer' : 'cursor-default'} ${
                         task.completed
-                          ? 'line-through text-[#8392AB]'
-                          : 'text-[#344767] dark:text-slate-100'
+                          ? 'line-through text-[#64748B]'
+                          : 'text-[#0F172A] dark:text-slate-100'
                       }`}
                     >
                       <strong className="font-bold block">{task.title}</strong>
-                      <span className="text-[11px] font-normal text-[#67748E] dark:text-[#A8B8D8]">
+                      <span className="text-[11px] font-normal text-[#475569] dark:text-[#94A3B8]">
                         {task.assignedTo} · Due {formatDateLocalized(task.dueDate, hijri)} ·{' '}
                         {task.priority} Priority
                       </span>
@@ -698,16 +698,16 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
 
         <section className="crystal-card rounded-2xl overflow-hidden">
           <div className="crystal-card-header px-5 py-3.5">
-            <h2 className="text-sm font-bold text-[#344767] dark:text-white">
+            <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">
               <strong>{t.auditTitle}</strong>
             </h2>
           </div>
           <div className="p-5">
-            <ul className="divide-y divide-[#E9ECEF] dark:divide-white/10">
+            <ul className="divide-y divide-[#E2E8F0] dark:divide-white/10">
               {db.auditLogs.slice(0, 6).map((log) => (
                 <li key={log.id} className="py-2.5 text-xs">
-                  <div className="flex items-center justify-between text-[#67748E] dark:text-[#A8B8D8]">
-                    <strong className="font-bold text-[#344767] dark:text-white">
+                  <div className="flex items-center justify-between text-[#475569] dark:text-[#94A3B8]">
+                    <strong className="font-bold text-[#0F172A] dark:text-white">
                       {log.userName} · {log.action}
                     </strong>
                     <span className="font-mono font-bold text-[11px]">
@@ -717,7 +717,7 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
                       })}
                     </span>
                   </div>
-                  <p className="mt-0.5 font-normal text-[#67748E] dark:text-[#A8B8D8]">{log.details}</p>
+                  <p className="mt-0.5 font-normal text-[#475569] dark:text-[#94A3B8]">{log.details}</p>
                 </li>
               ))}
             </ul>
@@ -727,9 +727,9 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
 
       {/* KPI Drill-Down Modal */}
       {drilldownKey && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#051139]/60 backdrop-blur-xs p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#070B1E]/60 backdrop-blur-xs p-4 overflow-y-auto">
           <div className="crystal-card w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl">
-            <div className="px-6 py-4 bg-[#5E72E4] text-white flex items-center justify-between">
+            <div className="px-6 py-4 bg-[#4F46E5] text-white flex items-center justify-between">
               <div>
                 <h3 className="text-base font-bold">
                   <strong>KPI Breakdown — {kpiCards.find((k) => k.key === drilldownKey)?.label}</strong>
@@ -748,7 +748,7 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
               </button>
             </div>
 
-            <div className="p-6 max-h-80 overflow-y-auto divide-y divide-[#E9ECEF] dark:divide-white/10 text-xs font-normal">
+            <div className="p-6 max-h-80 overflow-y-auto divide-y divide-[#E2E8F0] dark:divide-white/10 text-xs font-normal">
               {(drilldownKey === 'sales' || drilldownKey === 'netProfit') && (
                 <>
                   {db.bookings.filter((b) => b.status !== 'Cancelled').map((b) => (
@@ -778,7 +778,7 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
                     <span>
                       {r.receiptNo} · {r.method} ({r.date})
                     </span>
-                    <strong className="font-mono font-bold text-[#2DCE89] dark:text-emerald-400">
+                    <strong className="font-mono font-bold text-[#10B981] dark:text-emerald-400">
                       {formatPKR(r.amount)}
                     </strong>
                   </div>
@@ -790,7 +790,7 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
                     <span>
                       {ex.category} · {ex.vendor} ({ex.status})
                     </span>
-                    <strong className="font-mono font-bold text-[#FB6340] dark:text-amber-400">
+                    <strong className="font-mono font-bold text-[#EA580C] dark:text-amber-400">
                       {formatPKR(ex.amount)}
                     </strong>
                   </div>
@@ -827,7 +827,7 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
                   .map((c) => (
                     <div key={c.id} className="py-2.5 flex justify-between">
                       <span>Commission Payable · {c.agentName}</span>
-                      <strong className="font-mono font-bold text-[#F5365C] dark:text-rose-400">
+                      <strong className="font-mono font-bold text-[#E11D48] dark:text-rose-400">
                         {formatPKR(c.payableToAgent)}
                       </strong>
                     </div>
@@ -845,7 +845,7 @@ export const GroupDashboard: React.FC<GroupDashboardProps> = ({
                   );
                   setDrilldownKey(null);
                 }}
-                className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white"
+                className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white"
               >
                 Open Full Module
               </button>

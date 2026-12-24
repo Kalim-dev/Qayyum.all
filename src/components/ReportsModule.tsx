@@ -229,7 +229,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
       <div className="crystal-card rounded-2xl p-4 space-y-3 no-print">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center rounded-lg border border-[#E9ECEF] dark:border-white/15 bg-[#F8F9FA] dark:bg-[#051139] p-1">
+            <div className="inline-flex items-center rounded-lg border border-[#E2E8F0] dark:border-white/15 bg-[#F1F5F9] dark:bg-[#070B1E] p-1">
               {(
                 [
                   ['daily', 'Daily Audit'],
@@ -245,8 +245,8 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
                   onClick={() => setPeriod(p)}
                   className={`crystal-btn px-2.5 py-1.5 text-xs font-bold rounded-md whitespace-nowrap ${
                     period === p
-                      ? 'bg-[#5E72E4] text-white shadow-xs'
-                      : 'text-[#67748E] dark:text-[#A8B8D8] hover:text-[#344767] dark:hover:text-white'
+                      ? 'bg-[#4F46E5] text-white shadow-xs'
+                      : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white'
                   }`}
                 >
                   {label}
@@ -258,7 +258,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
               aria-label="Filter report by business unit"
               value={unitFilter}
               onChange={(e) => setUnitFilter(e.target.value)}
-              className="rounded-lg border border-slate-200/80 dark:border-slate-700/80 bg-white/85 dark:bg-slate-900/85 px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white focus:border-[#5E72E4] focus:outline-none"
+              className="rounded-lg border border-slate-200/80 dark:border-slate-700/80 bg-white/85 dark:bg-slate-900/85 px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white focus:border-[#4F46E5] focus:outline-none"
             >
               <option value="all">All Businesses ({db.businessUnits.length})</option>
               {db.businessUnits.map((u) => (
@@ -270,7 +270,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
 
             {period !== 'custom' && period !== 'all' && (
               <div className="inline-flex items-center gap-1.5">
-                <CalendarDays className="h-3.5 w-3.5 text-[#5E72E4]" />
+                <CalendarDays className="h-3.5 w-3.5 text-[#4F46E5]" />
                 <input
                   type="date"
                   aria-label="Audit reference date"
@@ -306,7 +306,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
             <button
               type="button"
               onClick={() => handleDownloadPdf(tab)}
-              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#2DCE89] hover:bg-[#24A46D] px-3 py-1.5 text-xs font-bold text-white shadow-xs whitespace-nowrap"
+              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#10B981] hover:bg-[#047857] px-3 py-1.5 text-xs font-bold text-white shadow-xs whitespace-nowrap"
             >
               <FileDown className="h-3.5 w-3.5" />
               Download PDF
@@ -314,7 +314,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
             <button
               type="button"
               onClick={() => handleDownloadPdf('full_packet')}
-              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-[#5E72E4]/35 bg-[#5E72E4]/10 hover:bg-[#5E72E4]/20 px-3 py-1.5 text-xs font-bold text-[#5E72E4] dark:text-[#8294F2] whitespace-nowrap"
+              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-[#4F46E5]/35 bg-[#4F46E5]/10 hover:bg-[#4F46E5]/20 px-3 py-1.5 text-xs font-bold text-[#4F46E5] dark:text-[#A5B4FC] whitespace-nowrap"
             >
               <FileDown className="h-3.5 w-3.5" />
               Full Audit PDF
@@ -330,7 +330,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
             <button
               type="button"
               onClick={() => window.print()}
-              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-1.5 text-xs font-bold text-white whitespace-nowrap"
+              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-1.5 text-xs font-bold text-white whitespace-nowrap"
             >
               <Printer className="h-3.5 w-3.5" />
               Print A4
@@ -339,7 +339,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
         </div>
 
         {pdfNotice && (
-          <p className="text-xs font-bold text-[#059669] dark:text-emerald-400">{pdfNotice}</p>
+          <p className="text-xs font-bold text-[#047857] dark:text-emerald-400">{pdfNotice}</p>
         )}
       </div>
 
@@ -372,32 +372,32 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
               type="button"
               onClick={() => setPeriod(key)}
               className={`crystal-card crystal-hover text-left rounded-2xl p-4 transition-all ${
-                isSelected ? 'ring-2 ring-[#5E72E4] dark:ring-[#8294F2]' : ''
+                isSelected ? 'ring-2 ring-[#4F46E5] dark:ring-[#A5B4FC]' : ''
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <strong className="text-xs font-bold uppercase tracking-wider text-[#5E72E4] dark:text-[#8294F2]">
+                <strong className="text-xs font-bold uppercase tracking-wider text-[#4F46E5] dark:text-[#A5B4FC]">
                   {bucket.label}
                 </strong>
-                <span className="font-mono text-[11px] font-bold text-[#67748E] dark:text-[#A8B8D8]">
+                <span className="font-mono text-[11px] font-bold text-[#475569] dark:text-[#94A3B8]">
                   {bucket.dateRangeLabel}
                 </span>
               </div>
               <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs">
                 <div>
-                  <span className="text-[11px] text-[#67748E] dark:text-[#A8B8D8]">Billed Sales</span>
-                  <p className="font-mono font-bold text-[#344767] dark:text-white">{formatPKR(bucket.billedSales, true)}</p>
+                  <span className="text-[11px] text-[#475569] dark:text-[#94A3B8]">Billed Sales</span>
+                  <p className="font-mono font-bold text-[#0F172A] dark:text-white">{formatPKR(bucket.billedSales, true)}</p>
                 </div>
                 <div>
-                  <span className="text-[11px] text-[#67748E] dark:text-[#A8B8D8]">Collections</span>
+                  <span className="text-[11px] text-[#475569] dark:text-[#94A3B8]">Collections</span>
                   <p className="font-mono font-bold text-[#10B981] dark:text-emerald-400">{formatPKR(bucket.collections, true)}</p>
                 </div>
                 <div>
-                  <span className="text-[11px] text-[#67748E] dark:text-[#A8B8D8]">Expenses & COGS</span>
-                  <p className="font-mono font-bold text-[#FB6340] dark:text-amber-400">{formatPKR(bucket.expenses, true)}</p>
+                  <span className="text-[11px] text-[#475569] dark:text-[#94A3B8]">Expenses & COGS</span>
+                  <p className="font-mono font-bold text-[#EA580C] dark:text-amber-400">{formatPKR(bucket.expenses, true)}</p>
                 </div>
                 <div>
-                  <span className="text-[11px] text-[#67748E] dark:text-[#A8B8D8]">Net Profit</span>
+                  <span className="text-[11px] text-[#475569] dark:text-[#94A3B8]">Net Profit</span>
                   <p
                     className={`font-mono font-bold ${
                       bucket.netProfit >= 0 ? 'text-[#10B981] dark:text-emerald-400' : 'text-red-600 dark:text-red-400'
@@ -407,7 +407,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
                   </p>
                 </div>
               </div>
-              <p className="mt-2.5 pt-2 border-t border-slate-200/70 dark:border-white/10 text-[11px] font-bold text-[#67748E] dark:text-[#A8B8D8]">
+              <p className="mt-2.5 pt-2 border-t border-slate-200/70 dark:border-white/10 text-[11px] font-bold text-[#475569] dark:text-[#94A3B8]">
                 {bucket.ordersCount} Orders · {bucket.leadsCount} Leads · {bucket.inquiriesCount} Inquiries
               </p>
             </button>
@@ -435,7 +435,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
             onClick={() => setTab(id)}
             className={`crystal-btn rounded-lg px-3.5 py-2 text-xs font-bold whitespace-nowrap ${
               tab === id
-                ? 'bg-[#5E72E4] text-white shadow-sm'
+                ? 'bg-[#4F46E5] text-white shadow-sm'
                 : 'crystal-card text-slate-800 dark:text-slate-200 hover:bg-white/90 dark:hover:bg-slate-800/80'
             }`}
           >
@@ -452,7 +452,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
               <span className="font-bold text-slate-900 dark:text-white">
                 Multi-Business Unit Accountability ({audit.activeSummary.label}: {audit.activeSummary.dateRangeLabel})
               </span>
-              <span className="font-mono font-bold text-[#5E72E4] dark:text-[#8294F2]">
+              <span className="font-mono font-bold text-[#4F46E5] dark:text-[#A5B4FC]">
                 {audit.unitAuditRows.length} Business Units Tracked
               </span>
             </div>
@@ -481,7 +481,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
                     </td>
                     <td className="px-4 py-3 text-right font-mono">{u.ordersCount}</td>
                     <td className="px-4 py-3 text-right font-mono">{formatPKR(u.revenue)}</td>
-                    <td className="px-4 py-3 text-right font-mono text-[#059669] dark:text-emerald-400">
+                    <td className="px-4 py-3 text-right font-mono text-[#047857] dark:text-emerald-400">
                       {formatPKR(u.collections)}
                     </td>
                     <td className="px-4 py-3 text-right font-mono text-amber-700 dark:text-amber-400">
@@ -489,7 +489,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
                     </td>
                     <td
                       className={`px-4 py-3 text-right font-mono font-bold ${
-                        u.netProfit >= 0 ? 'text-[#059669] dark:text-emerald-400' : 'text-red-600 dark:text-red-400'
+                        u.netProfit >= 0 ? 'text-[#047857] dark:text-emerald-400' : 'text-red-600 dark:text-red-400'
                       }`}
                     >
                       {formatPKR(u.netProfit)}
@@ -508,7 +508,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
               <div className="crystal-card-header px-4 py-3 text-xs font-bold text-slate-900 dark:text-white flex items-center justify-between">
                 <span>Operational Audit Exceptions ({totalExceptionsCount})</span>
                 {totalExceptionsCount === 0 && (
-                  <span className="inline-flex items-center gap-1 text-[#059669]">
+                  <span className="inline-flex items-center gap-1 text-[#047857]">
                     <CheckCircle2 className="h-3.5 w-3.5" /> Nominal
                   </span>
                 )}
@@ -598,19 +598,19 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
         <div className="space-y-4">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="crystal-card rounded-xl p-4">
-              <strong className="text-xs font-bold text-[#67748E] dark:text-[#A8B8D8]">Consolidated Revenue</strong>
-              <p className="mt-1 text-lg font-bold font-mono tabular-nums text-[#344767] dark:text-white">{formatPKR(report.pnl.totals.revenue, true)}</p>
+              <strong className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">Consolidated Revenue</strong>
+              <p className="mt-1 text-lg font-bold font-mono tabular-nums text-[#0F172A] dark:text-white">{formatPKR(report.pnl.totals.revenue, true)}</p>
             </div>
             <div className="crystal-card rounded-xl p-4">
-              <strong className="text-xs font-bold text-[#67748E] dark:text-[#A8B8D8]">Group Net Profit</strong>
+              <strong className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">Group Net Profit</strong>
               <p className="mt-1 text-lg font-bold font-mono tabular-nums text-[#10B981] dark:text-emerald-400">{formatPKR(report.pnl.totals.netProfit, true)}</p>
             </div>
             <div className="crystal-card rounded-xl p-4">
-              <strong className="text-xs font-bold text-[#67748E] dark:text-[#A8B8D8]">Cashflow In (Incomes + Receipts)</strong>
+              <strong className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">Cashflow In (Incomes + Receipts)</strong>
               <p className="mt-1 text-lg font-bold font-mono tabular-nums text-[#10B981] dark:text-emerald-400">{formatPKR(report.totalIncomesCashflow, true)}</p>
             </div>
             <div className="crystal-card rounded-xl p-4">
-              <strong className="text-xs font-bold text-[#67748E] dark:text-[#A8B8D8]">Approved Expenses</strong>
+              <strong className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">Approved Expenses</strong>
               <p className="mt-1 text-lg font-bold font-mono tabular-nums text-amber-700 dark:text-amber-400">{formatPKR(report.totalApprovedExpenses, true)}</p>
             </div>
           </div>
@@ -651,7 +651,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
                       <td className="px-4 py-3 text-right font-mono tabular-nums font-normal">{formatPKR(row.revenue)}</td>
                       <td className="px-4 py-3 text-right font-mono tabular-nums font-normal">{formatPKR(row.directCogs)}</td>
                       <td className="px-4 py-3 text-right font-mono tabular-nums font-normal">{formatPKR(row.approvedOpex)}</td>
-                      <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-[#059669] dark:text-emerald-400">
+                      <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-[#047857] dark:text-emerald-400">
                         {formatPKR(row.netProfit)}
                       </td>
                       <td className="px-4 py-3 text-right font-mono tabular-nums font-bold">
@@ -669,7 +669,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenQuickAdd('income')}
-                className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3 py-1.5 text-xs font-bold text-white"
+                className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3 py-1.5 text-xs font-bold text-white"
               >
                 <Plus className="h-3.5 w-3.5" /> Add Income
               </button>
@@ -697,7 +697,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
                         {inc.payer}
                         <span className="block text-[11px] font-normal text-slate-500">{inc.category}</span>
                       </td>
-                      <td className="px-4 py-2.5 text-right font-mono font-bold text-[#059669] dark:text-emerald-400">
+                      <td className="px-4 py-2.5 text-right font-mono font-bold text-[#047857] dark:text-emerald-400">
                         + {formatPKR(inc.amount)}
                       </td>
                     </tr>
@@ -709,7 +709,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
                         {rcp.receiptNo}
                         <span className="block text-[11px] font-normal text-slate-500">Property Receipt · {rcp.method}</span>
                       </td>
-                      <td className="px-4 py-2.5 text-right font-mono font-bold text-[#059669] dark:text-emerald-400">
+                      <td className="px-4 py-2.5 text-right font-mono font-bold text-[#047857] dark:text-emerald-400">
                         + {formatPKR(rcp.amount)}
                       </td>
                     </tr>
@@ -793,14 +793,14 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
                 {visibleOrders.map((o) => (
                   <tr key={o.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40">
                     <td className="px-4 py-2.5 font-mono font-bold text-slate-900 dark:text-white">{o.orderNo}</td>
-                    <td className="px-4 py-2.5 font-bold text-[#5E72E4] dark:text-[#8294F2]">{o.division}</td>
+                    <td className="px-4 py-2.5 font-bold text-[#4F46E5] dark:text-[#A5B4FC]">{o.division}</td>
                     <td className="px-4 py-2.5 font-mono text-slate-500">{formatDateLocalized(o.date, hijri)}</td>
                     <td className="px-4 py-2.5">
                       <span className="font-bold text-slate-900 dark:text-white">{o.customerName}</span>
                       <span className="block text-[11px] text-slate-500">{o.summary}</span>
                     </td>
                     <td className="px-4 py-2.5 text-right font-mono">{formatPKR(o.totalAmount)}</td>
-                    <td className="px-4 py-2.5 text-right font-mono text-[#059669] dark:text-emerald-400">{formatPKR(o.paidAmount)}</td>
+                    <td className="px-4 py-2.5 text-right font-mono text-[#047857] dark:text-emerald-400">{formatPKR(o.paidAmount)}</td>
                     <td className="px-4 py-2.5 text-right font-mono font-bold text-amber-700 dark:text-amber-400">{formatPKR(o.balanceDue)}</td>
                     <td className="px-4 py-2.5 text-right font-bold">{o.status}</td>
                   </tr>
@@ -829,7 +829,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenQuickAdd('customer')}
-                className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3 py-1.5 text-xs font-bold text-white"
+                className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3 py-1.5 text-xs font-bold text-white"
               >
                 <Plus className="h-3.5 w-3.5" /> Add Customer
               </button>
@@ -860,7 +860,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
                     </td>
                     <td className="px-4 py-2.5 text-right font-mono">{c.ordersCount}</td>
                     <td className="px-4 py-2.5 text-right font-mono">{formatPKR(c.totalBilled)}</td>
-                    <td className="px-4 py-2.5 text-right font-mono text-[#059669] dark:text-emerald-400">{formatPKR(c.totalPaid)}</td>
+                    <td className="px-4 py-2.5 text-right font-mono text-[#047857] dark:text-emerald-400">{formatPKR(c.totalPaid)}</td>
                     <td className="px-4 py-2.5 text-right font-mono font-bold text-amber-700 dark:text-amber-400">
                       {formatPKR(c.balanceDue)}
                     </td>
@@ -877,21 +877,21 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
         <div className="space-y-4">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="crystal-card rounded-xl p-4">
-              <strong className="text-xs font-bold text-[#67748E] dark:text-[#A8B8D8]">Leads in Period</strong>
+              <strong className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">Leads in Period</strong>
               <p className="mt-1 text-lg font-bold font-mono">{audit.leadsSummary.leads.length}</p>
             </div>
             <div className="crystal-card rounded-xl p-4">
-              <strong className="text-xs font-bold text-[#67748E] dark:text-[#A8B8D8]">Booking Conversion Rate</strong>
+              <strong className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">Booking Conversion Rate</strong>
               <p className="mt-1 text-lg font-bold font-mono text-[#10B981] dark:text-emerald-400">
                 {audit.leadsSummary.conversionRatePct}%
               </p>
             </div>
             <div className="crystal-card rounded-xl p-4">
-              <strong className="text-xs font-bold text-[#67748E] dark:text-[#A8B8D8]">Active Pipeline Budget</strong>
+              <strong className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">Active Pipeline Budget</strong>
               <p className="mt-1 text-lg font-bold font-mono">{formatPKR(audit.leadsSummary.totalPipelineBudget, true)}</p>
             </div>
             <div className="crystal-card rounded-xl p-4">
-              <strong className="text-xs font-bold text-[#67748E] dark:text-[#A8B8D8]">Overdue Follow-Ups</strong>
+              <strong className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">Overdue Follow-Ups</strong>
               <p className="mt-1 text-lg font-bold font-mono text-red-600 dark:text-red-400">
                 {audit.leadsSummary.overdueFollowUpsCount}
               </p>
@@ -905,7 +905,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
                   key={stage}
                   className="rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-1 font-bold"
                 >
-                  {stage}: <strong className="font-mono text-[#5E72E4]">{count}</strong>
+                  {stage}: <strong className="font-mono text-[#4F46E5]">{count}</strong>
                 </span>
               ))}
             </div>
@@ -937,7 +937,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
                         </span>
                       </td>
                       <td className="px-4 py-2.5 text-right">
-                        <span className="font-bold text-[#5E72E4]">{l.stage}</span>
+                        <span className="font-bold text-[#4F46E5]">{l.stage}</span>
                         <span className="block font-mono text-[11px] text-slate-500">
                           {l.budget > 0 ? formatPKR(l.budget, true) : 'No budget'}
                         </span>
@@ -969,7 +969,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
                             {inq.phone} · {inq.subject}
                           </span>
                         </td>
-                        <td className="px-4 py-2.5 text-right font-bold text-[#5E72E4]">
+                        <td className="px-4 py-2.5 text-right font-bold text-[#4F46E5]">
                           {inq.status}
                           <span className="block font-mono text-[11px] font-normal text-slate-400">
                             {formatDateLocalized(inq.createdAt, hijri)}
@@ -993,7 +993,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenQuickAdd('inventory')}
-                className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3 py-1.5 text-xs font-bold text-white"
+                className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3 py-1.5 text-xs font-bold text-white"
               >
                 <Plus className="h-3.5 w-3.5" /> Add Inventory Item
               </button>
@@ -1109,7 +1109,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
             </div>
             <div className="crystal-card rounded-xl p-4">
               <p className="text-xs font-normal text-slate-500">Collected vs Remaining Balance</p>
-              <p className="mt-1 text-sm font-bold font-mono tabular-nums text-[#059669] dark:text-emerald-400">
+              <p className="mt-1 text-sm font-bold font-mono tabular-nums text-[#047857] dark:text-emerald-400">
                 {formatPKR(report.cncMonthly.totalCollected)}
               </p>
               <p className="text-[11px] font-bold font-mono text-amber-700 dark:text-amber-400">
@@ -1118,7 +1118,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
             </div>
             <div className="crystal-card rounded-xl p-4">
               <p className="text-xs font-normal text-slate-500">CNC Net Profit (After Expenses)</p>
-              <p className="mt-1 text-lg font-bold font-mono tabular-nums text-[#059669] dark:text-emerald-400">
+              <p className="mt-1 text-lg font-bold font-mono tabular-nums text-[#047857] dark:text-emerald-400">
                 {formatPKR(report.cncMonthly.netProfit)}
               </p>
               <p className="text-[11px] font-normal text-slate-500">
@@ -1154,25 +1154,25 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
                 <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
                   <tr>
                     <td className="px-4 py-2 font-bold">Cash Collections</td>
-                    <td className="px-4 py-2 text-right font-mono font-bold text-[#059669] dark:text-emerald-400">
+                    <td className="px-4 py-2 text-right font-mono font-bold text-[#047857] dark:text-emerald-400">
                       {formatPKR(report.cncMonthly.incomeByMethod.Cash || 0)}
                     </td>
                   </tr>
                   <tr>
                     <td className="px-4 py-2 font-bold">Bank Transfers</td>
-                    <td className="px-4 py-2 text-right font-mono font-bold text-[#5E72E4] dark:text-sky-400">
+                    <td className="px-4 py-2 text-right font-mono font-bold text-[#4F46E5] dark:text-sky-400">
                       {formatPKR(report.cncMonthly.incomeByMethod.Bank || 0)}
                     </td>
                   </tr>
                   <tr>
                     <td className="px-4 py-2 font-bold">JazzCash</td>
-                    <td className="px-4 py-2 text-right font-mono font-bold text-[#059669] dark:text-emerald-400">
+                    <td className="px-4 py-2 text-right font-mono font-bold text-[#047857] dark:text-emerald-400">
                       {formatPKR(report.cncMonthly.incomeByMethod.JazzCash || 0)}
                     </td>
                   </tr>
                   <tr>
                     <td className="px-4 py-2 font-bold">Easypaisa</td>
-                    <td className="px-4 py-2 text-right font-mono font-bold text-[#059669] dark:text-emerald-400">
+                    <td className="px-4 py-2 text-right font-mono font-bold text-[#047857] dark:text-emerald-400">
                       {formatPKR(report.cncMonthly.incomeByMethod.Easypaisa || 0)}
                     </td>
                   </tr>
@@ -1208,7 +1208,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
             <span className="font-bold text-slate-900 dark:text-white">
               Workforce Attendance & Payroll Summary ({filteredEmployees.length} Staff · Monthly Total {formatPKR(report.monthlyPayrollTotal, true)})
             </span>
-            <span className="font-mono font-bold text-[#059669] dark:text-emerald-400">
+            <span className="font-mono font-bold text-[#047857] dark:text-emerald-400">
               Present: {report.presentCount} / {report.workforceCount}
             </span>
           </div>

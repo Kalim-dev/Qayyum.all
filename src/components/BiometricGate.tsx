@@ -154,7 +154,7 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
     : [];
 
   return (
-    <div className="relative min-h-screen w-full bg-white dark:bg-[#0B1437] text-[#1B2559] dark:text-white transition-colors overflow-x-hidden">
+    <div className="relative min-h-screen w-full bg-white dark:bg-[#070B1E] text-[#0F172A] dark:text-white transition-colors overflow-x-hidden">
       {/* Horizon UI Split-Screen Container */}
       <div className="relative mx-auto flex min-h-screen w-full max-w-[1313px] flex-col justify-between px-6 sm:px-10 lg:px-[70px]">
         {/* Left Auth Column */}
@@ -165,7 +165,7 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
               <button
                 type="button"
                 onClick={onBackToSite}
-                className="inline-flex items-center gap-2 text-sm font-bold text-[#707EAE] dark:text-[#A3AED0] hover:text-[#1B2559] dark:hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-bold text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white transition-colors"
               >
                 <ChevronLeft className="h-4 w-4 shrink-0" />
                 <span>Back to Public Website</span>
@@ -179,7 +179,7 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
           <main className="my-auto py-8">
             {/* Compact Mobile Brand Header (shown when right cover is hidden) */}
             <div className="mb-6 flex items-center gap-3 lg:hidden">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#868CFF] to-[#4318FF] text-white shadow-md overflow-hidden shrink-0">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#818CF8] to-[#4338CA] text-white shadow-md overflow-hidden shrink-0">
                 {logoDataUrl ? (
                   <img
                     src={logoDataUrl}
@@ -191,10 +191,10 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
                 )}
               </div>
               <div className="min-w-0">
-                <p className="text-base font-bold text-[#1B2559] dark:text-white truncate">
+                <p className="text-base font-bold text-[#0F172A] dark:text-white truncate">
                   <strong>{brandName}</strong>
                 </p>
-                <p className="text-xs font-normal text-[#707EAE] dark:text-[#A3AED0] truncate">
+                <p className="text-xs font-normal text-[#475569] dark:text-[#94A3B8] truncate">
                   {brandTagline}
                 </p>
               </div>
@@ -202,19 +202,19 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
 
             {!status ? (
               <div className="py-10">
-                <h1 className="font-display text-4xl font-bold tracking-tight text-[#1B2559] dark:text-white">
+                <h1 className="font-display text-4xl font-bold tracking-tight text-[#0F172A] dark:text-white">
                   <strong>Sign In</strong>
                 </h1>
-                <p className="mt-2.5 text-sm font-normal text-[#707EAE] dark:text-[#A3AED0]">
+                <p className="mt-2.5 text-sm font-normal text-[#475569] dark:text-[#94A3B8]">
                   Checking terminal security status...
                 </p>
               </div>
             ) : !status.ownerClaimed ? (
               <div>
-                <h1 className="font-display text-[36px] leading-[1.15] font-bold tracking-tight text-[#1B2559] dark:text-white">
+                <h1 className="font-display text-[36px] leading-[1.15] font-bold tracking-tight text-[#0F172A] dark:text-white">
                   <strong>Owner Setup</strong>
                 </h1>
-                <p className="mt-2.5 mb-6 text-[15px] font-normal text-[#707EAE] dark:text-[#A3AED0] leading-relaxed">
+                <p className="mt-2.5 mb-6 text-[15px] font-normal text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                   Create your master passcode to claim executive access, add team/client logins, and enable fingerprint unlock.
                 </p>
 
@@ -222,10 +222,10 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
                   <div>
                     <label
                       htmlFor="claim-passcode"
-                      className="flex items-center gap-0.5 text-sm font-bold text-[#1B2559] dark:text-white mb-2"
+                      className="flex items-center gap-0.5 text-sm font-bold text-[#0F172A] dark:text-white mb-2"
                     >
                       <span>Create Owner Passcode</span>
-                      <span className="text-[#422AFB] dark:text-[#7551FF]">*</span>
+                      <span className="text-[#4F46E5] dark:text-[#6366F1]">*</span>
                     </label>
                     <div className="relative">
                       <input
@@ -235,13 +235,13 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
                         onChange={(e) => setPasscode(e.target.value)}
                         placeholder="Min. 4 characters"
                         required
-                        className="h-[50px] w-full rounded-[16px] border border-[#E0E5F2] dark:border-[rgba(135,140,189,0.3)] bg-transparent px-4 pr-11 text-sm font-bold text-[#1B2559] dark:text-white placeholder:font-normal placeholder:text-[#A3AED0] focus:border-[#422AFB] dark:focus:border-[#7551FF] focus:outline-none"
+                        className="h-[50px] w-full rounded-[16px] border border-[#E2E8F0] dark:border-[rgba(135,140,189,0.3)] bg-transparent px-4 pr-11 text-sm font-bold text-[#0F172A] dark:text-white placeholder:font-normal placeholder:text-[#94A3B8] focus:border-[#4F46E5] dark:focus:border-[#6366F1] focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPasscode((s) => !s)}
                         aria-label={showPasscode ? 'Hide passcode' : 'Show passcode'}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#A3AED0] hover:text-[#1B2559] dark:hover:text-white p-1"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white p-1"
                       >
                         {showPasscode ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </button>
@@ -251,10 +251,10 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
                   <div>
                     <label
                       htmlFor="confirm-passcode"
-                      className="flex items-center gap-0.5 text-sm font-bold text-[#1B2559] dark:text-white mb-2"
+                      className="flex items-center gap-0.5 text-sm font-bold text-[#0F172A] dark:text-white mb-2"
                     >
                       <span>Confirm Passcode</span>
-                      <span className="text-[#422AFB] dark:text-[#7551FF]">*</span>
+                      <span className="text-[#4F46E5] dark:text-[#6366F1]">*</span>
                     </label>
                     <div className="relative">
                       <input
@@ -264,13 +264,13 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
                         onChange={(e) => setConfirmPasscode(e.target.value)}
                         placeholder="Re-enter master passcode"
                         required
-                        className="h-[50px] w-full rounded-[16px] border border-[#E0E5F2] dark:border-[rgba(135,140,189,0.3)] bg-transparent px-4 pr-11 text-sm font-bold text-[#1B2559] dark:text-white placeholder:font-normal placeholder:text-[#A3AED0] focus:border-[#422AFB] dark:focus:border-[#7551FF] focus:outline-none"
+                        className="h-[50px] w-full rounded-[16px] border border-[#E2E8F0] dark:border-[rgba(135,140,189,0.3)] bg-transparent px-4 pr-11 text-sm font-bold text-[#0F172A] dark:text-white placeholder:font-normal placeholder:text-[#94A3B8] focus:border-[#4F46E5] dark:focus:border-[#6366F1] focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => setShowConfirmPasscode((s) => !s)}
                         aria-label={showConfirmPasscode ? 'Hide confirm passcode' : 'Show confirm passcode'}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#A3AED0] hover:text-[#1B2559] dark:hover:text-white p-1"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white p-1"
                       >
                         {showConfirmPasscode ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </button>
@@ -278,7 +278,7 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
                   </div>
 
                   {error && (
-                    <p role="alert" className="text-xs font-bold text-[#EE5D50]">
+                    <p role="alert" className="text-xs font-bold text-[#E11D48]">
                       {error}
                     </p>
                   )}
@@ -286,7 +286,7 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
                   <button
                     type="submit"
                     disabled={loading}
-                    className="h-[50px] w-full inline-flex items-center justify-center gap-2 rounded-[16px] bg-[#422AFB] hover:bg-[#3311DB] dark:bg-[#7551FF] dark:hover:bg-[#5E38F5] text-sm font-bold text-white shadow-sm disabled:opacity-60 transition-colors"
+                    className="h-[50px] w-full inline-flex items-center justify-center gap-2 rounded-[16px] bg-[#4F46E5] hover:bg-[#3730A3] dark:bg-[#6366F1] dark:hover:bg-[#4F46E5] text-sm font-bold text-white shadow-sm disabled:opacity-60 transition-colors"
                   >
                     <Lock className="h-4 w-4" />
                     <span>{loading ? 'Securing Terminal...' : 'Claim Owner Access'}</span>
@@ -295,10 +295,10 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
               </div>
             ) : (
               <div>
-                <h1 className="font-display text-[36px] leading-[1.15] font-bold tracking-tight text-[#1B2559] dark:text-white">
+                <h1 className="font-display text-[36px] leading-[1.15] font-bold tracking-tight text-[#0F172A] dark:text-white">
                   <strong>Sign In</strong>
                 </h1>
-                <p className="mt-2.5 mb-6 text-[15px] font-normal text-[#707EAE] dark:text-[#A3AED0]">
+                <p className="mt-2.5 mb-6 text-[15px] font-normal text-[#475569] dark:text-[#94A3B8]">
                   Sign in with your Email, Phone, or Account + Passcode from any device, or unlock with fingerprint.
                 </p>
 
@@ -308,9 +308,9 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
                     type="button"
                     onClick={handleFingerprintUnlock}
                     disabled={biometricLoading || !supportsWebAuthn}
-                    className="mb-5 flex h-[50px] w-full items-center justify-center gap-2.5 rounded-[16px] bg-[#F4F7FE] hover:bg-[#E9EDF7] dark:bg-white/10 dark:hover:bg-white/15 px-4 text-sm font-bold text-[#1B2559] dark:text-white disabled:opacity-60 transition-colors"
+                    className="mb-5 flex h-[50px] w-full items-center justify-center gap-2.5 rounded-[16px] bg-[#F1F5F9] hover:bg-[#E2E8F0] dark:bg-white/10 dark:hover:bg-white/15 px-4 text-sm font-bold text-[#0F172A] dark:text-white disabled:opacity-60 transition-colors"
                   >
-                    <Fingerprint className="h-5 w-5 text-[#422AFB] dark:text-[#7551FF]" />
+                    <Fingerprint className="h-5 w-5 text-[#4F46E5] dark:text-[#6366F1]" />
                     <span>
                       {biometricLoading
                         ? 'Waiting for Fingerprint Sensor...'
@@ -318,11 +318,11 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
                     </span>
                   </button>
                 ) : (
-                  <div className="mb-5 flex items-center gap-3 rounded-[16px] bg-[#F4F7FE] dark:bg-[#111C44] px-4 py-3 text-xs font-normal text-[#707EAE] dark:text-[#A3AED0]">
-                    <Fingerprint className="h-5 w-5 text-[#422AFB] dark:text-[#7551FF] shrink-0" />
+                  <div className="mb-5 flex items-center gap-3 rounded-[16px] bg-[#F1F5F9] dark:bg-[#101736] px-4 py-3 text-xs font-normal text-[#475569] dark:text-[#94A3B8]">
+                    <Fingerprint className="h-5 w-5 text-[#4F46E5] dark:text-[#6366F1] shrink-0" />
                     <span>
                       No device fingerprint enrolled yet. Sign in below, then tap{' '}
-                      <strong className="font-bold text-[#1B2559] dark:text-white">
+                      <strong className="font-bold text-[#0F172A] dark:text-white">
                         Enroll This Device Fingerprint
                       </strong>{' '}
                       in Security & Admin.
@@ -332,9 +332,9 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
 
                 {/* Horizon Divider */}
                 <div className="mb-5 flex items-center">
-                  <div className="h-px flex-1 bg-[#E0E5F2] dark:bg-white/15" />
-                  <span className="mx-3.5 text-xs font-bold text-[#A3AED0]">or</span>
-                  <div className="h-px flex-1 bg-[#E0E5F2] dark:bg-white/15" />
+                  <div className="h-px flex-1 bg-[#E2E8F0] dark:bg-white/15" />
+                  <span className="mx-3.5 text-xs font-bold text-[#94A3B8]">or</span>
+                  <div className="h-px flex-1 bg-[#E2E8F0] dark:bg-white/15" />
                 </div>
 
                 {/* Horizon Auth Form */}
@@ -342,10 +342,10 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
                   <div>
                     <label
                       htmlFor="login-identifier"
-                      className="flex items-center justify-between gap-2 text-sm font-bold text-[#1B2559] dark:text-white mb-2"
+                      className="flex items-center justify-between gap-2 text-sm font-bold text-[#0F172A] dark:text-white mb-2"
                     >
                       <span>
-                        Email, Phone, or Account Name <span className="text-[#422AFB] dark:text-[#7551FF]">*</span>
+                        Email, Phone, or Account Name <span className="text-[#4F46E5] dark:text-[#6366F1]">*</span>
                       </span>
                     </label>
                     <input
@@ -355,7 +355,7 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
                       onChange={(e) => setIdentifier(e.target.value)}
                       placeholder="e.g. client@company.com or 0300-1234567"
                       autoComplete="username"
-                      className="h-[50px] w-full rounded-[16px] border border-[#E0E5F2] dark:border-[rgba(135,140,189,0.3)] bg-transparent px-4 text-sm font-bold text-[#1B2559] dark:text-white placeholder:font-normal placeholder:text-[#A3AED0] focus:border-[#422AFB] dark:focus:border-[#7551FF] focus:outline-none"
+                      className="h-[50px] w-full rounded-[16px] border border-[#E2E8F0] dark:border-[rgba(135,140,189,0.3)] bg-transparent px-4 text-sm font-bold text-[#0F172A] dark:text-white placeholder:font-normal placeholder:text-[#94A3B8] focus:border-[#4F46E5] dark:focus:border-[#6366F1] focus:outline-none"
                     />
                   </div>
 
@@ -363,7 +363,7 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
                     <div>
                       <label
                         htmlFor="login-account"
-                        className="block text-xs font-bold text-[#707EAE] dark:text-[#A3AED0] mb-1.5"
+                        className="block text-xs font-bold text-[#475569] dark:text-[#94A3B8] mb-1.5"
                       >
                         Quick Select Account (optional)
                       </label>
@@ -377,15 +377,15 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
                           const matched = passcodeAccounts.find((u) => u.id === val);
                           setIdentifier(matched ? matched.name : '');
                         }}
-                        className="h-[44px] w-full rounded-[14px] border border-[#E0E5F2] dark:border-[rgba(135,140,189,0.3)] bg-transparent px-3.5 text-xs font-bold text-[#1B2559] dark:text-white focus:border-[#422AFB] dark:focus:border-[#7551FF] focus:outline-none"
+                        className="h-[44px] w-full rounded-[14px] border border-[#E2E8F0] dark:border-[rgba(135,140,189,0.3)] bg-transparent px-3.5 text-xs font-bold text-[#0F172A] dark:text-white focus:border-[#4F46E5] dark:focus:border-[#6366F1] focus:outline-none"
                       >
                         {identifier.trim() && (
-                          <option value="" className="text-[#1B2559] bg-white dark:bg-[#111C44] dark:text-white">
+                          <option value="" className="text-[#0F172A] bg-white dark:bg-[#101736] dark:text-white">
                             Custom credential ({identifier.trim()})
                           </option>
                         )}
                         {passcodeAccounts.map((u) => (
-                          <option key={u.id} value={u.id} className="text-[#1B2559] bg-white dark:bg-[#111C44] dark:text-white">
+                          <option key={u.id} value={u.id} className="text-[#0F172A] bg-white dark:bg-[#101736] dark:text-white">
                             {u.name} ({u.role})
                           </option>
                         ))}
@@ -396,10 +396,10 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
                   <div>
                     <label
                       htmlFor="owner-passcode"
-                      className="flex items-center gap-0.5 text-sm font-bold text-[#1B2559] dark:text-white mb-2"
+                      className="flex items-center gap-0.5 text-sm font-bold text-[#0F172A] dark:text-white mb-2"
                     >
                       <span>Account Passcode</span>
-                      <span className="text-[#422AFB] dark:text-[#7551FF]">*</span>
+                      <span className="text-[#4F46E5] dark:text-[#6366F1]">*</span>
                     </label>
                     <div className="relative">
                       <input
@@ -409,13 +409,13 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
                         onChange={(e) => setPasscode(e.target.value)}
                         placeholder="Enter passcode"
                         autoComplete="current-password"
-                        className="h-[50px] w-full rounded-[16px] border border-[#E0E5F2] dark:border-[rgba(135,140,189,0.3)] bg-transparent px-4 pr-11 text-sm font-bold text-[#1B2559] dark:text-white placeholder:font-normal placeholder:text-[#A3AED0] focus:border-[#422AFB] dark:focus:border-[#7551FF] focus:outline-none"
+                        className="h-[50px] w-full rounded-[16px] border border-[#E2E8F0] dark:border-[rgba(135,140,189,0.3)] bg-transparent px-4 pr-11 text-sm font-bold text-[#0F172A] dark:text-white placeholder:font-normal placeholder:text-[#94A3B8] focus:border-[#4F46E5] dark:focus:border-[#6366F1] focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPasscode((s) => !s)}
                         aria-label={showPasscode ? 'Hide passcode' : 'Show passcode'}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#A3AED0] hover:text-[#1B2559] dark:hover:text-white p-1"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white p-1"
                       >
                         {showPasscode ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </button>
@@ -426,25 +426,25 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
                   <div className="flex items-center justify-between gap-3">
                     <label
                       htmlFor="keep-logged-in"
-                      className="inline-flex items-center gap-2.5 text-sm font-normal text-[#1B2559] dark:text-white cursor-pointer select-none"
+                      className="inline-flex items-center gap-2.5 text-sm font-normal text-[#0F172A] dark:text-white cursor-pointer select-none"
                     >
                       <input
                         id="keep-logged-in"
                         type="checkbox"
                         checked={keepLoggedIn}
                         onChange={(e) => setKeepLoggedIn(e.target.checked)}
-                        className="h-4 w-4 rounded border-[#E0E5F2] text-[#422AFB] focus:ring-[#422AFB] accent-[#422AFB]"
+                        className="h-4 w-4 rounded border-[#E2E8F0] text-[#4F46E5] focus:ring-[#4F46E5] accent-[#4F46E5]"
                       />
                       <span>Keep me logged in</span>
                     </label>
 
-                    <span className="text-xs font-bold text-[#422AFB] dark:text-[#7551FF]">
+                    <span className="text-xs font-bold text-[#4F46E5] dark:text-[#6366F1]">
                       Cross-Device Vault
                     </span>
                   </div>
 
                   {error && (
-                    <p role="alert" className="text-xs font-bold text-[#EE5D50]">
+                    <p role="alert" className="text-xs font-bold text-[#E11D48]">
                       {error}
                     </p>
                   )}
@@ -452,7 +452,7 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
                   <button
                     type="submit"
                     disabled={loading}
-                    className="h-[50px] w-full inline-flex items-center justify-center gap-2 rounded-[16px] bg-[#422AFB] hover:bg-[#3311DB] dark:bg-[#7551FF] dark:hover:bg-[#5E38F5] text-sm font-bold text-white shadow-sm disabled:opacity-60 transition-colors"
+                    className="h-[50px] w-full inline-flex items-center justify-center gap-2 rounded-[16px] bg-[#4F46E5] hover:bg-[#3730A3] dark:bg-[#6366F1] dark:hover:bg-[#4F46E5] text-sm font-bold text-white shadow-sm disabled:opacity-60 transition-colors"
                   >
                     <span>{loading ? 'Verifying...' : 'Sign In'}</span>
                   </button>
@@ -462,8 +462,8 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
           </main>
 
           {/* Left Column Footer */}
-          <footer className="pt-4 text-xs font-normal text-[#A3AED0]">
-            © {new Date().getFullYear()} <strong className="font-bold text-[#707EAE] dark:text-[#A3AED0]">{brandName}</strong>. All Rights Reserved.
+          <footer className="pt-4 text-xs font-normal text-[#94A3B8]">
+            © {new Date().getFullYear()} <strong className="font-bold text-[#475569] dark:text-[#94A3B8]">{brandName}</strong>. All Rights Reserved.
           </footer>
         </div>
       </div>
@@ -474,7 +474,7 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
         className="hidden lg:flex fixed top-0 right-0 bottom-0 w-[48vw] xl:w-[46vw] overflow-hidden rounded-bl-[120px] xl:rounded-bl-[200px] items-center justify-center p-12 select-none"
         style={{
           background:
-            'radial-gradient(circle at 20% 20%, #868CFF 0%, #4318FF 48%, #22058D 82%, #11047A 100%)',
+            'radial-gradient(circle at 20% 20%, #818CF8 0%, #4338CA 48%, #312E81 82%, #1E1B4B 100%)',
         }}
       >
         {/* Horizon Abstract Geometric Mesh Waves */}
@@ -487,11 +487,11 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
           <defs>
             <linearGradient id="horizonWaveA" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#868CFF" stopOpacity="0.05" />
+              <stop offset="100%" stopColor="#818CF8" stopOpacity="0.05" />
             </linearGradient>
             <linearGradient id="horizonWaveB" x1="1" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#A3AED0" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#11047A" stopOpacity="0.05" />
+              <stop offset="0%" stopColor="#94A3B8" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#1E1B4B" stopOpacity="0.05" />
             </linearGradient>
           </defs>
           <path
@@ -546,7 +546,7 @@ export const BiometricGate: React.FC<BiometricGateProps> = ({
           aria-label={darkMode ? 'Switch login to light theme' : 'Switch login to dark theme'}
           className="fixed bottom-7 right-7 z-30 flex h-14 w-14 items-center justify-center rounded-full border border-white/30 text-white shadow-xl transition-transform hover:scale-105"
           style={{
-            background: 'linear-gradient(135deg, #868CFF 0%, #4318FF 100%)',
+            background: 'linear-gradient(135deg, #818CF8 0%, #4338CA 100%)',
           }}
         >
           {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}

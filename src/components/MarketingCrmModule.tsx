@@ -91,7 +91,7 @@ export const MarketingCrmModule: React.FC<MarketingCrmModuleProps> = ({
   return (
     <div className="space-y-5">
       <div className="crystal-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3 no-print">
-        <div className="inline-flex flex-wrap items-center rounded-xl bg-[#F8F9FA] dark:bg-[#0B173D] border border-[#E9ECEF] dark:border-white/10 p-1 gap-1">
+        <div className="inline-flex flex-wrap items-center rounded-xl bg-[#F1F5F9] dark:bg-[#0B1226] border border-[#E2E8F0] dark:border-white/10 p-1 gap-1">
           {(
             [
               ['pipeline', `Lead Pipeline (${db.leads.length})`],
@@ -105,8 +105,8 @@ export const MarketingCrmModule: React.FC<MarketingCrmModuleProps> = ({
               onClick={() => setTab(key)}
               className={`px-3 py-1.5 text-xs font-bold rounded-lg whitespace-nowrap shrink-0 transition-all ${
                 tab === key
-                  ? 'crystal-btn bg-[#5E72E4] text-white shadow-xs'
-                  : 'text-[#344767] dark:text-slate-200 hover:bg-white dark:hover:bg-white/10'
+                  ? 'crystal-btn bg-[#4F46E5] text-white shadow-xs'
+                  : 'text-[#0F172A] dark:text-slate-200 hover:bg-white dark:hover:bg-white/10'
               }`}
             >
               {label}
@@ -119,7 +119,7 @@ export const MarketingCrmModule: React.FC<MarketingCrmModuleProps> = ({
             <button
               type="button"
               onClick={() => setShowBroadcastModal(true)}
-              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-emerald-600/40 bg-[#059669] hover:bg-emerald-700 px-3 py-2 text-xs font-bold text-white whitespace-nowrap shadow-sm"
+              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-emerald-600/40 bg-[#047857] hover:bg-emerald-700 px-3 py-2 text-xs font-bold text-white whitespace-nowrap shadow-sm"
             >
               <MessageSquare className="h-3.5 w-3.5" />
               Bulk Broadcast
@@ -135,7 +135,7 @@ export const MarketingCrmModule: React.FC<MarketingCrmModuleProps> = ({
             <button
               type="button"
               onClick={() => setShowAdd(true)}
-              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap shadow-sm"
+              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap shadow-sm"
             >
               <Plus className="h-3.5 w-3.5" />
               Capture New Lead
@@ -246,7 +246,7 @@ export const MarketingCrmModule: React.FC<MarketingCrmModuleProps> = ({
                   </div>
                   <div className="flex justify-between border-t border-slate-200/70 dark:border-slate-800 pt-2">
                     <span className="font-sans font-normal text-slate-500">Campaign ROI</span>
-                    <span className="font-bold text-[#059669] dark:text-emerald-400">
+                    <span className="font-bold text-[#047857] dark:text-emerald-400">
                       +{roiPct}%
                     </span>
                   </div>
@@ -418,7 +418,7 @@ export const MarketingCrmModule: React.FC<MarketingCrmModuleProps> = ({
                 )}
                 <button
                   type="submit"
-                  className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white shadow-sm"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white shadow-sm"
                 >
                   Save Lead
                 </button>
@@ -486,7 +486,7 @@ export const MarketingCrmModule: React.FC<MarketingCrmModuleProps> = ({
                 <button type="button" onClick={() => setShowCampaignModal(false)} className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
                   Cancel
                 </button>
-                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white">
+                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white">
                   Launch Campaign
                 </button>
               </div>

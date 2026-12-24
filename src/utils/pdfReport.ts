@@ -23,7 +23,7 @@ function addBrandedHeader(
   brandName: string,
   generatedDate: string
 ) {
-  doc.setFillColor(94, 114, 228); // Argon #5E72E4
+  doc.setFillColor(94, 114, 228); // Argon #4F46E5
   doc.rect(0, 0, doc.internal.pageSize.getWidth(), 28, 'F');
 
   doc.setTextColor(255, 255, 255);
@@ -44,7 +44,7 @@ function addBrandedHeader(
     align: 'right',
   });
 
-  doc.setTextColor(52, 71, 103); // #344767
+  doc.setTextColor(52, 71, 103); // #0F172A
 }
 
 function addPageFooters(doc: jsPDF, footerNote: string) {

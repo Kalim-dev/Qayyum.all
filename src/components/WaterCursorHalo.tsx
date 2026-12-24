@@ -127,10 +127,10 @@ export const WaterCursorHalo: React.FC = () => {
       ref={haloRef}
       aria-hidden="true"
       className="no-print pointer-events-none fixed left-0 top-0 z-[9999] h-[28px] w-[28px] rounded-full opacity-0 transition-opacity duration-200
-        border border-[#5E72E4]/40 dark:border-[#8294F2]/50 bg-radial from-transparent via-[#5E72E4]/10 to-[#324CDD]/14
-        shadow-[0_0_12px_rgba(94,114,228,0.18),inset_0_1px_2px_rgba(255,255,255,0.65)]
-        data-[hovering=true]:border-[#5E72E4]/70 dark:data-[hovering=true]:border-[#A6B4F7]/80 data-[hovering=true]:via-[#5E72E4]/15 data-[hovering=true]:to-[#324CDD]/20
-        data-[pressed=true]:border-[#324CDD]/80"
+        border border-[#4F46E5]/40 dark:border-[#A5B4FC]/50 bg-radial from-transparent via-[#4F46E5]/10 to-[#4338CA]/14
+        shadow-[0_0_14px_rgba(79,70,229,0.22),inset_0_1px_2px_rgba(255,255,255,0.65)]
+        data-[hovering=true]:border-[#4F46E5]/70 dark:data-[hovering=true]:border-[#A5B4FC]/80 data-[hovering=true]:via-[#4F46E5]/15 data-[hovering=true]:to-[#4338CA]/20
+        data-[pressed=true]:border-[#4338CA]/80"
     />
   );
 };

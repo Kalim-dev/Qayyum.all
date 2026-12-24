@@ -288,31 +288,35 @@ export default function App() {
   const currentGroupLabel = currentNavMeta?.group || 'Executive';
 
   const navIconTone: Record<AppModule, string> = {
-    dashboard: 'text-[#5E72E4]',
-    real_estate: 'text-[#FB6340]',
-    marketing: 'text-[#11CDEF]',
-    bag_factory: 'text-[#2DCE89]',
-    carpenter: 'text-[#F5365C]',
-    accounting: 'text-[#2DCE89]',
-    hr: 'text-[#5E72E4]',
-    reports: 'text-[#11CDEF]',
-    cms: 'text-[#FB6340]',
-    settings: 'text-[#67748E] dark:text-[#A8B8D8]',
-    admin: 'text-[#F5365C]',
+    dashboard: 'text-[#4F46E5]',
+    real_estate: 'text-[#EA580C]',
+    marketing: 'text-[#0EA5E9]',
+    bag_factory: 'text-[#10B981]',
+    carpenter: 'text-[#E11D48]',
+    accounting: 'text-[#10B981]',
+    hr: 'text-[#4F46E5]',
+    reports: 'text-[#0EA5E9]',
+    cms: 'text-[#EA580C]',
+    settings: 'text-[#475569] dark:text-[#94A3B8]',
+    admin: 'text-[#E11D48]',
   };
 
   return (
-    <div className="relative min-h-screen flex bg-[#F8F9FA] dark:bg-[#051139] text-[#344767] dark:text-white font-normal overflow-x-hidden">
+    <div className="app-shell relative min-h-screen flex bg-[#F1F5F9] dark:bg-[#070B1E] text-[#0F172A] dark:text-white font-normal overflow-x-hidden">
       <WaterCursorHalo />
-      {/* Signature Argon Top Blue Header Backdrop */}
+      {/* Signature Royal Indigo Top Header Backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[270px] bg-[#5E72E4] dark:bg-[#111C44] no-print"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[270px] bg-gradient-to-br from-[#4F46E5] via-[#4338CA] to-[#312E81] dark:from-[#101736] dark:via-[#0F1633] dark:to-[#070B1E] no-print"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[270px] bg-[radial-gradient(720px_220px_at_85%_-10%,rgba(165,180,252,0.45),transparent_70%)] dark:bg-[radial-gradient(720px_220px_at_85%_-10%,rgba(99,102,241,0.22),transparent_70%)] no-print"
       />
 
       {/* Argon Floating White Sidenav (Desktop) */}
       <aside
-        className={`relative z-20 hidden lg:flex shrink-0 flex-col bg-white dark:bg-[#111C44] text-[#344767] dark:text-white lg:my-4 lg:ms-4 rounded-2xl shadow-[0_20px_27px_0_rgba(0,0,0,0.05)] dark:shadow-none dark:border dark:border-white/10 transition-all duration-200 no-print ${
+        className={`relative z-20 hidden lg:flex shrink-0 flex-col bg-white/95 backdrop-blur-xl dark:bg-[#101736]/95 text-[#0F172A] dark:text-white lg:my-4 lg:ms-4 rounded-2xl border border-white/70 shadow-[0_20px_44px_-20px_rgba(15,23,42,0.45)] dark:border-white/10 dark:shadow-[0_20px_44px_-20px_rgba(0,0,0,0.65)] transition-all duration-200 no-print ${
           sidebarCollapsed ? 'w-[78px]' : 'w-64'
         }`}
       >
@@ -322,15 +326,15 @@ export default function App() {
               <img
                 src={logoDataUrl}
                 alt={`${brandName} logo`}
-                className="h-8 w-8 rounded-lg bg-white p-0.5 object-contain shrink-0 border border-[#E9ECEF]"
+                className="h-8 w-8 rounded-lg bg-white p-0.5 object-contain shrink-0 border border-[#E2E8F0]"
               />
             ) : (
-              <div className="h-8 w-8 rounded-lg bg-[#5E72E4] text-white flex items-center justify-center shrink-0 shadow-xs">
+              <div className="h-8 w-8 rounded-lg bg-[#4F46E5] text-white flex items-center justify-center shrink-0 shadow-xs">
                 <Fingerprint className="h-4 w-4" aria-hidden="true" />
               </div>
             )}
             {!sidebarCollapsed && (
-              <span className="text-base font-bold tracking-tight text-[#344767] dark:text-white truncate">
+              <span className="text-base font-bold tracking-tight text-[#0F172A] dark:text-white truncate">
                 {brandName}
               </span>
             )}
@@ -341,7 +345,7 @@ export default function App() {
               onClick={() => setSidebarCollapsed(true)}
               aria-label="Collapse sidebar"
               title="Collapse sidebar"
-              className="crystal-btn p-1.5 rounded-lg text-[#67748E] hover:text-[#344767] dark:text-[#A8B8D8] dark:hover:text-white hover:bg-[#F8F9FA] dark:hover:bg-white/10 transition-colors"
+              className="crystal-btn p-1.5 rounded-lg text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-white hover:bg-[#F1F5F9] dark:hover:bg-white/10 transition-colors"
             >
               <PanelLeftClose className="h-4 w-4" />
             </button>
@@ -357,7 +361,7 @@ export default function App() {
             return (
               <div key={group} className="space-y-1">
                 {!sidebarCollapsed && (
-                  <p className="px-3.5 pb-1 text-[11px] font-bold uppercase tracking-wider text-[#67748E]/75 dark:text-white/60">
+                  <p className="px-3.5 pb-1 text-[11px] font-bold uppercase tracking-wider text-[#475569]/75 dark:text-white/60">
                     {group}
                   </p>
                 )}
@@ -373,12 +377,12 @@ export default function App() {
                         sidebarCollapsed ? 'justify-center px-2' : 'gap-2.5 px-3'
                       } rounded-lg py-2 text-sm font-bold transition-all whitespace-nowrap ${
                         active
-                          ? 'bg-[#5E72E4]/13 text-[#344767] dark:bg-[#5E72E4]/25 dark:text-white'
-                          : 'text-[#67748E] dark:text-white/80 hover:bg-[#F8F9FA] dark:hover:bg-white/10 hover:text-[#344767] dark:hover:text-white'
+                          ? 'bg-gradient-to-r from-[#4F46E5] to-[#4338CA] text-white shadow-[0_10px_20px_-10px_rgba(79,70,229,0.9)] dark:from-[#6366F1] dark:to-[#4F46E5] dark:text-white'
+                          : 'text-[#475569] dark:text-white/75 hover:bg-[#EEF2FF] dark:hover:bg-white/10 hover:text-[#3730A3] dark:hover:text-white'
                       }`}
                     >
                       <span className="flex h-7 w-7 items-center justify-center rounded-lg shrink-0">
-                        <Icon className={`h-4 w-4 ${navIconTone[id]}`} />
+                        <Icon className={`h-4 w-4 ${active ? 'text-white' : navIconTone[id]}`} />
                       </span>
                       {!sidebarCollapsed && <span className="truncate">{label}</span>}
                     </button>
@@ -399,7 +403,7 @@ export default function App() {
               onClick={() => setSidebarCollapsed(false)}
               aria-label="Expand sidebar"
               title="Expand sidebar"
-              className="crystal-btn w-full flex items-center justify-center rounded-lg border border-[#E9ECEF] dark:border-white/15 py-2 text-[#67748E] dark:text-white/80 hover:bg-[#F8F9FA] dark:hover:bg-white/10"
+              className="crystal-btn w-full flex items-center justify-center rounded-lg border border-[#E2E8F0] dark:border-white/15 py-2 text-[#475569] dark:text-white/80 hover:bg-[#F1F5F9] dark:hover:bg-white/10"
             >
               <PanelLeftOpen className="h-4 w-4" />
             </button>
@@ -411,7 +415,7 @@ export default function App() {
               setPreviewPublicSite(true);
             }}
             title={sidebarCollapsed ? t.publicSite : undefined}
-            className="crystal-btn w-full flex items-center justify-center gap-2 rounded-lg bg-[#344767] hover:bg-[#1E2B44] dark:bg-white/10 dark:hover:bg-white/20 px-3 py-2 text-xs font-bold text-white transition-colors"
+            className="crystal-btn w-full flex items-center justify-center gap-2 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] dark:bg-white/10 dark:hover:bg-white/20 px-3 py-2 text-xs font-bold text-white transition-colors"
           >
             <ExternalLink className="h-3.5 w-3.5 shrink-0" />
             {!sidebarCollapsed && <span>{t.publicSite}</span>}
@@ -420,7 +424,7 @@ export default function App() {
             type="button"
             onClick={handleLockScreen}
             title={sidebarCollapsed ? t.lockScreen : undefined}
-            className="crystal-btn w-full flex items-center justify-center gap-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3 py-2 text-xs font-bold text-white transition-colors"
+            className="crystal-btn w-full flex items-center justify-center gap-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3 py-2 text-xs font-bold text-white transition-colors"
           >
             <Lock className="h-3.5 w-3.5 shrink-0" />
             {!sidebarCollapsed && <span>{t.lockScreen}</span>}
@@ -432,30 +436,30 @@ export default function App() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-[#051139]/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#070B1E]/60 backdrop-blur-xs"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative w-72 max-w-[85vw] bg-white dark:bg-[#111C44] text-[#344767] dark:text-white h-full flex flex-col shadow-2xl z-10">
+          <aside className="relative w-72 max-w-[85vw] bg-white dark:bg-[#101736] text-[#0F172A] dark:text-white h-full flex flex-col shadow-2xl z-10">
             <div className="p-4 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 {logoDataUrl ? (
                   <img
                     src={logoDataUrl}
                     alt={`${brandName} logo`}
-                    className="h-7 w-7 rounded-lg bg-white p-0.5 object-contain shrink-0 border border-[#E9ECEF]"
+                    className="h-7 w-7 rounded-lg bg-white p-0.5 object-contain shrink-0 border border-[#E2E8F0]"
                   />
                 ) : (
-                  <div className="h-7 w-7 rounded-lg bg-[#5E72E4] text-white flex items-center justify-center shrink-0">
+                  <div className="h-7 w-7 rounded-lg bg-[#4F46E5] text-white flex items-center justify-center shrink-0">
                     <Fingerprint className="h-3.5 w-3.5" />
                   </div>
                 )}
-                <span className="text-sm font-bold text-[#344767] dark:text-white truncate">{brandName}</span>
+                <span className="text-sm font-bold text-[#0F172A] dark:text-white truncate">{brandName}</span>
               </div>
               <button
                 type="button"
                 aria-label="Close navigation menu"
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-1.5 text-[#67748E] dark:text-[#A8B8D8] hover:text-[#344767] dark:hover:text-white"
+                className="p-1.5 text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -467,7 +471,7 @@ export default function App() {
                 if (groupItems.length === 0) return null;
                 return (
                   <div key={group} className="space-y-1">
-                    <p className="px-3 pt-1 text-[11px] font-bold uppercase tracking-wider text-[#67748E]/75 dark:text-white/60">
+                    <p className="px-3 pt-1 text-[11px] font-bold uppercase tracking-wider text-[#475569]/75 dark:text-white/60">
                       {group}
                     </p>
                     {groupItems.map(({ id, label, Icon }) => (
@@ -480,8 +484,8 @@ export default function App() {
                         }}
                         className={`crystal-btn w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-bold ${
                           activeModule === id
-                            ? 'bg-[#5E72E4]/13 text-[#344767] dark:bg-[#5E72E4]/25 dark:text-white'
-                            : 'text-[#67748E] dark:text-white/80 hover:bg-[#F8F9FA] dark:hover:bg-white/10'
+                            ? 'bg-[#4F46E5]/13 text-[#0F172A] dark:bg-[#4F46E5]/25 dark:text-white'
+                            : 'text-[#475569] dark:text-white/80 hover:bg-[#F1F5F9] dark:hover:bg-white/10'
                         }`}
                       >
                         <Icon className={`h-4 w-4 shrink-0 ${navIconTone[id]}`} />
@@ -492,7 +496,7 @@ export default function App() {
                 );
               })}
             </nav>
-            <div className="p-4 border-t border-[#E9ECEF] dark:border-white/10 space-y-2">
+            <div className="p-4 border-t border-[#E2E8F0] dark:border-white/10 space-y-2">
               <PWAInstallButton />
               <button
                 type="button"
@@ -501,7 +505,7 @@ export default function App() {
                   setMobileMenuOpen(false);
                   setPreviewPublicSite(true);
                 }}
-                className="crystal-btn w-full flex items-center justify-center gap-2 rounded-lg bg-[#344767] dark:bg-white/10 py-2 text-xs font-bold text-white"
+                className="crystal-btn w-full flex items-center justify-center gap-2 rounded-lg bg-[#0F172A] dark:bg-white/10 py-2 text-xs font-bold text-white"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 <span>{t.publicSite}</span>
@@ -509,7 +513,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleLockScreen}
-                className="crystal-btn w-full flex items-center justify-center gap-2 rounded-lg bg-[#5E72E4] py-2 text-xs font-bold text-white"
+                className="crystal-btn w-full flex items-center justify-center gap-2 rounded-lg bg-[#4F46E5] py-2 text-xs font-bold text-white"
               >
                 <Lock className="h-3.5 w-3.5" />
                 <span>{t.lockScreen}</span>
@@ -521,7 +525,7 @@ export default function App() {
 
       {/* Main Content Shell */}
       <div className="relative z-10 flex-1 flex flex-col min-w-0">
-        {/* Argon Transparent Top Navbar over #5E72E4 Banner */}
+        {/* Argon Transparent Top Navbar over #4F46E5 Banner */}
         <header className="px-3 sm:px-6 pt-4 pb-2 text-white no-print">
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
             <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -567,10 +571,10 @@ export default function App() {
                 type="button"
                 onClick={() => setSearchOpen(true)}
                 aria-label="Global search"
-                className="crystal-btn inline-flex items-center gap-2 rounded-lg bg-white dark:bg-[#111C44] border border-transparent dark:border-white/15 p-2 sm:px-3 sm:py-2 text-xs font-bold text-[#344767] dark:text-white shadow-xs hover:bg-white/95 whitespace-nowrap shrink-0"
+                className="crystal-btn inline-flex items-center gap-2 rounded-lg bg-white dark:bg-[#101736] border border-transparent dark:border-white/15 p-2 sm:px-3 sm:py-2 text-xs font-bold text-[#0F172A] dark:text-white shadow-xs hover:bg-white/95 whitespace-nowrap shrink-0"
               >
-                <Search className="h-3.5 w-3.5 text-[#67748E] dark:text-[#A8B8D8]" />
-                <span className="hidden md:inline text-[#67748E] dark:text-[#A8B8D8]">{t.searchPlaceholder}</span>
+                <Search className="h-3.5 w-3.5 text-[#475569] dark:text-[#94A3B8]" />
+                <span className="hidden md:inline text-[#475569] dark:text-[#94A3B8]">{t.searchPlaceholder}</span>
               </button>
 
               {!isReadOnlyRole && (
@@ -580,7 +584,7 @@ export default function App() {
                     setQuickActionInitial('menu');
                     setQuickActionOpen(true);
                   }}
-                  className="crystal-btn inline-flex items-center gap-1 sm:gap-1.5 rounded-lg bg-white hover:bg-white/90 dark:bg-[#5E72E4] dark:hover:bg-[#4B5FD1] px-2.5 sm:px-3.5 py-2 text-xs font-bold text-[#5E72E4] dark:text-white shadow-xs whitespace-nowrap shrink-0 transition-colors"
+                  className="crystal-btn inline-flex items-center gap-1 sm:gap-1.5 rounded-lg bg-white hover:bg-white/90 dark:bg-[#4F46E5] dark:hover:bg-[#4338CA] px-2.5 sm:px-3.5 py-2 text-xs font-bold text-[#4F46E5] dark:text-white shadow-xs whitespace-nowrap shrink-0 transition-colors"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span className="sm:hidden">New</span>
@@ -594,7 +598,7 @@ export default function App() {
                 aria-label="Toggle Hijri calendar dates"
                 className={`crystal-btn inline-flex items-center gap-1 rounded-lg border p-2 sm:px-2.5 sm:py-2 text-xs font-bold whitespace-nowrap shrink-0 ${
                   hijri
-                    ? 'border-white bg-white text-[#5E72E4] dark:bg-[#5E72E4] dark:text-white dark:border-white/30'
+                    ? 'border-white bg-white text-[#4F46E5] dark:bg-[#4F46E5] dark:text-white dark:border-white/30'
                     : 'border-white/25 bg-white/15 text-white hover:bg-white/25'
                 }`}
               >
@@ -1532,16 +1536,16 @@ export default function App() {
         </main>
 
         {/* Argon Minimal AppFooter */}
-        <footer className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs font-normal text-[#67748E] dark:text-[#A8B8D8] no-print">
+        <footer className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs font-normal text-[#475569] dark:text-[#94A3B8] no-print">
           <div>
-            <strong className="font-bold text-[#344767] dark:text-white">{brandName}</strong> · Executive Multi-Business ERP ({db.businessUnits.length} Active Units)
+            <strong className="font-bold text-[#0F172A] dark:text-white">{brandName}</strong> · Executive Multi-Business ERP ({db.businessUnits.length} Active Units)
           </div>
           <div className="flex items-center gap-4">
             {hasPermission(effectiveRole, 'reports', 'view') && (
               <button
                 type="button"
                 onClick={() => setActiveModule('reports')}
-                className="font-bold text-[#5E72E4] dark:text-[#8294F2] hover:underline"
+                className="font-bold text-[#4F46E5] dark:text-[#A5B4FC] hover:underline"
               >
                 {t.reports}
               </button>
@@ -1552,7 +1556,7 @@ export default function App() {
                 loadPublicSite();
                 setPreviewPublicSite(true);
               }}
-              className="font-bold text-[#5E72E4] dark:text-[#8294F2] hover:underline"
+              className="font-bold text-[#4F46E5] dark:text-[#A5B4FC] hover:underline"
             >
               {t.publicSite}
             </button>
@@ -1663,7 +1667,7 @@ export default function App() {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-4 right-4 z-50 rounded-xl bg-[#5E72E4] px-4 py-2.5 text-xs font-bold text-white shadow-xl no-print"
+          className="fixed bottom-4 right-4 z-50 rounded-xl bg-[#4F46E5] px-4 py-2.5 text-xs font-bold text-white shadow-xl no-print"
         >
           {toast}
         </div>

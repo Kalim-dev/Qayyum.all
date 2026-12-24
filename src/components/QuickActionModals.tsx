@@ -116,7 +116,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/60 backdrop-blur-xs pt-20 p-4">
       <div className="crystal-card w-full max-w-lg rounded-xl shadow-2xl overflow-hidden">
         <div className="flex items-center gap-2 border-b border-slate-200/70 dark:border-slate-800/70 px-4 py-3">
-          <Search className="h-4 w-4 text-[#5E72E4] dark:text-blue-400" />
+          <Search className="h-4 w-4 text-[#4F46E5] dark:text-blue-400" />
           <input
             type="text"
             autoFocus
@@ -405,7 +405,7 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
                   key={mode}
                   type="button"
                   onClick={() => setActionType(mode)}
-                  className="crystal-card crystal-hover text-start rounded-xl p-3 hover:border-[#5E72E4]/60 transition-all"
+                  className="crystal-card crystal-hover text-start rounded-xl p-3 hover:border-[#4F46E5]/60 transition-all"
                 >
                   <p className="text-xs font-bold text-slate-900 dark:text-white">{title}</p>
                   <p className="text-[11px] font-normal text-slate-500 mt-0.5">{sub}</p>
@@ -422,7 +422,7 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
                     onNavigate('bag_factory');
                     resetAndClose();
                   }}
-                  className="crystal-btn rounded-lg border border-emerald-600/30 bg-emerald-600/10 px-2.5 py-2 text-xs font-bold text-[#059669] dark:text-emerald-400 hover:bg-emerald-600/20"
+                  className="crystal-btn rounded-lg border border-emerald-600/30 bg-emerald-600/10 px-2.5 py-2 text-xs font-bold text-[#047857] dark:text-emerald-400 hover:bg-emerald-600/20"
                 >
                   Bag Order & Blueprint
                 </button>
@@ -528,7 +528,7 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
               <button type="button" onClick={() => setActionType('menu')} className="crystal-btn px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold">
                 Back
               </button>
-              <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white disabled:opacity-60">
+              <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60">
                 {busy ? 'Saving...' : 'Save Customer'}
               </button>
             </div>
@@ -622,7 +622,7 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
               <button type="button" onClick={() => setActionType('menu')} className="crystal-btn px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold">
                 Back
               </button>
-              <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white disabled:opacity-60">
+              <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60">
                 {busy ? 'Saving...' : 'Save Supplier'}
               </button>
             </div>
@@ -736,7 +736,7 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
               <button type="button" onClick={() => setActionType('menu')} className="crystal-btn px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold">
                 Back
               </button>
-              <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white disabled:opacity-60">
+              <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60">
                 {busy ? 'Saving...' : 'Save Inventory Item'}
               </button>
             </div>
@@ -843,7 +843,7 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
               <button type="button" onClick={() => setActionType('menu')} className="crystal-btn px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold">
                 Back
               </button>
-              <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white disabled:opacity-60">
+              <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60">
                 {busy ? 'Saving...' : 'Save Raw Material'}
               </button>
             </div>
@@ -945,7 +945,7 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
               <button type="button" onClick={() => setActionType('menu')} className="crystal-btn px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold">
                 Back
               </button>
-              <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white disabled:opacity-60">
+              <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60">
                 {busy ? 'Saving...' : 'Post Income'}
               </button>
             </div>
@@ -1066,7 +1066,7 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
               <button
                 type="submit"
                 disabled={busy}
-                className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white disabled:opacity-60"
+                className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60"
               >
                 {busy ? 'Saving...' : 'Submit Expense'}
               </button>
@@ -1166,7 +1166,7 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
               <button type="button" onClick={() => setActionType('menu')} className="crystal-btn px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold">
                 Back
               </button>
-              <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white disabled:opacity-60">
+              <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60">
                 {busy ? 'Saving...' : 'Save Staff'}
               </button>
             </div>
@@ -1243,7 +1243,7 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
               <button
                 type="submit"
                 disabled={busy}
-                className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white disabled:opacity-60"
+                className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60"
               >
                 {busy ? 'Saving...' : 'Save Lead'}
               </button>

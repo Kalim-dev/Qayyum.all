@@ -335,7 +335,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
     <div className="space-y-5">
       {/* Header & Tabs */}
       <div className="crystal-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3 no-print">
-        <div className="inline-flex flex-wrap items-center rounded-xl bg-[#F8F9FA] dark:bg-[#0B173D] border border-[#E9ECEF] dark:border-white/10 p-1 gap-1">
+        <div className="inline-flex flex-wrap items-center rounded-xl bg-[#F1F5F9] dark:bg-[#0B1226] border border-[#E2E8F0] dark:border-white/10 p-1 gap-1">
           {(
             [
               ['inventory', `Societies & Inventory (${db.plots.length})`],
@@ -350,8 +350,8 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
               onClick={() => setTab(key)}
               className={`crystal-btn px-3 py-1.5 text-xs font-bold rounded-lg whitespace-nowrap shrink-0 ${
                 tab === key
-                  ? 'bg-[#5E72E4] text-white shadow-xs'
-                  : 'text-[#344767] dark:text-slate-200 hover:bg-white dark:hover:bg-white/10'
+                  ? 'bg-[#4F46E5] text-white shadow-xs'
+                  : 'text-[#0F172A] dark:text-slate-200 hover:bg-white dark:hover:bg-white/10'
               }`}
             >
               {label}
@@ -359,7 +359,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
           ))}
         </div>
 
-        <div className="text-xs font-bold text-[#67748E] dark:text-[#A8B8D8] px-1">
+        <div className="text-xs font-bold text-[#475569] dark:text-[#94A3B8] px-1">
           {db.societies.length} Partner Societies · {db.plots.filter((p) => p.status === 'Available').length} Available Units
         </div>
       </div>
@@ -380,7 +380,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                       {soc.location} · {soc.developer}
                     </p>
                   </div>
-                  <span className="text-xs font-mono font-bold text-[#059669] dark:text-emerald-400">
+                  <span className="text-xs font-mono font-bold text-[#047857] dark:text-emerald-400">
                     {soc.commissionRatePct}% Comm.
                   </span>
                 </div>
@@ -442,7 +442,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowAddPlot(true)}
-                  className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3 py-2 text-xs font-bold text-white whitespace-nowrap"
+                  className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3 py-2 text-xs font-bold text-white whitespace-nowrap"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Add Plot / Unit
@@ -504,7 +504,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                               <button
                                 type="button"
                                 onClick={() => openBookingModal(plot.id)}
-                                className="crystal-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#5E72E4] hover:bg-[#324CDD] text-white font-bold whitespace-nowrap"
+                                className="crystal-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#4F46E5] hover:bg-[#4338CA] text-white font-bold whitespace-nowrap"
                               >
                                 <Plus className="h-3 w-3" />
                                 Book
@@ -523,7 +523,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                               <button
                                 type="button"
                                 onClick={() => openBookingModal(plot.id)}
-                                className="crystal-btn px-2.5 py-1 rounded-md bg-[#5E72E4] hover:bg-[#324CDD] text-white font-bold whitespace-nowrap"
+                                className="crystal-btn px-2.5 py-1 rounded-md bg-[#4F46E5] hover:bg-[#4338CA] text-white font-bold whitespace-nowrap"
                               >
                                 Book
                               </button>
@@ -546,7 +546,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
           <div className="crystal-card rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
               {db.bookings.length} Active Bookings · {db.clients.length} Registered Clients ·{' '}
-              <span className="text-[#059669] dark:text-emerald-400">
+              <span className="text-[#047857] dark:text-emerald-400">
                 {bookablePlots.length} Plots Available to Book
               </span>
             </div>
@@ -560,9 +560,9 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                       setClientFormError('');
                       setShowAddClientModal(true);
                     }}
-                    className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white hover:border-[#5E72E4] whitespace-nowrap"
+                    className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white hover:border-[#4F46E5] whitespace-nowrap"
                   >
-                    <Plus className="h-3.5 w-3.5 text-[#5E72E4] dark:text-blue-400" />
+                    <Plus className="h-3.5 w-3.5 text-[#4F46E5] dark:text-blue-400" />
                     Add Client / Customer
                   </button>
                 )}
@@ -576,7 +576,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                       db.clients.length > 0 ? 'existing' : 'new'
                     )
                   }
-                  className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-2 text-xs font-bold text-white disabled:opacity-50 whitespace-nowrap"
+                  className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-2 text-xs font-bold text-white disabled:opacity-50 whitespace-nowrap"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Book Plot for Client
@@ -643,7 +643,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                             <button
                               type="button"
                               onClick={() => openBookingModal(bookablePlots[0].id, cli.id, 'existing')}
-                              className="crystal-btn inline-flex items-center gap-1 rounded-md bg-[#5E72E4] hover:bg-[#324CDD] px-2.5 py-1 text-xs font-bold text-white whitespace-nowrap"
+                              className="crystal-btn inline-flex items-center gap-1 rounded-md bg-[#4F46E5] hover:bg-[#4338CA] px-2.5 py-1 text-xs font-bold text-white whitespace-nowrap"
                             >
                               <Plus className="h-3 w-3" />
                               Assign Plot
@@ -728,7 +728,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                           setReceiptBooking(bk);
                           setPayAmount(String(bk.installments.find((i) => i.status !== 'Paid')?.amount || 500000));
                         }}
-                        className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#059669] px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 whitespace-nowrap"
+                        className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#047857] px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 whitespace-nowrap"
                       >
                         <Receipt className="h-3.5 w-3.5" />
                         Record Receipt
@@ -744,7 +744,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                   </div>
                   <div>
                     <span className="text-slate-500 dark:text-slate-400 block font-sans font-bold">Received</span>
-                    <span className="font-bold text-[#059669] dark:text-emerald-400">{formatPKR(totalPaid)}</span>
+                    <span className="font-bold text-[#047857] dark:text-emerald-400">{formatPKR(totalPaid)}</span>
                   </div>
                   <div>
                     <span className="text-slate-500 dark:text-slate-400 block font-sans font-bold">Balance Due</span>
@@ -802,7 +802,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                     <td className="px-4 py-3 font-mono font-normal text-slate-600 dark:text-slate-400">
                       {formatDateLocalized(inst.dueDate, hijri)}
                       {inst.promiseToPayDate && (
-                        <span className="block text-[11px] font-bold text-[#059669] dark:text-emerald-400">
+                        <span className="block text-[11px] font-bold text-[#047857] dark:text-emerald-400">
                           PTP: {formatDateLocalized(inst.promiseToPayDate, hijri)}
                         </span>
                       )}
@@ -885,7 +885,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                     <td className="px-4 py-3 text-right font-mono tabular-nums font-normal text-slate-800 dark:text-slate-200">
                       {formatPKR(c.receivableFromSociety)}
                     </td>
-                    <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-[#059669] dark:text-emerald-400">
+                    <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-[#047857] dark:text-emerald-400">
                       {formatPKR(c.payableToAgent)}
                     </td>
                     <td className="px-4 py-3 font-bold text-slate-700 dark:text-slate-300">
@@ -896,7 +896,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                         <button
                           type="button"
                           onClick={() => onPayCommission(c.id)}
-                          className="crystal-btn inline-flex items-center gap-1 rounded-md bg-[#059669] px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 whitespace-nowrap"
+                          className="crystal-btn inline-flex items-center gap-1 rounded-md bg-[#047857] px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 whitespace-nowrap"
                         >
                           <CheckCircle2 className="h-3 w-3" />
                           Release Payout
@@ -982,7 +982,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                       }}
                       className={`crystal-btn px-2.5 py-1 rounded-md text-xs font-bold ${
                         clientMode === 'existing'
-                          ? 'bg-[#5E72E4] text-white'
+                          ? 'bg-[#4F46E5] text-white'
                           : 'text-slate-700 dark:text-slate-300'
                       }`}
                     >
@@ -993,7 +993,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                       onClick={() => setClientMode('new')}
                       className={`crystal-btn px-2.5 py-1 rounded-md text-xs font-bold ${
                         clientMode === 'new'
-                          ? 'bg-[#5E72E4] text-white'
+                          ? 'bg-[#4F46E5] text-white'
                           : 'text-slate-700 dark:text-slate-300'
                       }`}
                     >
@@ -1175,7 +1175,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                 <button
                   type="submit"
                   disabled={busy}
-                  className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white disabled:opacity-60 shadow-sm"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60 shadow-sm"
                 >
                   {busy ? 'Creating Booking...' : 'Confirm Booking'}
                 </button>
@@ -1292,7 +1292,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                 <button
                   type="submit"
                   disabled={busy}
-                  className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white disabled:opacity-60"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60"
                 >
                   {busy ? 'Saving...' : 'Save Client'}
                 </button>
@@ -1366,7 +1366,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                 <button
                   type="submit"
                   disabled={busy}
-                  className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white shadow-sm"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white shadow-sm"
                 >
                   {busy ? 'Posting...' : 'Post Receipt'}
                 </button>
@@ -1438,7 +1438,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                     <button
                       type="button"
                       onClick={() => window.print()}
-                      className="crystal-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#344767] hover:bg-[#1E293B] text-xs font-bold text-white"
+                      className="crystal-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-xs font-bold text-white"
                     >
                       <Printer className="h-3.5 w-3.5" />
                       Print Allotment Letter
@@ -1529,7 +1529,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                     <button
                       type="button"
                       onClick={() => window.print()}
-                      className="crystal-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white shadow-sm"
+                      className="crystal-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white shadow-sm"
                     >
                       <Printer className="h-3.5 w-3.5" />
                       Print Client Statement
@@ -1603,7 +1603,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                 >
                   Cancel
                 </button>
-                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white shadow-sm">
+                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white shadow-sm">
                   Save Society
                 </button>
               </div>
@@ -1687,7 +1687,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                 >
                   Cancel
                 </button>
-                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white shadow-sm">
+                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white shadow-sm">
                   Add to Inventory
                 </button>
               </div>
@@ -1745,7 +1745,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                 >
                   Cancel
                 </button>
-                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white shadow-sm">
+                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white shadow-sm">
                   Import Plots
                 </button>
               </div>
@@ -1823,7 +1823,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                 >
                   Cancel
                 </button>
-                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white shadow-sm">
+                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white shadow-sm">
                   Confirm Transfer
                 </button>
               </div>
@@ -1862,7 +1862,7 @@ export const RealEstateModule: React.FC<RealEstateModuleProps> = ({
                 >
                   Cancel
                 </button>
-                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white shadow-sm">
+                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white shadow-sm">
                   Save Promise Date
                 </button>
               </div>

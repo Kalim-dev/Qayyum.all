@@ -129,7 +129,7 @@ export const CarpenterCustomerKhataPanel: React.FC<CarpenterCustomerKhataPanelPr
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-[#5E72E4] dark:text-[#8294F2]" />
+              <BookOpen className="h-4 w-4 text-[#4F46E5] dark:text-[#A5B4FC]" />
               Customer Khata &amp; Chronological Ledger (گاہکوں کا کھاتہ)
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -152,7 +152,7 @@ export const CarpenterCustomerKhataPanel: React.FC<CarpenterCustomerKhataPanelPr
               <button
                 type="button"
                 onClick={() => setShowAddCust(true)}
-                className="inline-flex items-center gap-1 rounded-lg bg-[#059669] hover:bg-[#047857] px-3 py-1.5 text-xs font-bold text-white"
+                className="inline-flex items-center gap-1 rounded-lg bg-[#047857] hover:bg-[#047857] px-3 py-1.5 text-xs font-bold text-white"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add Customer
@@ -173,12 +173,12 @@ export const CarpenterCustomerKhataPanel: React.FC<CarpenterCustomerKhataPanelPr
                 onClick={() => onSelectCustomer({ id: c.id, name: c.name, phone: c.phone })}
                 className={`text-left rounded-lg border p-3 transition ${
                   active
-                    ? 'border-[#5E72E4] bg-blue-50/70 dark:bg-blue-950/30 ring-1 ring-[#5E72E4]'
+                    ? 'border-[#4F46E5] bg-blue-50/70 dark:bg-blue-950/30 ring-1 ring-[#4F46E5]'
                     : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] font-bold text-[#5E72E4] dark:text-[#8294F2]">{c.code}</span>
+                  <span className="font-mono text-[10px] font-bold text-[#4F46E5] dark:text-[#A5B4FC]">{c.code}</span>
                   <span className="text-[10px] font-bold text-slate-500">
                     {cKhata.totalOrdersCount} Orders
                   </span>
@@ -191,13 +191,13 @@ export const CarpenterCustomerKhataPanel: React.FC<CarpenterCustomerKhataPanelPr
                   <span className="text-slate-600 dark:text-slate-400">
                     Due:{' '}
                     <span
-                      className={`font-mono font-bold ${cKhata.balanceDue > 0 ? 'text-red-600' : 'text-[#059669]'}`}
+                      className={`font-mono font-bold ${cKhata.balanceDue > 0 ? 'text-red-600' : 'text-[#047857]'}`}
                     >
                       {formatPKR(cKhata.balanceDue)}
                     </span>
                   </span>
                   {cKhata.creditBalance > 0 && (
-                    <span className="font-mono font-bold text-[#5E72E4] dark:text-[#8294F2]">
+                    <span className="font-mono font-bold text-[#4F46E5] dark:text-[#A5B4FC]">
                       Cr: {formatPKR(cKhata.creditBalance)}
                     </span>
                   )}
@@ -213,7 +213,7 @@ export const CarpenterCustomerKhataPanel: React.FC<CarpenterCustomerKhataPanelPr
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="rounded bg-blue-100 dark:bg-blue-950 px-2 py-0.5 font-mono text-[11px] font-bold text-[#5E72E4] dark:text-[#8294F2]">
+              <span className="rounded bg-blue-100 dark:bg-blue-950 px-2 py-0.5 font-mono text-[11px] font-bold text-[#4F46E5] dark:text-[#A5B4FC]">
                 {khata.customerCode}
               </span>
               <h4 className="text-base font-bold text-slate-900 dark:text-white">
@@ -244,7 +244,7 @@ export const CarpenterCustomerKhataPanel: React.FC<CarpenterCustomerKhataPanelPr
                   phone: khata.customerPhone,
                 })
               }
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-1.5 text-xs font-bold text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-1.5 text-xs font-bold text-white"
             >
               <Printer className="h-3.5 w-3.5" />
               Print / Export Khata Statement
@@ -262,27 +262,27 @@ export const CarpenterCustomerKhataPanel: React.FC<CarpenterCustomerKhataPanelPr
           </div>
           <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
             <p className="text-slate-500 font-bold">Advance (ایڈوانس)</p>
-            <p className="text-base font-mono font-bold text-[#059669] mt-0.5">
+            <p className="text-base font-mono font-bold text-[#047857] mt-0.5">
               {formatPKR(khata.advanceTotal)}
             </p>
           </div>
           <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
             <p className="text-slate-500 font-bold">Further Paid (مزید ادائیگی)</p>
-            <p className="text-base font-mono font-bold text-[#059669] mt-0.5">
+            <p className="text-base font-mono font-bold text-[#047857] mt-0.5">
               {formatPKR(khata.furtherPaymentsTotal)}
             </p>
           </div>
           <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
             <p className="text-slate-500 font-bold">Remaining Balance (بقایا)</p>
             <p
-              className={`text-base font-mono font-bold mt-0.5 ${khata.balanceDue > 0 ? 'text-red-600' : 'text-[#059669]'}`}
+              className={`text-base font-mono font-bold mt-0.5 ${khata.balanceDue > 0 ? 'text-red-600' : 'text-[#047857]'}`}
             >
               {formatPKR(khata.balanceDue)}
             </p>
           </div>
           <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
             <p className="text-slate-500 font-bold">Credit Carry-Forward</p>
-            <p className="text-base font-mono font-bold text-[#5E72E4] dark:text-[#8294F2] mt-0.5">
+            <p className="text-base font-mono font-bold text-[#4F46E5] dark:text-[#A5B4FC] mt-0.5">
               {formatPKR(khata.creditBalance)}
             </p>
           </div>
@@ -363,7 +363,7 @@ export const CarpenterCustomerKhataPanel: React.FC<CarpenterCustomerKhataPanelPr
                       <td className="px-3 py-2 whitespace-nowrap">
                         {formatDateLocalized(r.date, hijri)}
                       </td>
-                      <td className="px-3 py-2 font-mono font-bold text-[#5E72E4] dark:text-[#8294F2]">{r.refNo}</td>
+                      <td className="px-3 py-2 font-mono font-bold text-[#4F46E5] dark:text-[#A5B4FC]">{r.refNo}</td>
                       <td className="px-3 py-2 font-bold">
                         {r.type}
                         {r.method ? (
@@ -376,7 +376,7 @@ export const CarpenterCustomerKhataPanel: React.FC<CarpenterCustomerKhataPanelPr
                       <td className="px-3 py-2 text-right font-mono">
                         {r.debit > 0 ? formatPKR(r.debit) : '—'}
                       </td>
-                      <td className="px-3 py-2 text-right font-mono font-bold text-[#059669]">
+                      <td className="px-3 py-2 text-right font-mono font-bold text-[#047857]">
                         {r.credit > 0 ? formatPKR(r.credit) : '—'}
                       </td>
                       <td className="px-3 py-2 text-right font-mono font-bold">
@@ -387,7 +387,7 @@ export const CarpenterCustomerKhataPanel: React.FC<CarpenterCustomerKhataPanelPr
                           <button
                             type="button"
                             onClick={() => onOpenPaymentReceipt(matchedPay)}
-                            className="inline-flex items-center gap-1 rounded border border-slate-300 dark:border-slate-700 px-2 py-0.5 text-[11px] font-bold text-[#5E72E4] dark:text-[#8294F2] hover:bg-blue-50 dark:hover:bg-slate-800"
+                            className="inline-flex items-center gap-1 rounded border border-slate-300 dark:border-slate-700 px-2 py-0.5 text-[11px] font-bold text-[#4F46E5] dark:text-[#A5B4FC] hover:bg-blue-50 dark:hover:bg-slate-800"
                           >
                             <Receipt className="h-3 w-3" />
                             Receipt
@@ -476,7 +476,7 @@ export const CarpenterCustomerKhataPanel: React.FC<CarpenterCustomerKhataPanelPr
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#059669] px-4 py-1.5 text-xs font-bold text-white"
+                  className="rounded-lg bg-[#047857] px-4 py-1.5 text-xs font-bold text-white"
                 >
                   Save Customer
                 </button>
@@ -554,7 +554,7 @@ export const CarpenterCustomerKhataPanel: React.FC<CarpenterCustomerKhataPanelPr
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#5E72E4] px-4 py-1.5 text-xs font-bold text-white"
+                  className="rounded-lg bg-[#4F46E5] px-4 py-1.5 text-xs font-bold text-white"
                 >
                   Save Profile
                 </button>

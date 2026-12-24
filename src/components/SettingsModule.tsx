@@ -222,7 +222,7 @@ export const SettingsModule: React.FC<SettingsModuleProps> = ({
                   onClick={() => setPrimaryAccent(acc)}
                   className={`crystal-btn rounded-lg border px-2.5 py-1.5 text-xs capitalize font-bold ${
                     primaryAccent === acc
-                      ? 'border-[#5E72E4] bg-[#5E72E4]/10 text-[#5E72E4] dark:text-sky-300'
+                      ? 'border-[#4F46E5] bg-[#4F46E5]/10 text-[#4F46E5] dark:text-sky-300'
                       : 'border-slate-200/80 dark:border-slate-700/80 text-slate-800 dark:text-slate-300'
                   }`}
                 >
@@ -345,7 +345,7 @@ export const SettingsModule: React.FC<SettingsModuleProps> = ({
 
           <div className="flex items-center justify-end gap-3 pt-1">
             {savedNotice && (
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#059669] dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#047857] dark:text-emerald-400">
                 <Check className="h-3.5 w-3.5" />
                 Settings saved
               </span>
@@ -354,7 +354,7 @@ export const SettingsModule: React.FC<SettingsModuleProps> = ({
               <button
                 type="submit"
                 disabled={saving}
-                className="crystal-btn rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-4 py-2 text-xs font-bold text-white disabled:opacity-60"
+                className="crystal-btn rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-4 py-2 text-xs font-bold text-white disabled:opacity-60"
               >
                 {saving ? 'Saving...' : 'Save Brand & System Settings'}
               </button>
@@ -383,7 +383,7 @@ export const SettingsModule: React.FC<SettingsModuleProps> = ({
                 onClick={() => setScopeFilter(sc)}
                 className={`crystal-btn rounded-lg px-2.5 py-1 text-xs font-bold ${
                   scopeFilter === sc
-                    ? 'bg-[#5E72E4] text-white shadow-sm'
+                    ? 'bg-[#4F46E5] text-white shadow-sm'
                     : 'crystal-card text-slate-800 dark:text-slate-200'
                 }`}
               >
@@ -418,7 +418,7 @@ export const SettingsModule: React.FC<SettingsModuleProps> = ({
             />
             <button
               type="submit"
-              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap"
+              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap"
             >
               <Plus className="h-3.5 w-3.5" />
               Add Category
@@ -447,13 +447,13 @@ export const SettingsModule: React.FC<SettingsModuleProps> = ({
                         aria-label={`Rename category ${cat.name}`}
                         value={editingCatName}
                         onChange={(e) => setEditingCatName(e.target.value)}
-                        className="w-full rounded border border-[#5E72E4] bg-white dark:bg-slate-950 px-2 py-1 text-xs font-bold"
+                        className="w-full rounded border border-[#4F46E5] bg-white dark:bg-slate-950 px-2 py-1 text-xs font-bold"
                       />
                       <button
                         type="button"
                         aria-label="Save category rename"
                         onClick={() => handleSaveRename(cat.id)}
-                        className="p-1 text-[#059669] hover:text-emerald-700"
+                        className="p-1 text-[#047857] hover:text-emerald-700"
                       >
                         <Check className="h-3.5 w-3.5" />
                       </button>
@@ -478,7 +478,7 @@ export const SettingsModule: React.FC<SettingsModuleProps> = ({
                         <span
                           className={`rounded px-1.5 py-0.5 text-[10px] font-bold shrink-0 ${
                             isActive
-                              ? 'bg-emerald-600/10 text-[#059669] dark:text-emerald-400'
+                              ? 'bg-emerald-600/10 text-[#047857] dark:text-emerald-400'
                               : 'bg-slate-200/80 dark:bg-slate-800 text-slate-500'
                           }`}
                         >
@@ -500,7 +500,7 @@ export const SettingsModule: React.FC<SettingsModuleProps> = ({
                         setEditingCatName(cat.name);
                         setCatError('');
                       }}
-                      className="p-1.5 text-slate-400 hover:text-[#5E72E4] dark:hover:text-sky-400"
+                      className="p-1.5 text-slate-400 hover:text-[#4F46E5] dark:hover:text-sky-400"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                     </button>
@@ -511,8 +511,8 @@ export const SettingsModule: React.FC<SettingsModuleProps> = ({
                       onClick={() => onUpdateCategory(cat.id, { active: !isActive })}
                       className={`p-1.5 ${
                         isActive
-                          ? 'text-[#059669] hover:text-amber-600'
-                          : 'text-slate-400 hover:text-[#059669]'
+                          ? 'text-[#047857] hover:text-amber-600'
+                          : 'text-slate-400 hover:text-[#047857]'
                       }`}
                     >
                       <Power className="h-3.5 w-3.5" />

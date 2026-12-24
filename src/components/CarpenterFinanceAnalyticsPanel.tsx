@@ -138,7 +138,7 @@ export const CarpenterFinanceAnalyticsPanel: React.FC<CarpenterFinanceAnalyticsP
               onClick={() => setPeriod(key)}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
                 period === key
-                  ? 'bg-[#5E72E4] text-white'
+                  ? 'bg-[#4F46E5] text-white'
                   : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-slate-800/70'
               }`}
             >
@@ -173,7 +173,7 @@ export const CarpenterFinanceAnalyticsPanel: React.FC<CarpenterFinanceAnalyticsP
               setErrBanner('');
               setShowExpenseModal(true);
             }}
-            className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-2 text-xs font-bold text-white"
+            className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-2 text-xs font-bold text-white"
           >
             <Plus className="h-3.5 w-3.5" />
             + Record CNC Expense
@@ -189,7 +189,7 @@ export const CarpenterFinanceAnalyticsPanel: React.FC<CarpenterFinanceAnalyticsP
         </div>
         <div className="crystal-card rounded-xl p-3.5">
           <p className="text-[11px] font-bold text-slate-500">Payments Received</p>
-          <p className="mt-1 text-base font-bold font-mono text-[#059669]">
+          <p className="mt-1 text-base font-bold font-mono text-[#047857]">
             {formatPKR(analytics.paymentsReceived)}
           </p>
         </div>
@@ -207,13 +207,13 @@ export const CarpenterFinanceAnalyticsPanel: React.FC<CarpenterFinanceAnalyticsP
         </div>
         <div className="crystal-card rounded-xl p-3.5">
           <p className="text-[11px] font-bold text-slate-500">Net Cash Flow</p>
-          <p className="mt-1 text-base font-bold font-mono text-[#5E72E4] dark:text-[#8294F2]">
+          <p className="mt-1 text-base font-bold font-mono text-[#4F46E5] dark:text-[#A5B4FC]">
             {formatPKR(analytics.netCashFlow)}
           </p>
         </div>
         <div className="crystal-card rounded-xl p-3.5">
           <p className="text-[11px] font-bold text-slate-500">Net Profit (Accrual)</p>
-          <p className="mt-1 text-base font-bold font-mono text-[#059669]">
+          <p className="mt-1 text-base font-bold font-mono text-[#047857]">
             {formatPKR(analytics.netProfit)}
           </p>
         </div>
@@ -221,7 +221,7 @@ export const CarpenterFinanceAnalyticsPanel: React.FC<CarpenterFinanceAnalyticsP
 
       {/* Explicit Financial Definitions Callout */}
       <div className="crystal-card rounded-xl p-3.5 text-xs flex flex-wrap gap-x-6 gap-y-1.5 items-center bg-blue-50/50 dark:bg-slate-900/60">
-        <span className="font-bold text-[#5E72E4] dark:text-[#8294F2] flex items-center gap-1.5">
+        <span className="font-bold text-[#4F46E5] dark:text-[#A5B4FC] flex items-center gap-1.5">
           <BookOpen className="h-3.5 w-3.5" />
           Financial Definitions:
         </span>
@@ -241,11 +241,11 @@ export const CarpenterFinanceAnalyticsPanel: React.FC<CarpenterFinanceAnalyticsP
         <div className="crystal-card rounded-xl p-4 lg:col-span-2">
           <div className="flex items-center justify-between mb-3">
             <h4 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <BarChart3 className="h-4 w-4 text-[#5E72E4] dark:text-[#8294F2]" />
+              <BarChart3 className="h-4 w-4 text-[#4F46E5] dark:text-[#A5B4FC]" />
               Collections vs Expenses Trend (DB-Computed)
             </h4>
             <div className="flex items-center gap-3 text-[11px] font-bold">
-              <span className="text-[#059669]">■ Collections</span>
+              <span className="text-[#047857]">■ Collections</span>
               <span className="text-red-600">■ Expenses</span>
             </div>
           </div>
@@ -274,7 +274,7 @@ export const CarpenterFinanceAnalyticsPanel: React.FC<CarpenterFinanceAnalyticsP
                         width={18}
                         height={colH}
                         rx={3}
-                        fill="#059669"
+                        fill="#047857"
                       />
                       <rect
                         x={xBase + 22}
@@ -304,7 +304,7 @@ export const CarpenterFinanceAnalyticsPanel: React.FC<CarpenterFinanceAnalyticsP
         {/* Method Split + Work Type Revenue */}
         <div className="crystal-card rounded-xl p-4 space-y-3">
           <h4 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-            <DollarSign className="h-4 w-4 text-[#059669]" />
+            <DollarSign className="h-4 w-4 text-[#047857]" />
             Method Totals &amp; Work Types
           </h4>
           <div className="grid grid-cols-2 gap-2 text-xs">
@@ -376,7 +376,7 @@ export const CarpenterFinanceAnalyticsPanel: React.FC<CarpenterFinanceAnalyticsP
               {carpPayments.map((p) => (
                 <tr key={p.id}>
                   <td className="px-3 py-2">
-                    <span className="font-mono font-bold text-[#5E72E4] dark:text-[#8294F2]">{p.receiptNo}</span>
+                    <span className="font-mono font-bold text-[#4F46E5] dark:text-[#A5B4FC]">{p.receiptNo}</span>
                     <span className="block text-[11px] text-slate-500">
                       {formatDateLocalized(p.date, hijri)}
                     </span>
@@ -387,7 +387,7 @@ export const CarpenterFinanceAnalyticsPanel: React.FC<CarpenterFinanceAnalyticsP
                       {p.orderNo} · {p.method} ({p.paymentType})
                     </span>
                   </td>
-                  <td className="px-3 py-2 text-right font-mono font-bold text-[#059669]">
+                  <td className="px-3 py-2 text-right font-mono font-bold text-[#047857]">
                     {formatPKR(p.amount)}
                   </td>
                   <td className="px-3 py-2 text-right">
@@ -396,7 +396,7 @@ export const CarpenterFinanceAnalyticsPanel: React.FC<CarpenterFinanceAnalyticsP
                       onClick={() => onOpenPaymentReceipt(p)}
                       className="inline-flex items-center gap-1 rounded border border-slate-300 dark:border-slate-700 px-2 py-1 text-[11px] font-bold hover:bg-slate-100 dark:hover:bg-slate-800"
                     >
-                      <Receipt className="h-3 w-3 text-[#5E72E4] dark:text-[#8294F2]" />
+                      <Receipt className="h-3 w-3 text-[#4F46E5] dark:text-[#A5B4FC]" />
                       Receipt
                     </button>
                   </td>
@@ -424,7 +424,7 @@ export const CarpenterFinanceAnalyticsPanel: React.FC<CarpenterFinanceAnalyticsP
               {carpExpenses.map((e) => (
                 <tr key={e.id} className={e.isReversal ? 'bg-red-50/40 dark:bg-red-950/20' : ''}>
                   <td className="px-3 py-2">
-                    <span className="font-mono font-bold text-[#5E72E4] dark:text-[#8294F2]">{e.expenseNo || e.id}</span>
+                    <span className="font-mono font-bold text-[#4F46E5] dark:text-[#A5B4FC]">{e.expenseNo || e.id}</span>
                     <span className="block font-bold">{e.category}</span>
                     <span className="block text-[11px] text-slate-500">
                       {formatDateLocalized(e.date, hijri)} · {e.paymentMode}
@@ -436,7 +436,7 @@ export const CarpenterFinanceAnalyticsPanel: React.FC<CarpenterFinanceAnalyticsP
                   </td>
                   <td
                     className={`px-3 py-2 text-right font-mono font-bold ${
-                      e.amount < 0 ? 'text-[#059669]' : 'text-red-600'
+                      e.amount < 0 ? 'text-[#047857]' : 'text-red-600'
                     }`}
                   >
                     {formatPKR(e.amount)}
@@ -613,7 +613,7 @@ export const CarpenterFinanceAnalyticsPanel: React.FC<CarpenterFinanceAnalyticsP
                 >
                   Cancel
                 </button>
-                <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] text-white font-bold">
+                <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] text-white font-bold">
                   {busy ? 'Saving...' : 'Save Expense'}
                 </button>
               </div>

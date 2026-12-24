@@ -72,7 +72,7 @@ export const OrderBillModal: React.FC<OrderBillModalProps> = ({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-1.5 text-xs font-bold text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-1.5 text-xs font-bold text-white"
             >
               <Printer className="h-3.5 w-3.5" />
               Print / Save PDF (پرنٹ)
@@ -98,7 +98,7 @@ export const OrderBillModal: React.FC<OrderBillModalProps> = ({
                 className="h-14 w-14 rounded-lg object-contain border border-slate-200 bg-white p-1"
               />
             ) : (
-              <div className="flex h-14 w-14 flex-col items-center justify-center rounded-xl bg-[#344767] text-white border-2 border-[#5E72E4]">
+              <div className="flex h-14 w-14 flex-col items-center justify-center rounded-xl bg-[#0F172A] text-white border-2 border-[#4F46E5]">
                 <span className="text-sm font-bold leading-none">Q&amp;A</span>
                 <span className="text-[10px] font-bold tracking-wider text-sky-300 mt-0.5">CNC</span>
               </div>
@@ -118,7 +118,7 @@ export const OrderBillModal: React.FC<OrderBillModalProps> = ({
 
           <div className="text-right">
             <p className="text-[11px] font-bold uppercase text-slate-500">OFFICIAL INVOICE / WORK BILL</p>
-            <p className="text-sm font-mono font-bold text-[#5E72E4] dark:text-[#8294F2]">
+            <p className="text-sm font-mono font-bold text-[#4F46E5] dark:text-[#A5B4FC]">
               {order.invoiceNo || order.orderNo}
             </p>
             <p className="text-xs font-mono font-bold text-slate-700">Order: {order.orderNo}</p>
@@ -143,8 +143,8 @@ export const OrderBillModal: React.FC<OrderBillModalProps> = ({
           </div>
           <div className="sm:text-right">
             <p className="text-[11px] font-bold uppercase text-slate-500">Production &amp; Payment Status</p>
-            <p className="mt-1 font-bold text-[#059669]">
-              {order.status} · <span className="text-[#5E72E4] dark:text-[#8294F2]">Payment: {paymentStatus}</span>
+            <p className="mt-1 font-bold text-[#047857]">
+              {order.status} · <span className="text-[#4F46E5] dark:text-[#A5B4FC]">Payment: {paymentStatus}</span>
             </p>
             <p className="font-normal text-slate-700">
               Crew: {order.installationCrew} {order.assignedOperator ? `· Op: ${order.assignedOperator}` : ''}
@@ -198,7 +198,7 @@ export const OrderBillModal: React.FC<OrderBillModalProps> = ({
                       {order.designDescription ? ` · ${order.designDescription}` : ''}
                     </p>
                     {order.designAttachmentName && (
-                      <p className="text-[10px] font-bold text-[#5E72E4] dark:text-[#8294F2] mt-1 inline-flex items-center gap-1">
+                      <p className="text-[10px] font-bold text-[#4F46E5] dark:text-[#A5B4FC] mt-1 inline-flex items-center gap-1">
                         <FileText className="h-3 w-3" /> Attachment: {order.designAttachmentName}
                       </p>
                     )}
@@ -249,7 +249,7 @@ export const OrderBillModal: React.FC<OrderBillModalProps> = ({
                           type="button"
                           onClick={() => onPrintPaymentReceipt(p)}
                           title="Open official payment receipt"
-                          className="no-print rounded border border-slate-300 px-1.5 py-0.5 text-[10px] font-bold text-[#5E72E4] dark:text-[#8294F2] hover:bg-blue-50"
+                          className="no-print rounded border border-slate-300 px-1.5 py-0.5 text-[10px] font-bold text-[#4F46E5] dark:text-[#A5B4FC] hover:bg-blue-50"
                         >
                           Receipt
                         </button>
@@ -283,18 +283,18 @@ export const OrderBillModal: React.FC<OrderBillModalProps> = ({
               <span className="font-bold text-slate-700">Total Bill (کل رقم)</span>
               <span className="font-mono font-bold text-slate-900">{formatPKR(order.totalAmount)}</span>
             </div>
-            <div className="flex justify-between text-[#059669]">
+            <div className="flex justify-between text-[#047857]">
               <span className="font-bold">Received Amount (وصول شدہ رقم)</span>
               <span className="font-mono font-bold">{formatPKR(order.advancePaid)}</span>
             </div>
             <div className="border-t border-slate-300 pt-2 flex justify-between text-sm">
               <span className="font-bold text-slate-900">Balance Due (بقایا رقم)</span>
-              <span className={`font-mono font-bold ${balance > 0 ? 'text-red-700' : 'text-[#059669]'}`}>
+              <span className={`font-mono font-bold ${balance > 0 ? 'text-red-700' : 'text-[#047857]'}`}>
                 {formatPKR(balance)}
               </span>
             </div>
             {overpaymentCredit > 0 && (
-              <div className="flex justify-between text-xs text-[#5E72E4] dark:text-[#8294F2]">
+              <div className="flex justify-between text-xs text-[#4F46E5] dark:text-[#A5B4FC]">
                 <span className="font-bold">Customer Credit Surplus</span>
                 <span className="font-mono font-bold">{formatPKR(overpaymentCredit)}</span>
               </div>
@@ -363,14 +363,14 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({
       <div className="w-full max-w-lg rounded-xl border border-slate-300 bg-white text-slate-900 p-6 shadow-2xl my-6">
         <div className="flex items-center justify-between border-b border-slate-200 pb-3 mb-4 no-print">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 uppercase">
-            <Receipt className="h-4 w-4 text-[#5E72E4] dark:text-[#8294F2]" />
+            <Receipt className="h-4 w-4 text-[#4F46E5] dark:text-[#A5B4FC]" />
             Payment Receipt Voucher (وصولی رسید)
           </span>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3 py-1.5 text-xs font-bold text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3 py-1.5 text-xs font-bold text-white"
             >
               <Printer className="h-3.5 w-3.5" />
               Print Receipt
@@ -394,7 +394,7 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({
             <p className="text-xs text-slate-600">Official Payment Receipt / رسید ادائیگی</p>
           </div>
           <div className="text-right">
-            <p className="text-sm font-mono font-bold text-[#5E72E4] dark:text-[#8294F2]">{payment.receiptNo}</p>
+            <p className="text-sm font-mono font-bold text-[#4F46E5] dark:text-[#A5B4FC]">{payment.receiptNo}</p>
             <p className="text-xs text-slate-600">{formatDateLocalized(payment.date, hijri)}</p>
           </div>
         </div>
@@ -518,7 +518,7 @@ export const CustomerKhataModal: React.FC<CustomerKhataModalProps> = ({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-1.5 text-xs font-bold text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-1.5 text-xs font-bold text-white"
             >
               <Printer className="h-3.5 w-3.5" />
               Print / Export PDF
@@ -544,7 +544,7 @@ export const CustomerKhataModal: React.FC<CustomerKhataModalProps> = ({
                 className="h-12 w-12 rounded-lg object-contain border border-slate-200 p-1"
               />
             ) : (
-              <div className="flex h-12 w-12 flex-col items-center justify-center rounded-xl bg-[#344767] text-white border-2 border-[#5E72E4]">
+              <div className="flex h-12 w-12 flex-col items-center justify-center rounded-xl bg-[#0F172A] text-white border-2 border-[#4F46E5]">
                 <span className="text-xs font-bold leading-none">Q&amp;A</span>
                 <span className="text-[9px] font-bold text-sky-300">CNC</span>
               </div>
@@ -559,7 +559,7 @@ export const CustomerKhataModal: React.FC<CustomerKhataModalProps> = ({
             </div>
           </div>
           <div className="text-right text-xs">
-            <p className="font-mono font-bold text-[#5E72E4] dark:text-[#8294F2]">{khata.customerCode}</p>
+            <p className="font-mono font-bold text-[#4F46E5] dark:text-[#A5B4FC]">{khata.customerCode}</p>
             <p className="font-bold text-slate-900 text-sm">{khata.customerName}</p>
             <p className="font-normal text-slate-600">Mobile: {khata.customerPhone || '-'}</p>
             <p className="font-normal text-slate-600">Address: {khata.address}</p>
@@ -584,20 +584,20 @@ export const CustomerKhataModal: React.FC<CustomerKhataModalProps> = ({
               </tr>
               <tr>
                 <td className="px-4 py-2 text-slate-700">Initial Advance Received (ایڈوانس)</td>
-                <td className="px-4 py-2 text-right font-mono text-[#059669]">
+                <td className="px-4 py-2 text-right font-mono text-[#047857]">
                   {formatPKR(khata.advanceTotal)}
                 </td>
               </tr>
               <tr>
                 <td className="px-4 py-2 text-slate-700">Further Payments Received (مزید ادائیگی)</td>
-                <td className="px-4 py-2 text-right font-mono text-[#059669]">
+                <td className="px-4 py-2 text-right font-mono text-[#047857]">
                   {formatPKR(khata.furtherPaymentsTotal)}
                 </td>
               </tr>
               <tr className="bg-slate-100 text-sm">
                 <td className="px-4 py-2.5 text-slate-900">Remaining Balance Due (بقایا رقم)</td>
                 <td
-                  className={`px-4 py-2.5 text-right font-mono ${khata.balanceDue > 0 ? 'text-red-700' : 'text-[#059669]'}`}
+                  className={`px-4 py-2.5 text-right font-mono ${khata.balanceDue > 0 ? 'text-red-700' : 'text-[#047857]'}`}
                 >
                   {formatPKR(khata.balanceDue)}
                 </td>
@@ -651,7 +651,7 @@ export const CustomerKhataModal: React.FC<CustomerKhataModalProps> = ({
                       <td className="px-3 py-2 text-right font-mono text-slate-900">
                         {r.debit > 0 ? formatPKR(r.debit) : '—'}
                       </td>
-                      <td className="px-3 py-2 text-right font-mono font-bold text-[#059669]">
+                      <td className="px-3 py-2 text-right font-mono font-bold text-[#047857]">
                         {r.credit > 0 ? formatPKR(r.credit) : '—'}
                       </td>
                       <td className="px-3 py-2 text-right font-mono font-bold text-slate-900">
@@ -665,7 +665,7 @@ export const CustomerKhataModal: React.FC<CustomerKhataModalProps> = ({
                 <tr>
                   <td colSpan={4} className="px-3 py-2 text-right">Period Totals &amp; Closing Balance</td>
                   <td className="px-3 py-2 text-right font-mono">{formatPKR(khata.rangeDebit)}</td>
-                  <td className="px-3 py-2 text-right font-mono text-[#059669]">{formatPKR(khata.rangeCredit)}</td>
+                  <td className="px-3 py-2 text-right font-mono text-[#047857]">{formatPKR(khata.rangeCredit)}</td>
                   <td className="px-3 py-2 text-right font-mono text-red-700">{formatPKR(khata.closingBalance)}</td>
                 </tr>
               </tfoot>
@@ -712,7 +712,7 @@ export const SupplierStatementModal: React.FC<SupplierStatementModalProps> = ({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-1.5 text-xs font-bold text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-1.5 text-xs font-bold text-white"
             >
               <Printer className="h-3.5 w-3.5" />
               Print Statement
@@ -770,7 +770,7 @@ export const SupplierStatementModal: React.FC<SupplierStatementModalProps> = ({
                     <td className="px-3 py-2 font-mono font-bold">{r.refNo}</td>
                     <td className="px-3 py-2 text-slate-700">{r.description}</td>
                     <td className="px-3 py-2 text-right font-mono">{r.debit > 0 ? formatPKR(r.debit) : '—'}</td>
-                    <td className="px-3 py-2 text-right font-mono text-[#059669]">
+                    <td className="px-3 py-2 text-right font-mono text-[#047857]">
                       {r.credit > 0 ? formatPKR(r.credit) : '—'}
                     </td>
                     <td className="px-3 py-2 text-right font-mono font-bold text-slate-900">

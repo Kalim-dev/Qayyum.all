@@ -122,9 +122,9 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
   const heroImg = sanitizePublicAssetUrl(cms.heroImageUrl, DEFAULT_SITE_ASSETS.hero);
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#051139] text-[#344767] dark:text-[#F4F5FA] font-normal">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-[#070B1E] text-[#0F172A] dark:text-[#F1F5F9] font-normal">
       {/* Argon Top Navigation Bar */}
-      <header className="sticky top-0 z-40 border-b border-[#E9ECEF] dark:border-white/10 bg-white/95 dark:bg-[#111C44]/95 backdrop-blur-md no-print">
+      <header className="sticky top-0 z-40 border-b border-[#E2E8F0] dark:border-white/10 bg-white/95 dark:bg-[#101736]/95 backdrop-blur-md no-print">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-2 sm:gap-6 lg:gap-8">
           {/* Zone 1: Clean single-line Brand Title */}
           <a
@@ -142,11 +142,11 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                 className="h-7 w-7 rounded object-contain shrink-0"
               />
             ) : (
-              <div className="h-7 w-7 rounded-lg bg-[#5E72E4] text-white flex items-center justify-center shrink-0 shadow-xs">
+              <div className="h-7 w-7 rounded-lg bg-[#4F46E5] text-white flex items-center justify-center shrink-0 shadow-xs">
                 <Fingerprint className="h-4 w-4" aria-hidden="true" />
               </div>
             )}
-            <strong className="font-display text-base sm:text-lg font-bold tracking-tight text-[#344767] dark:text-white truncate">
+            <strong className="font-display text-base sm:text-lg font-bold tracking-tight text-[#0F172A] dark:text-white truncate">
               {brandName}
             </strong>
           </a>
@@ -157,7 +157,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
               <button
                 type="button"
                 onClick={() => scrollToSection('divisions')}
-                className="water-link text-sm font-bold text-[#344767] dark:text-[#E2E4F0] hover:text-[#5E72E4] dark:hover:text-white whitespace-nowrap"
+                className="water-link text-sm font-bold text-[#0F172A] dark:text-[#CBD5E1] hover:text-[#4F46E5] dark:hover:text-white whitespace-nowrap"
               >
                 Divisions
               </button>
@@ -166,7 +166,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
               <button
                 type="button"
                 onClick={() => scrollToSection('showcase')}
-                className="water-link text-sm font-bold text-[#344767] dark:text-[#E2E4F0] hover:text-[#5E72E4] dark:hover:text-white whitespace-nowrap"
+                className="water-link text-sm font-bold text-[#0F172A] dark:text-[#CBD5E1] hover:text-[#4F46E5] dark:hover:text-white whitespace-nowrap"
               >
                 Showcase
               </button>
@@ -174,7 +174,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
             <button
               type="button"
               onClick={() => scrollToSection('about')}
-              className="water-link text-sm font-bold text-[#344767] dark:text-[#E2E4F0] hover:text-[#5E72E4] dark:hover:text-white whitespace-nowrap"
+              className="water-link text-sm font-bold text-[#0F172A] dark:text-[#CBD5E1] hover:text-[#4F46E5] dark:hover:text-white whitespace-nowrap"
             >
               Standards
             </button>
@@ -182,7 +182,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
               <button
                 type="button"
                 onClick={() => scrollToSection('reviews')}
-                className="water-link text-sm font-bold text-[#344767] dark:text-[#E2E4F0] hover:text-[#5E72E4] dark:hover:text-white whitespace-nowrap"
+                className="water-link text-sm font-bold text-[#0F172A] dark:text-[#CBD5E1] hover:text-[#4F46E5] dark:hover:text-white whitespace-nowrap"
               >
                 Clients
               </button>
@@ -190,7 +190,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
             <button
               type="button"
               onClick={() => scrollToSection('quote-inquiry')}
-              className="water-link text-sm font-bold text-[#344767] dark:text-[#E2E4F0] hover:text-[#5E72E4] dark:hover:text-white whitespace-nowrap"
+              className="water-link text-sm font-bold text-[#0F172A] dark:text-[#CBD5E1] hover:text-[#4F46E5] dark:hover:text-white whitespace-nowrap"
             >
               Contact
             </button>
@@ -202,7 +202,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
               type="button"
               onClick={onToggleDarkMode}
               aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
-              className="crystal-btn p-2 rounded-lg border border-[#E9ECEF] dark:border-white/15 text-[#344767] dark:text-[#E2E4F0] hover:bg-[#F8F9FA] dark:hover:bg-white/10"
+              className="crystal-btn p-2 rounded-lg border border-[#E2E8F0] dark:border-white/15 text-[#0F172A] dark:text-[#CBD5E1] hover:bg-[#F1F5F9] dark:hover:bg-white/10"
             >
               {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -211,7 +211,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
               <button
                 type="button"
                 onClick={onReturnToErp}
-                className="crystal-btn inline-flex items-center gap-1.5 sm:gap-2 rounded-lg bg-[#2DCE89] hover:bg-[#24A46D] px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold text-white whitespace-nowrap transition-colors"
+                className="crystal-btn inline-flex items-center gap-1.5 sm:gap-2 rounded-lg bg-[#10B981] hover:bg-[#047857] px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold text-white whitespace-nowrap transition-colors"
               >
                 <span>Return to ERP</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -220,7 +220,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
               <button
                 type="button"
                 onClick={onOpenPortalLogin}
-                className="crystal-btn inline-flex items-center gap-1.5 sm:gap-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold text-white whitespace-nowrap transition-colors shadow-xs"
+                className="crystal-btn inline-flex items-center gap-1.5 sm:gap-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold text-white whitespace-nowrap transition-colors shadow-xs"
               >
                 <Fingerprint className="h-4 w-4" />
                 <span>Portal Login</span>
@@ -288,30 +288,30 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
 
       <main id="top">
         {/* Hero Proposition Section */}
-        <section className="border-b border-[#E9ECEF] dark:border-white/10 bg-white dark:bg-[#111C44]">
+        <section className="border-b border-[#E2E8F0] dark:border-white/10 bg-white dark:bg-[#101736]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-between">
                 <div>
-                  <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#5E72E4] dark:text-[#8294F2]">
+                  <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#4F46E5] dark:text-[#A5B4FC]">
                     <strong>{cms.heroKicker}</strong>
                   </p>
                   <h1
-                    className="mt-4 font-display font-bold tracking-tight text-[#344767] dark:text-white leading-[1.08]"
+                    className="mt-4 font-display font-bold tracking-tight text-[#0F172A] dark:text-white leading-[1.08]"
                     style={{ fontSize: 'clamp(2.1rem, 4vw, 3.45rem)' }}
                   >
                     <strong>{cms.heroTitle}</strong>
                   </h1>
-                  <p className="mt-5 text-base sm:text-lg font-normal text-[#67748E] dark:text-[#A8B8D8] leading-relaxed max-w-2xl">
+                  <p className="mt-5 text-base sm:text-lg font-normal text-[#475569] dark:text-[#94A3B8] leading-relaxed max-w-2xl">
                     {cms.heroSubtitle}
                   </p>
 
                   {cms.showLiveInventoryStats && site?.liveStats && (
-                    <p className="mt-6 text-xs sm:text-sm font-bold text-[#344767] dark:text-[#E2E4F0] tabular-nums">
-                      <strong className="font-bold text-[#5E72E4] dark:text-[#8294F2]">{site.liveStats.activeUnits}</strong> Operating Units ·{' '}
-                      <strong className="font-bold text-[#5E72E4] dark:text-[#8294F2]">{site.liveStats.societiesCount}</strong> Partner Societies ·{' '}
-                      <strong className="font-bold text-[#5E72E4] dark:text-[#8294F2]">{site.liveStats.availablePlots}</strong> Plots Available ·{' '}
-                      <strong className="font-bold text-[#5E72E4] dark:text-[#8294F2]">{site.liveStats.savedBlueprints}</strong> Active Packaging Blueprints
+                    <p className="mt-6 text-xs sm:text-sm font-bold text-[#0F172A] dark:text-[#CBD5E1] tabular-nums">
+                      <strong className="font-bold text-[#4F46E5] dark:text-[#A5B4FC]">{site.liveStats.activeUnits}</strong> Operating Units ·{' '}
+                      <strong className="font-bold text-[#4F46E5] dark:text-[#A5B4FC]">{site.liveStats.societiesCount}</strong> Partner Societies ·{' '}
+                      <strong className="font-bold text-[#4F46E5] dark:text-[#A5B4FC]">{site.liveStats.availablePlots}</strong> Plots Available ·{' '}
+                      <strong className="font-bold text-[#4F46E5] dark:text-[#A5B4FC]">{site.liveStats.savedBlueprints}</strong> Active Packaging Blueprints
                     </p>
                   )}
                 </div>
@@ -320,7 +320,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                   <button
                     type="button"
                     onClick={() => scrollToSection('quote-inquiry')}
-                    className="crystal-btn inline-flex items-center gap-2 rounded-xl bg-[#5E72E4] hover:bg-[#324CDD] px-5 py-3 text-sm font-bold text-white whitespace-nowrap transition-colors shadow-sm"
+                    className="crystal-btn inline-flex items-center gap-2 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] px-5 py-3 text-sm font-bold text-white whitespace-nowrap transition-colors shadow-sm"
                   >
                     <span>{cms.heroPrimaryCtaLabel}</span>
                     <ArrowRight className="h-4 w-4" />
@@ -329,7 +329,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                   <button
                     type="button"
                     onClick={() => scrollToSection('divisions')}
-                    className="crystal-btn inline-flex items-center gap-2 rounded-xl border border-[#E9ECEF] dark:border-white/15 bg-[#F8F9FA] dark:bg-[#0B173D] px-5 py-3 text-sm font-bold text-[#344767] dark:text-white hover:bg-[#E9ECEF] dark:hover:bg-white/10 whitespace-nowrap transition-colors"
+                    className="crystal-btn inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] dark:border-white/15 bg-[#F1F5F9] dark:bg-[#0B1226] px-5 py-3 text-sm font-bold text-[#0F172A] dark:text-white hover:bg-[#E2E8F0] dark:hover:bg-white/10 whitespace-nowrap transition-colors"
                   >
                     <span>{cms.heroSecondaryCtaLabel}</span>
                   </button>
@@ -353,15 +353,15 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                 {cms.metrics.map((metric) => (
                   <div
                     key={metric.id}
-                    className="crystal-hover rounded-2xl border border-[#E9ECEF] dark:border-white/10 bg-[#F8F9FA] dark:bg-[#0B173D] p-5"
+                    className="crystal-hover rounded-2xl border border-[#E2E8F0] dark:border-white/10 bg-[#F1F5F9] dark:bg-[#0B1226] p-5"
                   >
-                    <p className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#344767] dark:text-white tabular-nums">
+                    <p className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white tabular-nums">
                       <strong>{metric.value}</strong>
                     </p>
-                    <p className="mt-1 text-sm font-bold text-[#5E72E4] dark:text-[#8294F2]">
+                    <p className="mt-1 text-sm font-bold text-[#4F46E5] dark:text-[#A5B4FC]">
                       {metric.label}
                     </p>
-                    <p className="mt-1 text-xs font-normal text-[#67748E] dark:text-[#A8B8D8] leading-relaxed">
+                    <p className="mt-1 text-xs font-normal text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                       {metric.detail}
                     </p>
                   </div>
@@ -373,13 +373,13 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
 
         {/* Operating Divisions Section */}
         {cms.showDivisions && visibleDivisions.length > 0 && (
-          <section id="divisions" className="py-16 lg:py-20 border-b border-[#E9ECEF] dark:border-white/10">
+          <section id="divisions" className="py-16 lg:py-20 border-b border-[#E2E8F0] dark:border-white/10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="max-w-2xl">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#5E72E4] dark:text-[#8294F2]">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4F46E5] dark:text-[#A5B4FC]">
                   <strong>Group Operating Divisions</strong>
                 </p>
-                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#344767] dark:text-white">
+                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white">
                   <strong>Four Specialized Businesses Coordinated for Direct Delivery</strong>
                 </h2>
               </div>
@@ -404,10 +404,10 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                     >
                       {/* Argon CardHeader Band */}
                       <div className="crystal-card-header px-5 py-3 flex items-center justify-between gap-4">
-                        <strong className="font-mono text-xs font-bold text-[#5E72E4] dark:text-[#8294F2]">
+                        <strong className="font-mono text-xs font-bold text-[#4F46E5] dark:text-[#A5B4FC]">
                           {div.numberLabel}. Division
                         </strong>
-                        <span className="text-xs font-bold text-[#344767] dark:text-slate-100">
+                        <span className="text-xs font-bold text-[#0F172A] dark:text-slate-100">
                           {div.subtitle}
                         </span>
                       </div>
@@ -436,7 +436,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                                   key={idx}
                                   className="flex items-start gap-2 text-xs font-bold text-slate-800 dark:text-slate-100"
                                 >
-                                  <CheckCircle2 className="h-3.5 w-3.5 text-[#059669] shrink-0 mt-0.5" />
+                                  <CheckCircle2 className="h-3.5 w-3.5 text-[#047857] shrink-0 mt-0.5" />
                                   <span>{h}</span>
                                 </li>
                               ))}
@@ -444,11 +444,11 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                           )}
                         </div>
 
-                        <div className="mt-6 pt-4 border-t border-[#E9ECEF] dark:border-white/10">
+                        <div className="mt-6 pt-4 border-t border-[#E2E8F0] dark:border-white/10">
                           <button
                             type="button"
                             onClick={() => prefillQuote(inquiryDivision, div.title)}
-                            className="water-link inline-flex items-center gap-1.5 text-xs font-bold text-[#5E72E4] dark:text-[#8294F2] transition-colors"
+                            className="water-link inline-flex items-center gap-1.5 text-xs font-bold text-[#4F46E5] dark:text-[#A5B4FC] transition-colors"
                           >
                             <span>{div.ctaLabel}</span>
                             <ArrowRight className="h-3.5 w-3.5" />
@@ -465,14 +465,14 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
 
         {/* Featured Showcase & Catalog */}
         {cms.showShowcase && (cms.showcaseItems || []).some((s) => s.visible) && (
-          <section id="showcase" className="py-16 lg:py-20 bg-white dark:bg-[#111C44] border-b border-[#E9ECEF] dark:border-white/10">
+          <section id="showcase" className="py-16 lg:py-20 bg-white dark:bg-[#101736] border-b border-[#E2E8F0] dark:border-white/10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2DCE89] dark:text-emerald-400">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#10B981] dark:text-emerald-400">
                     <strong>Current Offerings & Production Catalog</strong>
                   </p>
-                  <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#344767] dark:text-white">
+                  <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white">
                     <strong>Featured Plots, Packaging Runs & CNC Millwork</strong>
                   </h2>
                 </div>
@@ -493,8 +493,8 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                       onClick={() => setShowcaseFilter(cat)}
                       className={`crystal-btn rounded-lg px-3.5 py-2 text-xs font-bold border transition-colors whitespace-nowrap ${
                         showcaseFilter === cat
-                          ? 'bg-[#5E72E4] text-white border-[#5E72E4]'
-                          : 'bg-white/80 dark:bg-[#0B173D] text-[#344767] dark:text-slate-200 border-[#E9ECEF] dark:border-white/15 hover:bg-[#F8F9FA] dark:hover:bg-white/10'
+                          ? 'bg-[#4F46E5] text-white border-[#4F46E5]'
+                          : 'bg-white/80 dark:bg-[#0B1226] text-[#0F172A] dark:text-slate-200 border-[#E2E8F0] dark:border-white/15 hover:bg-[#F1F5F9] dark:hover:bg-white/10'
                       }`}
                     >
                       {cat}
@@ -503,7 +503,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-[#E9ECEF] dark:border-white/15 bg-white/80 dark:bg-[#0B173D] px-3 py-2 text-xs font-bold text-[#344767] dark:text-slate-200 hover:bg-[#F8F9FA] dark:hover:bg-white/10"
+                    className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-white/15 bg-white/80 dark:bg-[#0B1226] px-3 py-2 text-xs font-bold text-[#0F172A] dark:text-slate-200 hover:bg-[#F1F5F9] dark:hover:bg-white/10"
                   >
                     <Printer className="h-3.5 w-3.5" />
                     <span>Print Brochure</span>
@@ -521,12 +521,12 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                     >
                       <div>
                         <div className="crystal-card-header px-4 py-2.5 flex items-center justify-between">
-                          <strong className="text-[11px] font-bold uppercase tracking-wider text-[#5E72E4] dark:text-[#8294F2]">
+                          <strong className="text-[11px] font-bold uppercase tracking-wider text-[#4F46E5] dark:text-[#A5B4FC]">
                             {item.division}
                             {item.featured ? ' · Flagship' : ''}
                           </strong>
                         </div>
-                        <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#E9ECEF] dark:border-white/10 bg-[#F8F9FA] dark:bg-[#051139]">
+                        <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#E2E8F0] dark:border-white/10 bg-[#F1F5F9] dark:bg-[#070B1E]">
                           <img
                             src={itemImg}
                             alt={item.title}
@@ -534,23 +534,23 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                           />
                         </div>
                         <div className="p-5">
-                          <h3 className="font-display text-base font-bold text-[#344767] dark:text-white leading-snug">
+                          <h3 className="font-display text-base font-bold text-[#0F172A] dark:text-white leading-snug">
                             <strong>{item.title}</strong>
                           </h3>
-                          <p className="mt-2 text-xs font-normal text-[#67748E] dark:text-slate-200 leading-relaxed">
+                          <p className="mt-2 text-xs font-normal text-[#475569] dark:text-slate-200 leading-relaxed">
                             {item.specSummary}
                           </p>
                         </div>
                       </div>
 
-                      <div className="px-5 py-4 border-t border-[#E9ECEF] dark:border-white/10 flex items-center justify-between gap-3 bg-white/80 dark:bg-[#0B173D]">
-                        <strong className="font-mono text-sm font-bold text-[#344767] dark:text-white tabular-nums">
+                      <div className="px-5 py-4 border-t border-[#E2E8F0] dark:border-white/10 flex items-center justify-between gap-3 bg-white/80 dark:bg-[#0B1226]">
+                        <strong className="font-mono text-sm font-bold text-[#0F172A] dark:text-white tabular-nums">
                           {item.priceLabel}
                         </strong>
                         <button
                           type="button"
                           onClick={() => prefillQuote(item.division, item.title)}
-                          className="crystal-btn inline-flex items-center gap-1 rounded-lg border border-[#5E72E4] bg-[#5E72E4]/10 px-3 py-1.5 text-xs font-bold text-[#5E72E4] dark:text-[#8294F2] hover:bg-[#5E72E4] hover:text-white transition-colors no-print"
+                          className="crystal-btn inline-flex items-center gap-1 rounded-lg border border-[#4F46E5] bg-[#4F46E5]/10 px-3 py-1.5 text-xs font-bold text-[#4F46E5] dark:text-[#A5B4FC] hover:bg-[#4F46E5] hover:text-white transition-colors no-print"
                         >
                           <span>Request Quote</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -565,17 +565,17 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
         )}
 
         {/* Executive Accountability & Blueprint Workflow */}
-        <section id="about" className="py-16 lg:py-20 border-b border-[#E9ECEF] dark:border-white/10">
+        <section id="about" className="py-16 lg:py-20 border-b border-[#E2E8F0] dark:border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-5">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#5E72E4] dark:text-[#8294F2]">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4F46E5] dark:text-[#A5B4FC]">
                   <strong>Operational Standards</strong>
                 </p>
-                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#344767] dark:text-white">
+                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white">
                   <strong>{cms.aboutHeadline}</strong>
                 </h2>
-                <p className="mt-4 text-sm sm:text-base font-normal text-[#67748E] dark:text-slate-200 leading-relaxed">
+                <p className="mt-4 text-sm sm:text-base font-normal text-[#475569] dark:text-slate-200 leading-relaxed">
                   {cms.aboutSummary}
                 </p>
               </div>
@@ -583,15 +583,15 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="crystal-card crystal-hover rounded-2xl overflow-hidden">
                   <div className="crystal-card-header px-5 py-2.5">
-                    <strong className="font-mono text-xs font-bold text-[#5E72E4] dark:text-[#8294F2]">
+                    <strong className="font-mono text-xs font-bold text-[#4F46E5] dark:text-[#A5B4FC]">
                       01. Packaging Continuity
                     </strong>
                   </div>
                   <div className="p-5">
-                    <h3 className="text-base font-bold text-[#344767] dark:text-white">
+                    <h3 className="text-base font-bold text-[#0F172A] dark:text-white">
                       <strong>Reusable Layout Blueprints</strong>
                     </h3>
-                    <p className="mt-2 text-xs font-normal text-[#67748E] dark:text-slate-200 leading-relaxed">
+                    <p className="mt-2 text-xs font-normal text-[#475569] dark:text-slate-200 leading-relaxed">
                       Every new bag buyer receives an exact plate code, dimension specification, gusset geometry, and ink standard. Repeat orders launch straight from your archived blueprint.
                     </p>
                   </div>
@@ -599,15 +599,15 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
 
                 <div className="crystal-card crystal-hover rounded-2xl overflow-hidden">
                   <div className="crystal-card-header px-5 py-2.5">
-                    <strong className="font-mono text-xs font-bold text-[#11CDEF] dark:text-cyan-400">
+                    <strong className="font-mono text-xs font-bold text-[#0EA5E9] dark:text-cyan-400">
                       02. Society Verification
                     </strong>
                   </div>
                   <div className="p-5">
-                    <h3 className="text-base font-bold text-[#344767] dark:text-white">
+                    <h3 className="text-base font-bold text-[#0F172A] dark:text-white">
                       <strong>Reconciled Allotment Ledgers</strong>
                     </h3>
-                    <p className="mt-2 text-xs font-normal text-[#67748E] dark:text-slate-200 leading-relaxed">
+                    <p className="mt-2 text-xs font-normal text-[#475569] dark:text-slate-200 leading-relaxed">
                       Installment plans, down-payment IBFT slips, and transfer records are numbered and reconciled against approved society inventories.
                     </p>
                   </div>
@@ -615,15 +615,15 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
 
                 <div className="crystal-card crystal-hover rounded-2xl overflow-hidden">
                   <div className="crystal-card-header px-5 py-2.5">
-                    <strong className="font-mono text-xs font-bold text-[#5E72E4] dark:text-[#8294F2]">
+                    <strong className="font-mono text-xs font-bold text-[#4F46E5] dark:text-[#A5B4FC]">
                       03. 5-Axis Millwork
                     </strong>
                   </div>
                   <div className="p-5">
-                    <h3 className="text-base font-bold text-[#344767] dark:text-white">
+                    <h3 className="text-base font-bold text-[#0F172A] dark:text-white">
                       <strong>DXF-to-Installation Traceability</strong>
                     </h3>
-                    <p className="mt-2 text-xs font-normal text-[#67748E] dark:text-slate-200 leading-relaxed">
+                    <p className="mt-2 text-xs font-normal text-[#475569] dark:text-slate-200 leading-relaxed">
                       Doors, uPVC casements, and wardrobes pass through CAD approval, robotic CNC nesting, kiln polish, crew fitment, and 12-month warranty coverage.
                     </p>
                   </div>
@@ -631,15 +631,15 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
 
                 <div className="crystal-card crystal-hover rounded-2xl overflow-hidden">
                   <div className="crystal-card-header px-5 py-2.5">
-                    <strong className="font-mono text-xs font-bold text-[#2DCE89] dark:text-emerald-400">
+                    <strong className="font-mono text-xs font-bold text-[#10B981] dark:text-emerald-400">
                       04. Direct Group Portal
                     </strong>
                   </div>
                   <div className="p-5">
-                    <h3 className="text-base font-bold text-[#344767] dark:text-white">
+                    <h3 className="text-base font-bold text-[#0F172A] dark:text-white">
                       <strong>Biometric Executive Oversight</strong>
                     </h3>
-                    <p className="mt-2 text-xs font-normal text-[#67748E] dark:text-slate-200 leading-relaxed">
+                    <p className="mt-2 text-xs font-normal text-[#475569] dark:text-slate-200 leading-relaxed">
                       Authorized group leadership, managers, and joint-venture partners monitor production queues, approvals, and financials in real time via WebAuthn fingerprint login.
                     </p>
                   </div>
@@ -651,10 +651,10 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
 
         {/* Client Testimonials */}
         {cms.showTestimonials && visibleTestimonials.length > 0 && (
-          <section id="reviews" className="py-16 lg:py-20 bg-white dark:bg-[#111C44] border-b border-[#E9ECEF] dark:border-white/10">
+          <section id="reviews" className="py-16 lg:py-20 bg-white dark:bg-[#101736] border-b border-[#E2E8F0] dark:border-white/10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="max-w-2xl">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0d9488] dark:text-teal-400">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0F766E] dark:text-teal-400">
                   <strong>Client Perspectives</strong>
                 </p>
                 <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
@@ -692,46 +692,46 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
               <div className="lg:col-span-5 space-y-6">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#5E72E4] dark:text-[#8294F2]">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4F46E5] dark:text-[#A5B4FC]">
                     <strong>Direct Business Desk</strong>
                   </p>
-                  <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#344767] dark:text-white">
+                  <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white">
                     <strong>Request a Formal Estimate or Site Visit</strong>
                   </h2>
-                  <p className="mt-3 text-sm font-normal text-[#67748E] dark:text-slate-200 leading-relaxed">
+                  <p className="mt-3 text-sm font-normal text-[#475569] dark:text-slate-200 leading-relaxed">
                     Submit your plot preference, shopping bag dimensions, or architectural carpentry measurements. Requests route directly to the assigned unit desk and CRM queue.
                   </p>
                 </div>
 
-                <div className="crystal-card rounded-2xl p-5 space-y-4 text-sm text-[#344767] dark:text-slate-100">
+                <div className="crystal-card rounded-2xl p-5 space-y-4 text-sm text-[#0F172A] dark:text-slate-100">
                   <div className="flex items-start gap-3">
-                    <Phone className="h-4 w-4 text-[#5E72E4] dark:text-[#8294F2] shrink-0 mt-0.5" />
+                    <Phone className="h-4 w-4 text-[#4F46E5] dark:text-[#A5B4FC] shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs font-bold text-[#67748E] dark:text-slate-300 uppercase">Office & WhatsApp Desk</p>
-                      <strong className="font-mono text-sm font-bold text-[#344767] dark:text-white">
+                      <p className="text-xs font-bold text-[#475569] dark:text-slate-300 uppercase">Office & WhatsApp Desk</p>
+                      <strong className="font-mono text-sm font-bold text-[#0F172A] dark:text-white">
                         {cms.contactPhone} · WhatsApp {cms.contactWhatsApp}
                       </strong>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Mail className="h-4 w-4 text-[#5E72E4] dark:text-[#8294F2] shrink-0 mt-0.5" />
+                    <Mail className="h-4 w-4 text-[#4F46E5] dark:text-[#A5B4FC] shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs font-bold text-[#67748E] dark:text-slate-300 uppercase">Email</p>
-                      <strong className="font-bold text-[#344767] dark:text-white">{cms.contactEmail}</strong>
+                      <p className="text-xs font-bold text-[#475569] dark:text-slate-300 uppercase">Email</p>
+                      <strong className="font-bold text-[#0F172A] dark:text-white">{cms.contactEmail}</strong>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <MapPin className="h-4 w-4 text-[#5E72E4] dark:text-[#8294F2] shrink-0 mt-0.5" />
+                    <MapPin className="h-4 w-4 text-[#4F46E5] dark:text-[#A5B4FC] shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs font-bold text-[#67748E] dark:text-slate-300 uppercase">Headquarters</p>
-                      <p className="text-sm font-bold text-[#344767] dark:text-slate-100">{cms.officeAddress}</p>
+                      <p className="text-xs font-bold text-[#475569] dark:text-slate-300 uppercase">Headquarters</p>
+                      <p className="text-sm font-bold text-[#0F172A] dark:text-slate-100">{cms.officeAddress}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Clock className="h-4 w-4 text-[#5E72E4] dark:text-[#8294F2] shrink-0 mt-0.5" />
+                    <Clock className="h-4 w-4 text-[#4F46E5] dark:text-[#A5B4FC] shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs font-bold text-[#67748E] dark:text-slate-300 uppercase">Working Hours</p>
-                      <p className="text-sm font-bold text-[#344767] dark:text-slate-100">{cms.businessHours}</p>
+                      <p className="text-xs font-bold text-[#475569] dark:text-slate-300 uppercase">Working Hours</p>
+                      <p className="text-sm font-bold text-[#0F172A] dark:text-slate-100">{cms.businessHours}</p>
                     </div>
                   </div>
                 </div>
@@ -739,34 +739,34 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
 
               <div className="lg:col-span-7">
                 <div className="crystal-card rounded-2xl overflow-hidden">
-                  <div className="px-6 py-3.5 border-b border-[#5E72E4]/30 bg-[#5E72E4] text-white">
+                  <div className="px-6 py-3.5 border-b border-[#4F46E5]/30 bg-[#4F46E5] text-white">
                     <strong className="text-sm font-bold">Direct Business Quote & Estimate Desk</strong>
                   </div>
                   <div className="p-6 sm:p-8">
                     {!cms.inquiriesEnabled ? (
                       <div className="py-10 text-center space-y-2">
-                        <p className="text-base font-bold text-[#344767] dark:text-white">
+                        <p className="text-base font-bold text-[#0F172A] dark:text-white">
                           Online inquiry submissions are currently paused.
                         </p>
-                        <p className="text-sm font-normal text-[#67748E] dark:text-slate-200">
+                        <p className="text-sm font-normal text-[#475569] dark:text-slate-200">
                           Please contact us directly on {cms.contactPhone} or WhatsApp {cms.contactWhatsApp}.
                         </p>
                       </div>
                     ) : submittedRef ? (
                       <div role="status" className="py-8 space-y-4">
-                        <div className="flex items-center gap-3 text-[#2DCE89] dark:text-emerald-400">
+                        <div className="flex items-center gap-3 text-[#10B981] dark:text-emerald-400">
                           <CheckCircle2 className="h-6 w-6" />
-                          <h3 className="text-lg font-bold text-[#344767] dark:text-white">
+                          <h3 className="text-lg font-bold text-[#0F172A] dark:text-white">
                             <strong>Quote Request Received</strong>
                           </h3>
                         </div>
-                        <p className="text-sm font-normal text-[#67748E] dark:text-slate-100">
+                        <p className="text-sm font-normal text-[#475569] dark:text-slate-100">
                           Your inquiry (Reference <strong className="font-mono font-bold">{submittedRef}</strong>) has been logged with our division team and Marketing CRM desk.
                         </p>
                         <button
                           type="button"
                           onClick={() => setSubmittedRef(null)}
-                          className="crystal-btn rounded-lg border border-[#E9ECEF] dark:border-white/15 px-4 py-2 text-xs font-bold text-[#344767] dark:text-slate-100 hover:bg-[#F8F9FA] dark:hover:bg-white/10"
+                          className="crystal-btn rounded-lg border border-[#E2E8F0] dark:border-white/15 px-4 py-2 text-xs font-bold text-[#0F172A] dark:text-slate-100 hover:bg-[#F1F5F9] dark:hover:bg-white/10"
                         >
                           Submit Another Request
                         </button>
@@ -777,7 +777,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                           <div>
                             <label
                               htmlFor="inq-name"
-                              className="block text-xs font-bold text-[#344767] dark:text-slate-100 mb-1"
+                              className="block text-xs font-bold text-[#0F172A] dark:text-slate-100 mb-1"
                             >
                               Full Name *
                             </label>
@@ -788,13 +788,13 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                               value={name}
                               onChange={(e) => setName(e.target.value)}
                               placeholder="e.g. Tariq Mahmood"
-                              className="w-full rounded-lg border border-[#E9ECEF] dark:border-white/15 bg-white dark:bg-[#0B173D] px-3 py-2 text-sm font-bold text-[#344767] dark:text-white placeholder:font-normal placeholder:text-[#8392AB] focus:border-[#5E72E4] focus:outline-none"
+                              className="w-full rounded-lg border border-[#E2E8F0] dark:border-white/15 bg-white dark:bg-[#0B1226] px-3 py-2 text-sm font-bold text-[#0F172A] dark:text-white placeholder:font-normal placeholder:text-[#64748B] focus:border-[#4F46E5] focus:outline-none"
                             />
                           </div>
                           <div>
                             <label
                               htmlFor="inq-phone"
-                              className="block text-xs font-bold text-[#344767] dark:text-slate-100 mb-1"
+                              className="block text-xs font-bold text-[#0F172A] dark:text-slate-100 mb-1"
                             >
                               Phone / WhatsApp *
                             </label>
@@ -805,7 +805,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                               value={phone}
                               onChange={(e) => setPhone(e.target.value)}
                               placeholder="+92-300-1234567"
-                              className="w-full rounded-lg border border-[#E9ECEF] dark:border-white/15 bg-white dark:bg-[#0B173D] px-3 py-2 text-sm font-bold text-[#344767] dark:text-white placeholder:font-normal placeholder:text-[#8392AB] focus:border-[#5E72E4] focus:outline-none"
+                              className="w-full rounded-lg border border-[#E2E8F0] dark:border-white/15 bg-white dark:bg-[#0B1226] px-3 py-2 text-sm font-bold text-[#0F172A] dark:text-white placeholder:font-normal placeholder:text-[#64748B] focus:border-[#4F46E5] focus:outline-none"
                             />
                           </div>
                         </div>
@@ -814,7 +814,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                           <div>
                             <label
                               htmlFor="inq-email"
-                              className="block text-xs font-bold text-[#344767] dark:text-slate-100 mb-1"
+                              className="block text-xs font-bold text-[#0F172A] dark:text-slate-100 mb-1"
                             >
                               Email Address (Optional)
                             </label>
@@ -824,13 +824,13 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
                               placeholder="name@company.pk"
-                              className="w-full rounded-lg border border-[#E9ECEF] dark:border-white/15 bg-white dark:bg-[#0B173D] px-3 py-2 text-sm font-bold text-[#344767] dark:text-white placeholder:font-normal placeholder:text-[#8392AB] focus:border-[#5E72E4] focus:outline-none"
+                              className="w-full rounded-lg border border-[#E2E8F0] dark:border-white/15 bg-white dark:bg-[#0B1226] px-3 py-2 text-sm font-bold text-[#0F172A] dark:text-white placeholder:font-normal placeholder:text-[#64748B] focus:border-[#4F46E5] focus:outline-none"
                             />
                           </div>
                           <div>
                             <label
                               htmlFor="inq-division"
-                              className="block text-xs font-bold text-[#344767] dark:text-slate-100 mb-1"
+                              className="block text-xs font-bold text-[#0F172A] dark:text-slate-100 mb-1"
                             >
                               Business Division
                             </label>
@@ -838,7 +838,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                               id="inq-division"
                               value={division}
                               onChange={(e) => setDivision(e.target.value as WebsiteInquiry['division'])}
-                              className="w-full rounded-lg border border-[#E9ECEF] dark:border-white/15 bg-white dark:bg-[#0B173D] px-3 py-2 text-sm font-bold text-[#344767] dark:text-white focus:border-[#5E72E4] focus:outline-none"
+                              className="w-full rounded-lg border border-[#E2E8F0] dark:border-white/15 bg-white dark:bg-[#0B1226] px-3 py-2 text-sm font-bold text-[#0F172A] dark:text-white focus:border-[#4F46E5] focus:outline-none"
                             >
                               <option value="Real Estate">Real Estate Dealership</option>
                               <option value="Property Marketing">Property Marketing & CRM</option>
@@ -852,7 +852,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                         <div>
                           <label
                             htmlFor="inq-subject"
-                            className="block text-xs font-bold text-[#344767] dark:text-slate-100 mb-1"
+                            className="block text-xs font-bold text-[#0F172A] dark:text-slate-100 mb-1"
                           >
                             Subject / Item of Interest
                           </label>
@@ -862,14 +862,14 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                             value={subject}
                             onChange={(e) => setSubject(e.target.value)}
                             placeholder="e.g. 15,000 Printed Kraft Bags / 10 Marla Plot / Ash Doors"
-                            className="w-full rounded-lg border border-[#E9ECEF] dark:border-white/15 bg-white dark:bg-[#0B173D] px-3 py-2 text-sm font-bold text-[#344767] dark:text-white placeholder:font-normal placeholder:text-[#8392AB] focus:border-[#5E72E4] focus:outline-none"
+                            className="w-full rounded-lg border border-[#E2E8F0] dark:border-white/15 bg-white dark:bg-[#0B1226] px-3 py-2 text-sm font-bold text-[#0F172A] dark:text-white placeholder:font-normal placeholder:text-[#64748B] focus:border-[#4F46E5] focus:outline-none"
                           />
                         </div>
 
                         <div>
                           <label
                             htmlFor="inq-message"
-                            className="block text-xs font-bold text-[#344767] dark:text-slate-100 mb-1"
+                            className="block text-xs font-bold text-[#0F172A] dark:text-slate-100 mb-1"
                           >
                             Project Specifications or Questions *
                           </label>
@@ -880,7 +880,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                             value={message}
                             onChange={(e) => setMessage(e.target.value)}
                             placeholder="Share dimensions, quantity, preferred society, or target timeline..."
-                            className="w-full rounded-lg border border-[#E9ECEF] dark:border-white/15 bg-white dark:bg-[#0B173D] px-3 py-2 text-sm font-bold text-[#344767] dark:text-white placeholder:font-normal placeholder:text-[#8392AB] focus:border-[#5E72E4] focus:outline-none"
+                            className="w-full rounded-lg border border-[#E2E8F0] dark:border-white/15 bg-white dark:bg-[#0B1226] px-3 py-2 text-sm font-bold text-[#0F172A] dark:text-white placeholder:font-normal placeholder:text-[#64748B] focus:border-[#4F46E5] focus:outline-none"
                           />
                         </div>
 
@@ -891,13 +891,13 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
                         )}
 
                         <div className="flex items-center justify-between gap-4 pt-1">
-                          <p className="text-xs font-bold text-[#67748E] dark:text-slate-200">
+                          <p className="text-xs font-bold text-[#475569] dark:text-slate-200">
                             Routed straight to division supervisors & CRM desk.
                           </p>
                           <button
                             type="submit"
                             disabled={submitting}
-                            className="crystal-btn inline-flex items-center gap-2 rounded-xl bg-[#5E72E4] hover:bg-[#324CDD] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-60 transition-colors"
+                            className="crystal-btn inline-flex items-center gap-2 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-60 transition-colors"
                           >
                             <Send className="h-4 w-4" />
                             <span>{submitting ? 'Sending...' : 'Send Quote Request'}</span>
@@ -914,7 +914,7 @@ export const PublicMarketingSite: React.FC<PublicMarketingSiteProps> = ({
       </main>
 
       {/* Argon Navy Footer */}
-      <footer className="border-t border-white/10 bg-[#051139] text-slate-100 py-8 no-print">
+      <footer className="border-t border-white/10 bg-[#070B1E] text-slate-100 py-8 no-print">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <strong className="font-display text-sm font-bold text-white">{brandName}</strong>

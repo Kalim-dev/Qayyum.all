@@ -233,14 +233,14 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
     return (
       <div className="space-y-5">
         <div className="crystal-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3 no-print">
-          <div className="text-xs font-bold text-[#344767] dark:text-[#A8B8D8] px-1">
+          <div className="text-xs font-bold text-[#0F172A] dark:text-[#94A3B8] px-1">
             Group Workforce Attendance, Advances & Monthly Payroll Slips
           </div>
           {canEditHr && (
             <button
               type="button"
               onClick={() => setShowAddEmpModal(true)}
-              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap shadow-xs"
+              className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap shadow-xs"
             >
               <UserPlus className="h-3.5 w-3.5" />
               + Add Employee
@@ -255,7 +255,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
           </div>
           <div className="crystal-card crystal-hover rounded-xl p-4">
             <p className="text-xs font-normal text-slate-500">Present Today</p>
-            <p className="mt-1 text-xl font-bold font-mono tabular-nums text-[#059669] dark:text-emerald-400">
+            <p className="mt-1 text-xl font-bold font-mono tabular-nums text-[#047857] dark:text-emerald-400">
               {db.employees.filter((e) => e.attendanceStatusToday === 'Present').length}
             </p>
           </div>
@@ -345,7 +345,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
                       <button
                         type="button"
                         onClick={() => setPayslipEmp(emp)}
-                        className="crystal-btn inline-flex items-center gap-1 rounded-md border border-emerald-600/40 text-[#059669] dark:text-emerald-400 px-2 py-1 text-[11px] font-bold hover:bg-emerald-600/10"
+                        className="crystal-btn inline-flex items-center gap-1 rounded-md border border-emerald-600/40 text-[#047857] dark:text-emerald-400 px-2 py-1 text-[11px] font-bold hover:bg-emerald-600/10"
                       >
                         <Printer className="h-3 w-3" />
                         Payslip
@@ -482,7 +482,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white disabled:opacity-60 shadow-sm"
+                    className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60 shadow-sm"
                   >
                     {submitting ? 'Saving...' : 'Save Employee'}
                   </button>
@@ -555,7 +555,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white disabled:opacity-60 shadow-sm"
+                    className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60 shadow-sm"
                   >
                     {submitting ? 'Updating...' : 'Confirm Adjustment'}
                   </button>
@@ -571,7 +571,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
             <div className="crystal-card w-full max-w-lg rounded-xl p-6 shadow-2xl space-y-4">
               <div className="flex items-start justify-between border-b border-slate-200/70 dark:border-slate-800/70 pb-3">
                 <div>
-                  <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#059669] dark:text-emerald-400">
+                  <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#047857] dark:text-emerald-400">
                     {db.settings?.brandName || 'Markaz Group OS'} · Official Monthly Payslip
                   </p>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -610,7 +610,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
                 </div>
                 <div className="py-2 flex justify-between">
                   <span className="font-normal">Piece Rate / Sales Commission Earned</span>
-                  <span className="font-mono font-bold text-[#059669] dark:text-emerald-400">
+                  <span className="font-mono font-bold text-[#047857] dark:text-emerald-400">
                     + {formatPKR(payslipEmp.pieceOrCommissionEarned)}
                   </span>
                 </div>
@@ -643,7 +643,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#2DCE89] hover:bg-[#24A46D] px-4 py-2 text-xs font-bold text-white shadow-sm"
+                  className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#10B981] hover:bg-[#047857] px-4 py-2 text-xs font-bold text-white shadow-sm"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   Print Payslip (A4)
@@ -661,7 +661,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
     <div className="space-y-5">
       {/* Sub-navigation & Actions */}
       <div className="crystal-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3 no-print">
-        <div className="inline-flex flex-wrap items-center gap-1 rounded-xl bg-[#F8F9FA] dark:bg-[#0B173D] border border-[#E9ECEF] dark:border-white/10 p-1">
+        <div className="inline-flex flex-wrap items-center gap-1 rounded-xl bg-[#F1F5F9] dark:bg-[#0B1226] border border-[#E2E8F0] dark:border-white/10 p-1">
           {(
             [
               { id: 'expenses', label: 'Expenses & Vouchers' },
@@ -677,8 +677,8 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
               onClick={() => setAcctTab(tItem.id)}
               className={`rounded-lg px-3.5 py-2 text-xs font-bold transition-all whitespace-nowrap ${
                 acctTab === tItem.id
-                  ? 'crystal-btn bg-[#5E72E4] text-white shadow-xs'
-                  : 'text-[#344767] dark:text-slate-200 hover:bg-white dark:hover:bg-white/10'
+                  ? 'crystal-btn bg-[#4F46E5] text-white shadow-xs'
+                  : 'text-[#0F172A] dark:text-slate-200 hover:bg-white dark:hover:bg-white/10'
               }`}
             >
               {tItem.label}
@@ -699,7 +699,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
                 }}
                 className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
               >
-                <Plus className="h-3.5 w-3.5 text-[#059669]" />
+                <Plus className="h-3.5 w-3.5 text-[#047857]" />
                 Record Income
               </button>
               <button
@@ -710,7 +710,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
                   }
                   setShowExpenseModal(true);
                 }}
-                className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-emerald-600/50 bg-emerald-600/10 text-[#059669] dark:text-emerald-400 px-3 py-2 text-xs font-bold hover:bg-emerald-600/20 whitespace-nowrap"
+                className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-emerald-600/50 bg-emerald-600/10 text-[#047857] dark:text-emerald-400 px-3 py-2 text-xs font-bold hover:bg-emerald-600/20 whitespace-nowrap"
               >
                 <Banknote className="h-3.5 w-3.5" />
                 Record Expense
@@ -718,7 +718,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
               <button
                 type="button"
                 onClick={() => setShowJournalModal(true)}
-                className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap shadow-sm"
+                className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap shadow-sm"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Post Journal Voucher
@@ -799,7 +799,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
                         <span
                           className={`inline-block rounded px-2 py-0.5 text-[11px] font-bold ${
                             exp.status === 'Approved'
-                              ? 'bg-emerald-600/10 text-[#059669] dark:text-emerald-400'
+                              ? 'bg-emerald-600/10 text-[#047857] dark:text-emerald-400'
                               : exp.status === 'Pending'
                                 ? 'bg-amber-600/10 text-amber-700 dark:text-amber-400'
                                 : 'bg-red-600/10 text-red-700 dark:text-red-400'
@@ -823,7 +823,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="crystal-card crystal-hover rounded-xl p-4">
               <p className="text-xs font-normal text-slate-500">Total Other Operating Incomes</p>
-              <p className="mt-1 text-xl font-bold font-mono tabular-nums text-[#059669] dark:text-emerald-400">
+              <p className="mt-1 text-xl font-bold font-mono tabular-nums text-[#047857] dark:text-emerald-400">
                 {formatPKR((db.incomes || []).reduce((s, i) => s + i.amount, 0))}
               </p>
             </div>
@@ -866,7 +866,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
                       <td className="px-4 py-3 font-mono text-slate-500">
                         {inc.paymentMode} · {inc.referenceNo}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-[#059669] dark:text-emerald-400">
+                      <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-[#047857] dark:text-emerald-400">
                         + {formatPKR(inc.amount)}
                       </td>
                     </tr>
@@ -951,7 +951,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
                     <td
                       className={`px-4 py-2.5 text-right font-mono tabular-nums font-bold ${
                         row.netProfit >= 0
-                          ? 'text-[#059669] dark:text-emerald-400'
+                          ? 'text-[#047857] dark:text-emerald-400'
                           : 'text-red-600 dark:text-red-400'
                       }`}
                     >
@@ -967,7 +967,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
                   <td className="px-4 py-3 text-right font-mono">{formatPKR(pnl.totals.revenue)}</td>
                   <td className="px-4 py-3 text-right font-mono">{formatPKR(pnl.totals.directCogs)}</td>
                   <td className="px-4 py-3 text-right font-mono">{formatPKR(pnl.totals.approvedOpex)}</td>
-                  <td className="px-4 py-3 text-right font-mono text-[#059669] dark:text-emerald-400">
+                  <td className="px-4 py-3 text-right font-mono text-[#047857] dark:text-emerald-400">
                     {formatPKR(pnl.totals.netProfit)}
                   </td>
                   <td className="px-4 py-3 text-right font-mono">
@@ -1237,7 +1237,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white disabled:opacity-60"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60"
                 >
                   {submitting ? 'Saving...' : 'Post Expense Voucher'}
                 </button>
@@ -1379,7 +1379,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white disabled:opacity-60"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60"
                 >
                   {submitting ? 'Saving...' : 'Post Income Voucher'}
                 </button>
@@ -1511,7 +1511,7 @@ export const SharedFinanceHrModule: React.FC<SharedFinanceHrModuleProps> = ({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white disabled:opacity-60"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60"
                 >
                   {submitting ? 'Posting...' : 'Post Balanced Entry'}
                 </button>

@@ -237,7 +237,7 @@ export const CarpenterMachineTimerPanel: React.FC<CarpenterMachineTimerPanelProp
           </div>
           <div className="crystal-card rounded-xl p-3">
             <p className="text-[11px] font-bold text-slate-500">Output Tracked</p>
-            <p className="mt-0.5 text-base font-bold font-mono text-[#059669] dark:text-emerald-400">
+            <p className="mt-0.5 text-base font-bold font-mono text-[#047857] dark:text-emerald-400">
               {allTimeStats.totalOutputSqFt} sq.ft
             </p>
           </div>
@@ -249,7 +249,7 @@ export const CarpenterMachineTimerPanel: React.FC<CarpenterMachineTimerPanelProp
             onClick={() => setShowManualModal(true)}
             className="crystal-btn inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/85 dark:bg-slate-900 px-3.5 py-2.5 text-xs font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap"
           >
-            <Wrench className="h-3.5 w-3.5 text-[#5E72E4] dark:text-[#8294F2]" />
+            <Wrench className="h-3.5 w-3.5 text-[#4F46E5] dark:text-[#A5B4FC]" />
             + Manual Run / Bit / Repair
           </button>
         )}
@@ -261,7 +261,7 @@ export const CarpenterMachineTimerPanel: React.FC<CarpenterMachineTimerPanelProp
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Timer className="h-4 w-4 text-[#5E72E4] dark:text-[#8294F2]" />
+                <Timer className="h-4 w-4 text-[#4F46E5] dark:text-[#A5B4FC]" />
                 Live CNC Production Session Timer
               </h3>
               <p className="text-xs font-normal text-slate-500">
@@ -370,7 +370,7 @@ export const CarpenterMachineTimerPanel: React.FC<CarpenterMachineTimerPanelProp
             <button
               type="submit"
               disabled={busy || !startMachineId}
-              className="crystal-btn inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#059669] hover:bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white disabled:opacity-60 whitespace-nowrap"
+              className="crystal-btn inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#047857] hover:bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white disabled:opacity-60 whitespace-nowrap"
             >
               <Play className="h-3.5 w-3.5" />
               {busy ? 'Starting...' : 'Start Live Session'}
@@ -389,16 +389,16 @@ export const CarpenterMachineTimerPanel: React.FC<CarpenterMachineTimerPanelProp
               <div
                 key={ses.id}
                 className={`crystal-card rounded-xl p-4 border-l-4 ${
-                  isPaused ? 'border-l-amber-500' : 'border-l-[#059669]'
+                  isPaused ? 'border-l-amber-500' : 'border-l-[#047857]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-[#5E72E4] dark:text-[#8294F2]">{ses.sessionNo}</span>
+                      <span className="font-mono text-xs font-bold text-[#4F46E5] dark:text-[#A5B4FC]">{ses.sessionNo}</span>
                       <span
                         className={`text-[11px] font-bold ${
-                          isPaused ? 'text-amber-700 dark:text-amber-400' : 'text-[#059669] dark:text-emerald-400'
+                          isPaused ? 'text-amber-700 dark:text-amber-400' : 'text-[#047857] dark:text-emerald-400'
                         }`}
                       >
                         {ses.status}
@@ -460,7 +460,7 @@ export const CarpenterMachineTimerPanel: React.FC<CarpenterMachineTimerPanelProp
                             setBusy(false);
                           }
                         }}
-                        className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3 py-1.5 text-xs font-bold text-white"
+                        className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3 py-1.5 text-xs font-bold text-white"
                       >
                         <Play className="h-3.5 w-3.5" />
                         Resume Timer
@@ -490,7 +490,7 @@ export const CarpenterMachineTimerPanel: React.FC<CarpenterMachineTimerPanelProp
           <div key={m.id} className="crystal-card crystal-hover rounded-xl p-5 space-y-4">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50/90 dark:bg-slate-800 text-[#5E72E4] dark:text-blue-400">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50/90 dark:bg-slate-800 text-[#4F46E5] dark:text-blue-400">
                   <Cpu className="h-5 w-5" />
                 </div>
                 <div>
@@ -503,7 +503,7 @@ export const CarpenterMachineTimerPanel: React.FC<CarpenterMachineTimerPanelProp
               <span
                 className={`text-xs font-bold ${
                   m.status === 'Running'
-                    ? 'text-[#059669] dark:text-emerald-400'
+                    ? 'text-[#047857] dark:text-emerald-400'
                     : m.status === 'Downtime'
                       ? 'text-red-600 dark:text-red-400'
                       : 'text-amber-700 dark:text-amber-400'
@@ -549,7 +549,7 @@ export const CarpenterMachineTimerPanel: React.FC<CarpenterMachineTimerPanelProp
                     onClick={() => onUpdateMachine(m.id, st)}
                     className={`crystal-btn px-3 py-1.5 rounded-lg text-xs font-bold border ${
                       m.status === st
-                        ? 'bg-[#5E72E4] text-white border-[#5E72E4]'
+                        ? 'bg-[#4F46E5] text-white border-[#4F46E5]'
                         : 'border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200'
                     }`}
                   >
@@ -576,7 +576,7 @@ export const CarpenterMachineTimerPanel: React.FC<CarpenterMachineTimerPanelProp
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="crystal-card overflow-x-auto rounded-xl">
           <div className="crystal-card-header px-4 py-3 text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Timer className="h-4 w-4 text-[#059669]" />
+            <Timer className="h-4 w-4 text-[#047857]" />
             Timed Production Sessions ({sessions.length})
           </div>
           <table className="w-full text-left text-xs">
@@ -602,7 +602,7 @@ export const CarpenterMachineTimerPanel: React.FC<CarpenterMachineTimerPanelProp
                   return (
                     <tr key={ses.id}>
                       <td className="px-3 py-2">
-                        <span className="font-mono font-bold text-[#5E72E4] dark:text-[#8294F2]">{ses.sessionNo}</span>
+                        <span className="font-mono font-bold text-[#4F46E5] dark:text-[#A5B4FC]">{ses.sessionNo}</span>
                         <span className="block text-[11px] text-slate-500">{ses.machineName}</span>
                       </td>
                       <td className="px-3 py-2">
@@ -626,7 +626,7 @@ export const CarpenterMachineTimerPanel: React.FC<CarpenterMachineTimerPanelProp
 
         <div className="crystal-card overflow-x-auto rounded-xl">
           <div className="crystal-card-header px-4 py-3 text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Activity className="h-4 w-4 text-[#5E72E4] dark:text-[#8294F2]" />
+            <Activity className="h-4 w-4 text-[#4F46E5] dark:text-[#A5B4FC]" />
             Daily Machine Production &amp; Maintenance Logs ({machineLogs.length})
           </div>
           <table className="w-full text-left text-xs">
@@ -649,7 +649,7 @@ export const CarpenterMachineTimerPanel: React.FC<CarpenterMachineTimerPanelProp
                   </td>
                   <td className="px-3 py-2">
                     <span className="font-bold">{log.logType}</span>{' '}
-                    <span className="font-mono text-[#5E72E4] dark:text-[#8294F2]">{log.orderNo || ''}</span>
+                    <span className="font-mono text-[#4F46E5] dark:text-[#A5B4FC]">{log.orderNo || ''}</span>
                     <span className="block text-[11px] text-slate-500 truncate max-w-[200px]">
                       {log.toolBitType ? `Bit: ${log.toolBitType} · ` : ''}
                       {log.notes}
@@ -766,7 +766,7 @@ export const CarpenterMachineTimerPanel: React.FC<CarpenterMachineTimerPanelProp
                 <button
                   type="submit"
                   disabled={busy}
-                  className="crystal-btn px-4 py-2 rounded-lg bg-[#059669] hover:bg-emerald-700 text-xs font-bold text-white"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#047857] hover:bg-emerald-700 text-xs font-bold text-white"
                 >
                   {busy ? 'Saving...' : 'Complete Session'}
                 </button>
@@ -933,7 +933,7 @@ export const CarpenterMachineTimerPanel: React.FC<CarpenterMachineTimerPanelProp
                 <button
                   type="submit"
                   disabled={busy}
-                  className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] text-xs font-bold text-white"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] text-xs font-bold text-white"
                 >
                   {busy ? 'Saving...' : 'Save Machine Log'}
                 </button>

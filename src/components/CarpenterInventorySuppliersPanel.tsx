@@ -196,7 +196,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
             onClick={() => setSubTab('stock')}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
               subTab === 'stock'
-                ? 'bg-[#5E72E4] text-white'
+                ? 'bg-[#4F46E5] text-white'
                 : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-slate-800/70'
             }`}
           >
@@ -207,7 +207,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
             onClick={() => setSubTab('suppliers')}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
               subTab === 'suppliers'
-                ? 'bg-[#5E72E4] text-white'
+                ? 'bg-[#4F46E5] text-white'
                 : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-slate-800/70'
             }`}
           >
@@ -227,7 +227,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                     setMovOverride(false);
                     setShowMovementModal(true);
                   }}
-                  className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#059669] hover:bg-emerald-700 px-3 py-2 text-xs font-bold text-white"
+                  className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#047857] hover:bg-emerald-700 px-3 py-2 text-xs font-bold text-white"
                 >
                   <ArrowDownUp className="h-3.5 w-3.5" />
                   Record Stock Movement
@@ -238,7 +238,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                     setActionError('');
                     setShowAddMat(true);
                   }}
-                  className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3 py-2 text-xs font-bold text-white"
+                  className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3 py-2 text-xs font-bold text-white"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   + Add CNC Material
@@ -254,7 +254,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                     setBillMatId(carpMaterials[0]?.id || '');
                     setShowBillModal(true);
                   }}
-                  className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#059669] hover:bg-emerald-700 px-3 py-2 text-xs font-bold text-white"
+                  className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#047857] hover:bg-emerald-700 px-3 py-2 text-xs font-bold text-white"
                 >
                   <FileText className="h-3.5 w-3.5" />
                   + Record Purchase Bill
@@ -265,7 +265,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                     setActionError('');
                     setShowAddSupplier(true);
                   }}
-                  className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3 py-2 text-xs font-bold text-white"
+                  className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3 py-2 text-xs font-bold text-white"
                 >
                   <Truck className="h-3.5 w-3.5" />
                   + Add CNC Supplier
@@ -302,7 +302,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
 
           <div className="crystal-card overflow-x-auto rounded-xl">
             <div className="crystal-card-header px-4 py-3 text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Package className="h-4 w-4 text-[#5E72E4] dark:text-[#8294F2]" />
+              <Package className="h-4 w-4 text-[#4F46E5] dark:text-[#A5B4FC]" />
               Q&amp;A CNC Raw Materials, MDF Sheets &amp; Router Bits
             </div>
             <table className="w-full text-left text-xs">
@@ -323,7 +323,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                   return (
                     <tr key={m.id} className="hover:bg-blue-50/40 dark:hover:bg-slate-800/30">
                       <td className="px-4 py-2.5">
-                        <span className="font-mono font-bold text-[#5E72E4] dark:text-[#8294F2]">{m.sku}</span>
+                        <span className="font-mono font-bold text-[#4F46E5] dark:text-[#A5B4FC]">{m.sku}</span>
                         <span className="block font-bold text-slate-900 dark:text-white">{m.name}</span>
                       </td>
                       <td className="px-4 py-2.5">
@@ -342,7 +342,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                         )}
                       </td>
                       <td className="px-4 py-2.5">{m.supplierName}</td>
-                      <td className={`px-4 py-2.5 text-right font-mono font-bold ${low ? 'text-red-600' : 'text-[#059669]'}`}>
+                      <td className={`px-4 py-2.5 text-right font-mono font-bold ${low ? 'text-red-600' : 'text-[#047857]'}`}>
                         {m.stockQty} {m.unit}
                       </td>
                       <td className="px-4 py-2.5 text-right font-mono text-slate-500">
@@ -358,7 +358,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
 
           <div className="crystal-card overflow-x-auto rounded-xl">
             <div className="crystal-card-header px-4 py-3 text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <ArrowDownUp className="h-4 w-4 text-[#059669]" />
+              <ArrowDownUp className="h-4 w-4 text-[#047857]" />
               Stock Movement Ledger ({carpMovements.length})
             </div>
             <table className="w-full text-left text-xs">
@@ -383,7 +383,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                   carpMovements.map((mv) => (
                     <tr key={mv.id}>
                       <td className="px-4 py-2.5">
-                        <span className="font-mono font-bold text-[#5E72E4] dark:text-[#8294F2]">{mv.movementNo}</span>
+                        <span className="font-mono font-bold text-[#4F46E5] dark:text-[#A5B4FC]">{mv.movementNo}</span>
                         <span className="block text-[11px] text-slate-500">
                           {formatDateLocalized(mv.date, hijri)}
                         </span>
@@ -397,7 +397,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                       </td>
                       <td
                         className={`px-4 py-2.5 text-right font-mono font-bold ${
-                          mv.qtyDelta >= 0 ? 'text-[#059669]' : 'text-red-600'
+                          mv.qtyDelta >= 0 ? 'text-[#047857]' : 'text-red-600'
                         }`}
                       >
                         {mv.qtyDelta >= 0 ? `+${mv.qtyDelta}` : mv.qtyDelta} {mv.unit}
@@ -425,7 +425,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
         <div className="space-y-4">
           <div className="crystal-card overflow-x-auto rounded-xl">
             <div className="crystal-card-header px-4 py-3 text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Truck className="h-4 w-4 text-[#5E72E4] dark:text-[#8294F2]" />
+              <Truck className="h-4 w-4 text-[#4F46E5] dark:text-[#A5B4FC]" />
               Q&amp;A CNC Suppliers Directory &amp; Payables
             </div>
             <table className="w-full text-left text-xs">
@@ -452,7 +452,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                     <td className="px-4 py-2.5 font-mono">{sup.phone}</td>
                     <td
                       className={`px-4 py-2.5 text-right font-mono font-bold ${
-                        sup.payableBalance > 0 ? 'text-amber-700 dark:text-amber-400' : 'text-[#059669]'
+                        sup.payableBalance > 0 ? 'text-amber-700 dark:text-amber-400' : 'text-[#047857]'
                       }`}
                     >
                       {formatPKR(sup.payableBalance)}
@@ -468,7 +468,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                             setSpRefNo('');
                             setSpNotes('');
                           }}
-                          className="crystal-btn inline-flex items-center gap-1 rounded-md bg-[#059669] hover:bg-emerald-700 px-2.5 py-1 text-xs font-bold text-white"
+                          className="crystal-btn inline-flex items-center gap-1 rounded-md bg-[#047857] hover:bg-emerald-700 px-2.5 py-1 text-xs font-bold text-white"
                         >
                           Pay Supplier
                         </button>
@@ -478,7 +478,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                         onClick={() => onOpenSupplierStatement(sup.id)}
                         className="crystal-btn inline-flex items-center gap-1 rounded-md border border-slate-300 dark:border-slate-700 px-2.5 py-1 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800"
                       >
-                        <Printer className="h-3 w-3 text-[#5E72E4] dark:text-[#8294F2]" />
+                        <Printer className="h-3 w-3 text-[#4F46E5] dark:text-[#A5B4FC]" />
                         Statement
                       </button>
                     </td>
@@ -490,7 +490,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
 
           <div className="crystal-card overflow-x-auto rounded-xl">
             <div className="crystal-card-header px-4 py-3 text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <FileText className="h-4 w-4 text-[#059669]" />
+              <FileText className="h-4 w-4 text-[#047857]" />
               Supplier Purchase Bills ({carpBills.length})
             </div>
             <table className="w-full text-left text-xs">
@@ -507,7 +507,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                 {carpBills.map((bl) => (
                   <tr key={bl.id}>
                     <td className="px-4 py-2.5">
-                      <span className="font-mono font-bold text-[#5E72E4] dark:text-[#8294F2]">{bl.billNo}</span>
+                      <span className="font-mono font-bold text-[#4F46E5] dark:text-[#A5B4FC]">{bl.billNo}</span>
                       <span className="block text-[11px] text-slate-500">
                         {formatDateLocalized(bl.date, hijri)}
                       </span>
@@ -519,7 +519,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                     <td className="px-4 py-2.5 text-right font-mono font-bold">
                       {formatPKR(bl.totalAmount)}
                     </td>
-                    <td className="px-4 py-2.5 text-right font-mono font-bold text-[#059669]">
+                    <td className="px-4 py-2.5 text-right font-mono font-bold text-[#047857]">
                       {formatPKR(bl.paidAmount)}
                     </td>
                   </tr>
@@ -678,7 +678,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                 <button
                   type="submit"
                   disabled={busy}
-                  className="crystal-btn px-4 py-2 rounded-lg bg-[#059669] text-white font-bold"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#047857] text-white font-bold"
                 >
                   {busy ? 'Posting...' : 'Post Stock Movement'}
                 </button>
@@ -830,7 +830,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                 >
                   Cancel
                 </button>
-                <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] text-white font-bold">
+                <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] text-white font-bold">
                   {busy ? 'Saving...' : 'Save Material'}
                 </button>
               </div>
@@ -921,7 +921,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                 >
                   Cancel
                 </button>
-                <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] text-white font-bold">
+                <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] text-white font-bold">
                   Save Supplier
                 </button>
               </div>
@@ -1049,7 +1049,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
               />
               <div className="rounded-lg bg-slate-50 dark:bg-slate-900 p-2.5 flex justify-between font-bold">
                 <span>Bill Total:</span>
-                <span className="font-mono text-[#5E72E4] dark:text-[#8294F2]">
+                <span className="font-mono text-[#4F46E5] dark:text-[#A5B4FC]">
                   {formatPKR((Number(billQty) || 0) * (Number(billUnitCost) || 0))}
                 </span>
               </div>
@@ -1061,7 +1061,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                 >
                   Cancel
                 </button>
-                <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#059669] text-white font-bold">
+                <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#047857] text-white font-bold">
                   {busy ? 'Recording...' : 'Record Bill & Stock'}
                 </button>
               </div>
@@ -1154,7 +1154,7 @@ export const CarpenterInventorySuppliersPanel: React.FC<CarpenterInventorySuppli
                 >
                   Cancel
                 </button>
-                <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#059669] text-white font-bold">
+                <button type="submit" disabled={busy} className="crystal-btn px-4 py-2 rounded-lg bg-[#047857] text-white font-bold">
                   {busy ? 'Posting...' : 'Post Payment'}
                 </button>
               </div>

@@ -126,7 +126,7 @@ export const BagBlueprintPreview: React.FC<BagBlueprintPreviewProps> = ({
             width={bodyW * 0.4}
             height={11}
             rx={5.5}
-            fill="#f8fafc"
+            fill="#F1F5F9"
             stroke="#475569"
             strokeWidth={1}
           />

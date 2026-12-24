@@ -23,22 +23,22 @@ export const SalesCollectionTrendChart: React.FC<{
   return (
     <div className="relative">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div className="flex items-center gap-4 text-xs text-[#67748E] dark:text-[#A8B8D8]">
+        <div className="flex items-center gap-4 text-xs text-[#475569] dark:text-[#94A3B8]">
           <span className="inline-flex items-center gap-1.5 font-bold">
-            <span className="h-2.5 w-2.5 rounded-xs bg-[#5E72E4]" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-[#4F46E5]" />
             Sales
           </span>
           <span className="inline-flex items-center gap-1.5 font-bold">
-            <span className="h-2.5 w-2.5 rounded-xs bg-[#2DCE89]" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-[#10B981]" />
             Collections
           </span>
           <span className="inline-flex items-center gap-1.5 font-bold">
-            <span className="h-2.5 w-2.5 rounded-xs bg-[#FB6340]" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-[#EA580C]" />
             Expenses
           </span>
         </div>
         {hoveredIdx !== null && series[hoveredIdx] && (
-          <div className="text-xs font-mono font-bold tabular-nums text-[#344767] dark:text-white">
+          <div className="text-xs font-mono font-bold tabular-nums text-[#0F172A] dark:text-white">
             {series[hoveredIdx].label}: Sales {formatPKR(series[hoveredIdx].sales, true)} · Coll.{' '}
             {formatPKR(series[hoveredIdx].collections, true)}
           </div>
@@ -60,14 +60,14 @@ export const SalesCollectionTrendChart: React.FC<{
                 x2={width - padR}
                 y1={y}
                 y2={y}
-                className="stroke-[#E9ECEF] dark:stroke-[#323A54]"
+                className="stroke-[#E2E8F0] dark:stroke-[#334155]"
                 strokeDasharray="3 3"
               />
               <text
                 x={padL - 6}
                 y={y + 3}
                 textAnchor="end"
-                className="fill-[#67748E] dark:fill-[#A8B8D8] text-[10px] font-mono font-bold"
+                className="fill-[#475569] dark:fill-[#94A3B8] text-[10px] font-mono font-bold"
               >
                 {tick === 0 ? '0' : `${Math.round((maxVal * tick) / 100000)}L`}
               </text>
@@ -79,9 +79,9 @@ export const SalesCollectionTrendChart: React.FC<{
           const x0 = padL + idx * groupW + groupW * 0.16;
           const barW = Math.max(6, (groupW * 0.68) / 3 - 2);
           const bars = [
-            { val: d.sales, cls: 'fill-[#5E72E4]' },
-            { val: d.collections, cls: 'fill-[#2DCE89]' },
-            { val: d.expenses, cls: 'fill-[#FB6340]' },
+            { val: d.sales, cls: 'fill-[#4F46E5]' },
+            { val: d.collections, cls: 'fill-[#10B981]' },
+            { val: d.expenses, cls: 'fill-[#EA580C]' },
           ];
           return (
             <g
@@ -110,7 +110,7 @@ export const SalesCollectionTrendChart: React.FC<{
                 x={padL + idx * groupW + groupW / 2}
                 y={height - 6}
                 textAnchor="middle"
-                className="fill-[#67748E] dark:fill-[#A8B8D8] text-[11px] font-bold"
+                className="fill-[#475569] dark:fill-[#94A3B8] text-[11px] font-bold"
               >
                 {d.label}
               </text>
@@ -133,14 +133,14 @@ export const LeadFunnelChart: React.FC<{
         return (
           <div key={item.stage} className="space-y-1">
             <div className="flex items-center justify-between text-xs">
-              <strong className="font-bold text-[#344767] dark:text-white">{item.stage}</strong>
-              <span className="font-mono font-bold tabular-nums text-[#5E72E4] dark:text-[#8294F2]">
+              <strong className="font-bold text-[#0F172A] dark:text-white">{item.stage}</strong>
+              <span className="font-mono font-bold tabular-nums text-[#4F46E5] dark:text-[#A5B4FC]">
                 {item.count}
               </span>
             </div>
-            <div className="h-2 w-full rounded-full bg-[#E9ECEF] dark:bg-[#1B254B] overflow-hidden">
+            <div className="h-2 w-full rounded-full bg-[#E2E8F0] dark:bg-[#1E293B] overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#5E72E4] to-[#11CDEF] transition-all duration-300"
+                className="h-full rounded-full bg-gradient-to-r from-[#4F46E5] to-[#0EA5E9] transition-all duration-300"
                 style={{ width: `${Math.max(6, pct)}%` }}
               />
             </div>

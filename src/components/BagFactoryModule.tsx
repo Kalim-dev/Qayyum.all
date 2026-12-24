@@ -261,7 +261,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
   return (
     <div className="space-y-5">
       <div className="crystal-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3 no-print">
-        <div className="inline-flex flex-wrap items-center rounded-xl bg-[#F8F9FA] dark:bg-[#0B173D] border border-[#E9ECEF] dark:border-white/10 p-1 gap-1">
+        <div className="inline-flex flex-wrap items-center rounded-xl bg-[#F1F5F9] dark:bg-[#0B1226] border border-[#E2E8F0] dark:border-white/10 p-1 gap-1">
           {(
             [
               ['orders', `Orders & Costing (${db.bagOrders.length})`],
@@ -277,8 +277,8 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
               onClick={() => setTab(key)}
               className={`px-3 py-1.5 text-xs font-bold rounded-lg whitespace-nowrap shrink-0 transition-all ${
                 tab === key
-                  ? 'crystal-btn bg-[#5E72E4] text-white shadow-xs'
-                  : 'text-[#344767] dark:text-slate-200 hover:bg-white dark:hover:bg-white/10'
+                  ? 'crystal-btn bg-[#4F46E5] text-white shadow-xs'
+                  : 'text-[#0F172A] dark:text-slate-200 hover:bg-white dark:hover:bg-white/10'
               }`}
             >
               {label}
@@ -290,7 +290,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
           <button
             type="button"
             onClick={() => openNewOrderForBlueprint()}
-            className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap shadow-xs"
+            className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap shadow-xs"
           >
             <Plus className="h-3.5 w-3.5" />
             New Bag Order
@@ -331,9 +331,9 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                         <button
                           type="button"
                           onClick={() => setSpecBlueprint(linkedBp)}
-                          className="crystal-btn inline-flex items-center gap-1 rounded-md border border-slate-200/80 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 px-2 py-1 text-[11px] font-mono font-bold hover:border-[#0d9488] whitespace-nowrap"
+                          className="crystal-btn inline-flex items-center gap-1 rounded-md border border-slate-200/80 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 px-2 py-1 text-[11px] font-mono font-bold hover:border-[#0F766E] whitespace-nowrap"
                         >
-                          <Layers className="h-3 w-3 text-[#0d9488]" />
+                          <Layers className="h-3 w-3 text-[#0F766E]" />
                           {linkedBp.blueprintCode}
                           <span className="text-[10px] font-sans font-normal text-slate-500">
                             · {o.isRepeatBlueprint ? 'Repeat' : '1st Order'}
@@ -351,11 +351,11 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                     </td>
                     <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-slate-900 dark:text-white">
                       {formatPKR(o.totalAmount)}
-                      <span className="block text-[11px] font-normal text-[#059669] dark:text-emerald-400">
+                      <span className="block text-[11px] font-normal text-[#047857] dark:text-emerald-400">
                         Paid: {formatPKR(o.advancePaid)}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-[#059669] dark:text-emerald-400">
+                    <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-[#047857] dark:text-emerald-400">
                       {formatPKR(profit)}
                     </td>
                     <td className="px-4 py-3">
@@ -391,7 +391,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                               setPayOrderTarget(o);
                               setPayOrderAmt(String(due));
                             }}
-                            className="crystal-btn inline-flex items-center gap-1 rounded-md bg-[#5E72E4] hover:bg-[#324CDD] px-2.5 py-1 text-xs text-white font-bold whitespace-nowrap"
+                            className="crystal-btn inline-flex items-center gap-1 rounded-md bg-[#4F46E5] hover:bg-[#4338CA] px-2.5 py-1 text-xs text-white font-bold whitespace-nowrap"
                           >
                             <Receipt className="h-3 w-3" />
                             Collect
@@ -418,7 +418,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-[11px] font-mono font-bold text-[#0d9488] dark:text-teal-400">
+                    <p className="text-[11px] font-mono font-bold text-[#0F766E] dark:text-teal-400">
                       {bp.blueprintCode} · {bp.version}
                     </p>
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -426,7 +426,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                     </h3>
                     <p className="text-[11px] font-normal text-slate-500">{bp.customerPhone}</p>
                   </div>
-                  <span className="rounded-md bg-blue-50/80 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono font-bold text-[#5E72E4] dark:text-blue-300">
+                  <span className="rounded-md bg-blue-50/80 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono font-bold text-[#4F46E5] dark:text-blue-300">
                     Used {bp.usageCount}x
                   </span>
                 </div>
@@ -466,7 +466,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                   <button
                     type="button"
                     onClick={() => openNewOrderForBlueprint(bp)}
-                    className="crystal-btn inline-flex items-center gap-1 rounded-md bg-[#059669] px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
+                    className="crystal-btn inline-flex items-center gap-1 rounded-md bg-[#047857] px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
                   >
                     <RefreshCw className="h-3 w-3" />
                     Repeat Order
@@ -510,7 +510,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                 </div>
 
                 <div className="h-2 w-full rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
-                  <div className="h-full bg-[#0d9488]" style={{ width: `${pct}%` }} />
+                  <div className="h-full bg-[#0F766E]" style={{ width: `${pct}%` }} />
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800">
@@ -558,7 +558,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
               <button
                 type="button"
                 onClick={() => setShowPoModal(true)}
-                className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] px-3.5 py-1.5 text-xs font-bold text-white"
+                className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-1.5 text-xs font-bold text-white"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Raise Purchase Order
@@ -603,7 +603,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                       </td>
                       <td
                         className={`px-4 py-3 font-bold ${
-                          isLow ? 'text-red-600 dark:text-red-400' : 'text-[#059669] dark:text-emerald-400'
+                          isLow ? 'text-red-600 dark:text-red-400' : 'text-[#047857] dark:text-emerald-400'
                         }`}
                       >
                         {isLow ? 'Low Stock — Reorder' : 'Healthy'}
@@ -638,7 +638,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                   Receiving a PO assigns an official GRN, increments warehouse stock, and posts supplier payable to the ledger.
                 </p>
               </div>
-              <span className="text-xs font-mono font-bold text-[#5E72E4] dark:text-blue-400">
+              <span className="text-xs font-mono font-bold text-[#4F46E5] dark:text-blue-400">
                 {(db.purchaseOrders || []).length} POs
               </span>
             </div>
@@ -680,7 +680,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                       </td>
                       <td className="px-4 py-3 font-bold">
                         {po.status === 'Received' ? (
-                          <span className="text-[#059669] dark:text-emerald-400">
+                          <span className="text-[#047857] dark:text-emerald-400">
                             Received · <span className="font-mono">{po.grnNo}</span>
                           </span>
                         ) : (
@@ -692,7 +692,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                           <button
                             type="button"
                             onClick={() => onReceivePurchaseOrder(po.id)}
-                            className="crystal-btn inline-flex items-center gap-1 rounded-md bg-[#0d9488] hover:bg-teal-700 px-3 py-1 text-xs font-bold text-white whitespace-nowrap"
+                            className="crystal-btn inline-flex items-center gap-1 rounded-md bg-[#0F766E] hover:bg-teal-700 px-3 py-1 text-xs font-bold text-white whitespace-nowrap"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5" />
                             Receive GRN
@@ -727,7 +727,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
               <button
                 type="button"
                 onClick={() => setShowInvModal(true)}
-                className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#059669] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
+                className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#047857] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add Inventory Item
@@ -913,7 +913,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                         <button
                           type="button"
                           onClick={() => setForceNewBlueprint(false)}
-                          className="text-[11px] font-bold text-[#059669] dark:text-emerald-400 underline"
+                          className="text-[11px] font-bold text-[#047857] dark:text-emerald-400 underline"
                         >
                           Switch back to customer&apos;s saved blueprint
                         </button>
@@ -1126,7 +1126,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                   </button>
                   <button
                     type="submit"
-                    className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white"
+                    className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white"
                   >
                     {isRepeatCustomer && activeSavedBlueprint
                       ? `Confirm Repeat Order (${activeSavedBlueprint.blueprintCode})`
@@ -1193,7 +1193,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
           <div className="w-full max-w-lg rounded-xl border border-slate-200 bg-white text-slate-900 p-6 shadow-2xl space-y-4">
             <div className="flex items-start justify-between border-b-2 border-slate-900 pb-3">
               <div>
-                <p className="text-[11px] font-mono font-bold uppercase text-[#059669]">
+                <p className="text-[11px] font-mono font-bold uppercase text-[#047857]">
                   {db.settings.brandName} · Bag Production Blueprint
                 </p>
                 <h3 className="text-base font-bold">
@@ -1243,7 +1243,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#344767] hover:bg-[#1E293B] px-3.5 py-1.5 text-xs font-bold text-white"
+                className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] px-3.5 py-1.5 text-xs font-bold text-white"
               >
                 <Printer className="h-3.5 w-3.5" /> Print Blueprint
               </button>
@@ -1284,7 +1284,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                 >
                   Cancel
                 </button>
-                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white">
+                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white">
                   Post Payment
                 </button>
               </div>
@@ -1365,7 +1365,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="crystal-btn px-3.5 py-1.5 rounded-lg bg-[#344767] hover:bg-[#1E293B] text-xs font-bold text-white inline-flex items-center gap-1"
+                className="crystal-btn px-3.5 py-1.5 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-xs font-bold text-white inline-flex items-center gap-1"
               >
                 <Printer className="h-3.5 w-3.5" /> Print Challan
               </button>
@@ -1464,7 +1464,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                 >
                   Cancel
                 </button>
-                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white">
+                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white">
                   Save Raw Material
                 </button>
               </div>
@@ -1587,7 +1587,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
               </div>
               <div className="rounded-lg bg-slate-50/80 dark:bg-slate-900/70 px-3 py-2 text-xs font-mono flex justify-between">
                 <span>PO Total Value:</span>
-                <strong className="font-bold text-[#5E72E4] dark:text-blue-400">
+                <strong className="font-bold text-[#4F46E5] dark:text-blue-400">
                   {formatPKR((Number(poQty) || 0) * (Number(poUnitCost) || 0))}
                 </strong>
               </div>
@@ -1601,7 +1601,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white"
                 >
                   Issue Purchase Order
                 </button>
@@ -1708,7 +1708,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                 >
                   Cancel
                 </button>
-                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#5E72E4] hover:bg-[#324CDD] text-xs font-bold text-white">
+                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white">
                   Save Item
                 </button>
               </div>
