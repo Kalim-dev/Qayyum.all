@@ -1,28 +1,27 @@
 import React, { useMemo, useState } from 'react';
 import {
   CheckCircle2,
-  Layers,
+  Edit3,
   PackagePlus,
   Plus,
   Printer,
   Receipt,
-  RefreshCw,
-  Sparkles,
+  Trash2,
   X,
 } from 'lucide-react';
-import type {
-  BagLayoutBlueprint,
-  BagOrder,
-  BagStage,
-  GroupDatabase,
-  UserRole,
-} from '../types/erp';
-import {
-  findCustomerBlueprints,
-  formatDateLocalized,
-  formatPKR,
-} from '../utils/finance';
-import { BagBlueprintPreview } from './BagBlueprintPreview';
+import type { BagOrder, CustomerRecord, GroupDatabase, UserRole } from '../types/erp';
+import { formatDateLocalized, formatPKR } from '../utils/finance';
+
+type BagOrderEditableFields = {
+  customerName?: string;
+  customerPhone?: string;
+  bagType?: BagOrder['bagType'];
+  sizeSpec?: string;
+  gsm?: number;
+  quantity?: number;
+  ratePerUnit?: number;
+  deliveryDate?: string;
+};
 
 interface BagFactoryModuleProps {
   db: GroupDatabase;
@@ -31,30 +30,31 @@ interface BagFactoryModuleProps {
   onCreateOrder: (payload: {
     customerName: string;
     customerPhone: string;
-    bagType: string;
+    bagType: BagOrder['bagType'];
     sizeSpec: string;
     gsm: number;
     quantity: number;
     ratePerUnit: number;
     advancePaid: number;
-    blueprintId?: string;
-    forceNewBlueprint?: boolean;
-    blueprint?: {
-      widthIn: number;
-      heightIn: number;
-      gussetIn: number;
-      baseColor: string;
-      inkColor: string;
-      handleType: BagLayoutBlueprint['handleType'];
-      printText: string;
-      printPlacement: BagLayoutBlueprint['printPlacement'];
-      sidesPrinted: BagLayoutBlueprint['sidesPrinted'];
-      plateNo: string;
-      designNotes: string;
-    };
+    deliveryDate?: string;
   }) => Promise<void>;
-  onUpdateOrder: (orderId: string, payload: { status?: BagOrder['status']; addPayment?: number }) => Promise<void>;
-  onUpdateJobStage: (jobId: string, stage: BagStage, actualQty?: number, wastageQty?: number) => Promise<void>;
+  onUpdateOrder: (
+    orderId: string,
+    payload: BagOrderEditableFields & { status?: BagOrder['status']; addPayment?: number }
+  ) => Promise<void>;
+  onDeleteOrder: (orderId: string) => Promise<void>;
+  onAddCustomer: (payload: {
+    businessUnitId: string;
+    name: string;
+    phone: string;
+    address?: string;
+    notes?: string;
+  }) => Promise<void>;
+  onUpdateCustomer: (
+    id: string,
+    payload: { name: string; phone: string; address?: string; notes?: string }
+  ) => Promise<void>;
+  onDeleteCustomer: (id: string) => Promise<void>;
   onRestockMaterial: (materialId: string, addQty: number) => Promise<void>;
   onAddRawMaterial: (payload: {
     businessUnitId: string;
@@ -88,7 +88,12 @@ interface BagFactoryModuleProps {
   onReceivePurchaseOrder: (poId: string) => Promise<void>;
 }
 
-const BAG_STAGES: BagStage[] = ['Cutting', 'Printing', 'Stitching', 'Handle Fitting', 'Packing'];
+const BAG_TYPES: { value: BagOrder['bagType']; label: string }[] = [
+  { value: 'Non-Woven', label: 'Non-Woven' },
+  { value: 'Paper', label: 'Kraft Paper' },
+  { value: 'Plastic', label: 'Biodegradable Plastic' },
+  { value: 'Cloth', label: 'Cotton Cloth' },
+];
 
 export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
   db,
@@ -96,7 +101,10 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
   role,
   onCreateOrder,
   onUpdateOrder,
-  onUpdateJobStage,
+  onDeleteOrder,
+  onAddCustomer,
+  onUpdateCustomer,
+  onDeleteCustomer,
   onRestockMaterial,
   onAddRawMaterial,
   onAddInventoryItem,
@@ -104,8 +112,9 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
   onCreatePurchaseOrder,
   onReceivePurchaseOrder,
 }) => {
-  const [tab, setTab] = useState<'orders' | 'blueprints' | 'jobs' | 'materials' | 'inventory'>('orders');
+  const [tab, setTab] = useState<'orders' | 'customers' | 'materials' | 'inventory'>('orders');
   const [showOrderModal, setShowOrderModal] = useState(false);
+  const [showCustModal, setShowCustModal] = useState(false);
   const [showRawMatModal, setShowRawMatModal] = useState(false);
   const [showInvModal, setShowInvModal] = useState(false);
   const [showPoModal, setShowPoModal] = useState(false);
@@ -119,34 +128,31 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
   const [poUnitCost, setPoUnitCost] = useState('680');
 
   const [invoiceOrder, setInvoiceOrder] = useState<BagOrder | null>(null);
-  const [specBlueprint, setSpecBlueprint] = useState<BagLayoutBlueprint | null>(null);
   const [payOrderTarget, setPayOrderTarget] = useState<BagOrder | null>(null);
   const [payOrderAmt, setPayOrderAmt] = useState('');
 
-  // Order + Blueprint Designer state
+  // Order create/edit state
+  const [editingOrder, setEditingOrder] = useState<BagOrder | null>(null);
+  const [orderError, setOrderError] = useState('');
+  const [busy, setBusy] = useState(false);
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
-  const [bagType, setBagType] = useState<BagLayoutBlueprint['bagType']>('Non-Woven');
+  const [bagType, setBagType] = useState<BagOrder['bagType']>('Non-Woven');
+  const [sizeSpec, setSizeSpec] = useState('14x18x4 in');
   const [gsm, setGsm] = useState('80');
   const [quantity, setQuantity] = useState('10000');
   const [ratePerUnit, setRatePerUnit] = useState('40');
-  const [advancePaid, setAdvancePaid] = useState('150000');
+  const [advancePaid, setAdvancePaid] = useState('0');
+  const [deliveryDate, setDeliveryDate] = useState(
+    new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10)
+  );
 
-  const [selectedBlueprintId, setSelectedBlueprintId] = useState<string>('');
-  const [forceNewBlueprint, setForceNewBlueprint] = useState(false);
-
-  // Blueprint fields for 1st-time / new layout variant
-  const [bpWidth, setBpWidth] = useState('14');
-  const [bpHeight, setBpHeight] = useState('18');
-  const [bpGusset, setBpGusset] = useState('4');
-  const [bpHandle, setBpHandle] = useState<BagLayoutBlueprint['handleType']>('Loop');
-  const [bpBaseColor, setBpBaseColor] = useState('#14532d');
-  const [bpInkColor, setBpInkColor] = useState('#ffffff');
-  const [bpPrintText, setBpPrintText] = useState('');
-  const [bpPlacement, setBpPlacement] = useState<BagLayoutBlueprint['printPlacement']>('Center');
-  const [bpSides, setBpSides] = useState<BagLayoutBlueprint['sidesPrinted']>('Double Side');
-  const [bpPlateNo, setBpPlateNo] = useState('');
-  const [bpNotes, setBpNotes] = useState('');
+  // Customer directory modal state
+  const [editingCustomer, setEditingCustomer] = useState<CustomerRecord | null>(null);
+  const [custName, setCustName] = useState('');
+  const [custPhone, setCustPhone] = useState('');
+  const [custAddress, setCustAddress] = useState('');
+  const [custNotes, setCustNotes] = useState('');
 
   // Raw Material creation state
   const [rmSku, setRmSku] = useState('');
@@ -168,95 +174,153 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
   const [invSale, setInvSale] = useState('42');
 
   const canCreate = ['owner', 'manager', 'supervisor'].includes(role);
+  const canEdit = ['owner', 'manager', 'supervisor', 'accountant'].includes(role);
+  const canManageCustomers = ['owner', 'manager', 'supervisor', 'accountant', 'agent'].includes(role);
   const canRestock = ['owner', 'manager', 'supervisor', 'storekeeper'].includes(role);
   const bagMaterials = db.rawMaterials.filter((m) => m.businessUnitId === 'unit-bag');
   const bagInventory = (db.inventoryItems || []).filter((i) => i.businessUnitId === 'unit-bag');
-  const bagBlueprints = db.bagBlueprints || [];
+  const bagCustomers = useMemo(
+    () => (db.customers || []).filter((c) => c.businessUnitId === 'unit-bag'),
+    [db.customers]
+  );
   const inventoryCategories = (db.settings?.categories || []).filter((c) => c.scope === 'Inventory');
 
-  // Live first-time vs repeat customer blueprint lookup
-  const matchedBlueprints = useMemo(
-    () => findCustomerBlueprints(bagBlueprints, customerName, customerPhone),
-    [bagBlueprints, customerName, customerPhone]
-  );
+  const totals = useMemo(() => {
+    const orderValue = db.bagOrders.reduce((s, o) => s + o.totalAmount, 0);
+    const collected = db.bagOrders.reduce((s, o) => s + o.advancePaid, 0);
+    const profit = db.bagOrders.reduce(
+      (s, o) => s + (o.totalAmount - o.materialCost - o.laborOverheadCost),
+      0
+    );
+    return { orderValue, collected, due: Math.max(0, orderValue - collected), profit };
+  }, [db.bagOrders]);
 
-  const isRepeatCustomer = matchedBlueprints.length > 0 && !forceNewBlueprint;
-  const activeSavedBlueprint = isRepeatCustomer
-    ? matchedBlueprints.find((b) => b.id === selectedBlueprintId) || matchedBlueprints[0]
-    : null;
+  const openNewOrder = () => {
+    setEditingOrder(null);
+    setOrderError('');
+    setCustomerName('');
+    setCustomerPhone('');
+    setBagType('Non-Woven');
+    setSizeSpec('14x18x4 in');
+    setGsm('80');
+    setQuantity('10000');
+    setRatePerUnit('40');
+    setAdvancePaid('0');
+    setDeliveryDate(new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10));
+    setShowOrderModal(true);
+  };
 
-  const openNewOrderForBlueprint = (bp?: BagLayoutBlueprint) => {
-    if (bp) {
-      setCustomerName(bp.customerName);
-      setCustomerPhone(bp.customerPhone);
-      setSelectedBlueprintId(bp.id);
-      setForceNewBlueprint(false);
-      setBagType(bp.bagType);
-      setGsm(String(bp.gsm));
-    } else {
-      setCustomerName('');
-      setCustomerPhone('');
-      setSelectedBlueprintId('');
-      setForceNewBlueprint(false);
-      setBagType('Non-Woven');
-      setGsm('80');
-      setBpWidth('14');
-      setBpHeight('18');
-      setBpGusset('4');
-      setBpHandle('Loop');
-      setBpBaseColor('#14532d');
-      setBpInkColor('#ffffff');
-      setBpPrintText('');
-      setBpPlacement('Center');
-      setBpSides('Double Side');
-      setBpPlateNo('');
-      setBpNotes('');
-    }
+  const openEditOrder = (o: BagOrder) => {
+    setEditingOrder(o);
+    setOrderError('');
+    setCustomerName(o.customerName);
+    setCustomerPhone(o.customerPhone);
+    setBagType(o.bagType);
+    setSizeSpec(o.sizeSpec);
+    setGsm(String(o.gsm));
+    setQuantity(String(o.quantity));
+    setRatePerUnit(String(o.ratePerUnit));
+    setDeliveryDate(o.deliveryDate);
     setShowOrderModal(true);
   };
 
   const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    const w = Number(bpWidth) || 14;
-    const h = Number(bpHeight) || 18;
-    const g = Number(bpGusset) || 0;
-    await onCreateOrder({
-      customerName,
-      customerPhone,
-      bagType: activeSavedBlueprint ? activeSavedBlueprint.bagType : bagType,
-      sizeSpec: activeSavedBlueprint
-        ? `${activeSavedBlueprint.widthIn}x${activeSavedBlueprint.heightIn}${
-            activeSavedBlueprint.gussetIn > 0 ? `x${activeSavedBlueprint.gussetIn}` : ''
-          } in`
-        : `${w}x${h}${g > 0 ? `x${g}` : ''} in`,
-      gsm: Number(gsm) || activeSavedBlueprint?.gsm || 80,
-      quantity: Number(quantity) || 1000,
-      ratePerUnit: Number(ratePerUnit) || 35,
-      advancePaid: Number(advancePaid) || 0,
-      blueprintId: activeSavedBlueprint?.id,
-      forceNewBlueprint,
-      blueprint: activeSavedBlueprint
-        ? undefined
-        : {
-            widthIn: w,
-            heightIn: h,
-            gussetIn: g,
-            baseColor: bpBaseColor,
-            inkColor: bpInkColor,
-            handleType: bpHandle,
-            printText: bpPrintText.trim() || customerName.trim().toUpperCase(),
-            printPlacement: bpPlacement,
-            sidesPrinted: bpSides,
-            plateNo: bpPlateNo.trim() || `PLT-${String(bagBlueprints.length + 1).padStart(3, '0')}`,
-            designNotes: bpNotes.trim() || 'First-time customer master layout blueprint.',
-          },
-    });
-    setShowOrderModal(false);
-    setCustomerName('');
-    setCustomerPhone('');
-    setSelectedBlueprintId('');
-    setForceNewBlueprint(false);
+    setOrderError('');
+    setBusy(true);
+    try {
+      const payload: BagOrderEditableFields = {
+        customerName: customerName.trim(),
+        customerPhone: customerPhone.trim(),
+        bagType,
+        sizeSpec: sizeSpec.trim() || '14x18 in',
+        gsm: Number(gsm) || 80,
+        quantity: Number(quantity) || 1000,
+        ratePerUnit: Number(ratePerUnit) || 1,
+        deliveryDate,
+      };
+      if (editingOrder) {
+        await onUpdateOrder(editingOrder.id, payload);
+      } else {
+        await onCreateOrder({
+          ...payload,
+          customerName: payload.customerName || '',
+          customerPhone: payload.customerPhone || '',
+          bagType: payload.bagType || 'Non-Woven',
+          sizeSpec: payload.sizeSpec || '14x18 in',
+          gsm: payload.gsm || 80,
+          quantity: payload.quantity || 1000,
+          ratePerUnit: payload.ratePerUnit || 1,
+          advancePaid: Number(advancePaid) || 0,
+        });
+      }
+      setShowOrderModal(false);
+      setEditingOrder(null);
+    } catch (err) {
+      setOrderError((err as Error).message || 'Could not save order.');
+    } finally {
+      setBusy(false);
+    }
   };
+
+  const handleDeleteOrder = async (o: BagOrder) => {
+    const ok = window.confirm(
+      `Delete order ${o.orderNo} for ${o.customerName}? Collected payments (${formatPKR(o.advancePaid)}) will be reversed. This cannot be undone.`
+    );
+    if (!ok) return;
+    await onDeleteOrder(o.id);
+  };
+
+  const openNewCustomer = () => {
+    setEditingCustomer(null);
+    setCustName('');
+    setCustPhone('');
+    setCustAddress('');
+    setCustNotes('');
+    setShowCustModal(true);
+  };
+
+  const openEditCustomer = (c: CustomerRecord) => {
+    setEditingCustomer(c);
+    setCustName(c.name);
+    setCustPhone(c.phone);
+    setCustAddress(c.address || '');
+    setCustNotes(c.notes || '');
+    setShowCustModal(true);
+  };
+
+  const handleSubmitCustomer = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (editingCustomer) {
+      await onUpdateCustomer(editingCustomer.id, {
+        name: custName.trim(),
+        phone: custPhone.trim(),
+        address: custAddress.trim(),
+        notes: custNotes.trim(),
+      });
+    } else {
+      await onAddCustomer({
+        businessUnitId: 'unit-bag',
+        name: custName.trim(),
+        phone: custPhone.trim(),
+        address: custAddress.trim() || 'Lahore',
+        notes: custNotes.trim(),
+      });
+    }
+    setShowCustModal(false);
+    setEditingCustomer(null);
+  };
+
+  const handleDeleteCustomer = async (c: CustomerRecord) => {
+    const ok = window.confirm(
+      `Delete customer "${c.name}" from the Shopping Bag directory? Existing orders are kept.`
+    );
+    if (!ok) return;
+    await onDeleteCustomer(c.id);
+  };
+
+  const modalTotal = (Number(quantity) || 0) * (Number(ratePerUnit) || 0);
+  const modalPaid = editingOrder ? editingOrder.advancePaid : Number(advancePaid) || 0;
 
   return (
     <div className="space-y-5">
@@ -264,9 +328,8 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
         <div className="inline-flex flex-wrap items-center rounded-xl bg-[#F1F5F9] dark:bg-[#0B1226] border border-[#E2E8F0] dark:border-white/10 p-1 gap-1">
           {(
             [
-              ['orders', `Orders & Costing (${db.bagOrders.length})`],
-              ['blueprints', `Layout Blueprints (${bagBlueprints.length})`],
-              ['jobs', `Job Cards (${db.bagJobCards.length})`],
+              ['orders', `Orders (${db.bagOrders.length})`],
+              ['customers', `Customers (${bagCustomers.length})`],
               ['materials', `Raw Material & PO (${bagMaterials.length})`],
               ['inventory', `Finished Inventory (${bagInventory.length})`],
             ] as const
@@ -286,271 +349,262 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
           ))}
         </div>
 
-        {canCreate && (
+        {tab === 'orders' && canCreate && (
           <button
             type="button"
-            onClick={() => openNewOrderForBlueprint()}
+            onClick={openNewOrder}
             className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap shadow-xs"
           >
             <Plus className="h-3.5 w-3.5" />
             New Bag Order
           </button>
         )}
+        {tab === 'customers' && canManageCustomers && (
+          <button
+            type="button"
+            onClick={openNewCustomer}
+            className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#047857] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap shadow-xs"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Add Customer
+          </button>
+        )}
       </div>
 
-      {/* Tab 1: Orders & Costing */}
+      {/* TAB: Orders */}
       {tab === 'orders' && (
-        <div className="crystal-card overflow-x-auto rounded-xl">
-          <table className="w-full text-left text-xs">
-            <thead className="crystal-card-header text-slate-800 dark:text-slate-100 font-bold">
-              <tr>
-                <th className="px-4 py-3 font-bold">Order & Customer</th>
-                <th className="px-4 py-3 font-bold">Layout Blueprint</th>
-                <th className="px-4 py-3 font-bold">Bag Spec</th>
-                <th className="px-4 py-3 font-bold text-right">Order Value / Paid</th>
-                <th className="px-4 py-3 font-bold text-right">Est. Profit</th>
-                <th className="px-4 py-3 font-bold">Status</th>
-                <th className="px-4 py-3 font-bold text-right">Invoice & Payment</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/80 font-normal">
-              {db.bagOrders.map((o) => {
-                const profit = o.totalAmount - o.materialCost - o.laborOverheadCost;
-                const due = Math.max(0, o.totalAmount - o.advancePaid);
-                const linkedBp = bagBlueprints.find((b) => b.id === o.blueprintId);
-                return (
-                  <tr key={o.id} className="hover:bg-blue-50/40 dark:hover:bg-slate-800/30 transition-colors">
-                    <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">
-                      {o.orderNo} · {o.customerName}
-                      <span className="block text-[11px] font-normal text-slate-500">
-                        Due {formatDateLocalized(o.deliveryDate, hijri)} · {o.customerPhone}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3">
-                      {linkedBp ? (
-                        <button
-                          type="button"
-                          onClick={() => setSpecBlueprint(linkedBp)}
-                          className="crystal-btn inline-flex items-center gap-1 rounded-md border border-slate-200/80 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 px-2 py-1 text-[11px] font-mono font-bold hover:border-[#0F766E] whitespace-nowrap"
-                        >
-                          <Layers className="h-3 w-3 text-[#0F766E]" />
-                          {linkedBp.blueprintCode}
-                          <span className="text-[10px] font-sans font-normal text-slate-500">
-                            · {o.isRepeatBlueprint ? 'Repeat' : '1st Order'}
+        <div className="space-y-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="crystal-card crystal-hover rounded-xl p-3.5">
+              <p className="text-[11px] font-bold uppercase text-slate-500">Total Orders</p>
+              <p className="mt-1 text-lg font-bold font-mono text-slate-900 dark:text-white">
+                {db.bagOrders.length}
+              </p>
+            </div>
+            <div className="crystal-card crystal-hover rounded-xl p-3.5">
+              <p className="text-[11px] font-bold uppercase text-slate-500">Order Value</p>
+              <p className="mt-1 text-lg font-bold font-mono text-slate-900 dark:text-white">
+                {formatPKR(totals.orderValue)}
+              </p>
+            </div>
+            <div className="crystal-card crystal-hover rounded-xl p-3.5">
+              <p className="text-[11px] font-bold uppercase text-slate-500">Collected / Due</p>
+              <p className="mt-1 text-lg font-bold font-mono text-[#047857] dark:text-emerald-400">
+                {formatPKR(totals.collected)}
+              </p>
+              <p className="text-[11px] font-bold text-amber-700 dark:text-amber-400 font-mono">
+                Due: {formatPKR(totals.due)}
+              </p>
+            </div>
+            <div className="crystal-card crystal-hover rounded-xl p-3.5">
+              <p className="text-[11px] font-bold uppercase text-slate-500">Est. Profit</p>
+              <p className="mt-1 text-lg font-bold font-mono text-[#047857] dark:text-emerald-400">
+                {formatPKR(totals.profit)}
+              </p>
+            </div>
+          </div>
+
+          <div className="crystal-card overflow-x-auto rounded-xl">
+            <table className="w-full text-left text-xs">
+              <thead className="crystal-card-header text-slate-800 dark:text-slate-100 font-bold">
+                <tr>
+                  <th className="px-4 py-3 font-bold">Order &amp; Customer</th>
+                  <th className="px-4 py-3 font-bold">Bag Spec</th>
+                  <th className="px-4 py-3 font-bold text-right">Order Value / Paid</th>
+                  <th className="px-4 py-3 font-bold text-right">Est. Profit</th>
+                  <th className="px-4 py-3 font-bold">Status</th>
+                  <th className="px-4 py-3 font-bold text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/80 font-normal">
+                {db.bagOrders.map((o) => {
+                  const profit = o.totalAmount - o.materialCost - o.laborOverheadCost;
+                  const due = Math.max(0, o.totalAmount - o.advancePaid);
+                  return (
+                    <tr key={o.id} className="hover:bg-blue-50/40 dark:hover:bg-slate-800/30 transition-colors">
+                      <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">
+                        {o.orderNo} · {o.customerName}
+                        <span className="block text-[11px] font-normal text-slate-500">
+                          Due {formatDateLocalized(o.deliveryDate, hijri)} · {o.customerPhone}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
+                        {o.bagType} · {o.sizeSpec} · {o.gsm} GSM
+                        <span className="block text-[11px] text-slate-500 font-mono">
+                          {o.quantity.toLocaleString()} × {formatPKR(o.ratePerUnit)}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-slate-900 dark:text-white">
+                        {formatPKR(o.totalAmount)}
+                        <span className="block text-[11px] font-normal text-[#047857] dark:text-emerald-400">
+                          Paid: {formatPKR(o.advancePaid)}
+                        </span>
+                        {due > 0 && (
+                          <span className="block text-[11px] font-bold text-amber-700 dark:text-amber-400">
+                            Due: {formatPKR(due)}
                           </span>
-                        </button>
-                      ) : (
-                        <span className="text-[11px] text-slate-400">—</span>
-                      )}
-                    </td>
-                    <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
-                      {o.bagType} · {o.sizeSpec} · {o.gsm} GSM
-                      <span className="block text-[11px] text-slate-500">
-                        {o.quantity.toLocaleString()} × {o.ratePerUnit} · {o.handleType}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-slate-900 dark:text-white">
-                      {formatPKR(o.totalAmount)}
-                      <span className="block text-[11px] font-normal text-[#047857] dark:text-emerald-400">
-                        Paid: {formatPKR(o.advancePaid)}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-[#047857] dark:text-emerald-400">
-                      {formatPKR(profit)}
-                    </td>
-                    <td className="px-4 py-3">
-                      <select
-                        aria-label={`Order status for ${o.orderNo}`}
-                        value={o.status}
-                        disabled={!canCreate}
-                        onChange={(e) =>
-                          onUpdateOrder(o.id, { status: e.target.value as BagOrder['status'] })
-                        }
-                        className="rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-1 text-xs font-bold"
-                      >
-                        <option value="Quoted">Quoted</option>
-                        <option value="In Production">In Production</option>
-                        <option value="Ready">Ready</option>
-                        <option value="Delivered">Delivered</option>
-                      </select>
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <div className="inline-flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setInvoiceOrder(o)}
-                          className="crystal-btn inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 px-2.5 py-1 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+                        )}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-[#047857] dark:text-emerald-400">
+                        {formatPKR(profit)}
+                      </td>
+                      <td className="px-4 py-3">
+                        <select
+                          aria-label={`Order status for ${o.orderNo}`}
+                          value={o.status}
+                          disabled={!canEdit}
+                          onChange={(e) =>
+                            onUpdateOrder(o.id, { status: e.target.value as BagOrder['status'] })
+                          }
+                          className="rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-1 text-xs font-bold"
                         >
-                          <Printer className="h-3 w-3" />
-                          Challan
-                        </button>
-                        {canCreate && due > 0 && (
+                          <option value="Quoted">Quoted</option>
+                          <option value="In Production">In Production</option>
+                          <option value="Ready">Ready</option>
+                          <option value="Delivered">Delivered</option>
+                        </select>
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <div className="inline-flex flex-wrap items-center justify-end gap-1.5">
+                          {canEdit && (
+                            <button
+                              type="button"
+                              onClick={() => openEditOrder(o)}
+                              className="crystal-btn inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 px-2.5 py-1 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+                            >
+                              <Edit3 className="h-3 w-3" />
+                              Edit
+                            </button>
+                          )}
                           <button
                             type="button"
-                            onClick={() => {
-                              setPayOrderTarget(o);
-                              setPayOrderAmt(String(due));
-                            }}
-                            className="crystal-btn inline-flex items-center gap-1 rounded-md bg-[#4F46E5] hover:bg-[#4338CA] px-2.5 py-1 text-xs text-white font-bold whitespace-nowrap"
+                            onClick={() => setInvoiceOrder(o)}
+                            className="crystal-btn inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 px-2.5 py-1 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
                           >
-                            <Receipt className="h-3 w-3" />
-                            Collect
+                            <Printer className="h-3 w-3" />
+                            Challan
                           </button>
-                        )}
-                      </div>
+                          {canEdit && due > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setPayOrderTarget(o);
+                                setPayOrderAmt(String(due));
+                              }}
+                              className="crystal-btn inline-flex items-center gap-1 rounded-md bg-[#4F46E5] hover:bg-[#4338CA] px-2.5 py-1 text-xs text-white font-bold whitespace-nowrap"
+                            >
+                              <Receipt className="h-3 w-3" />
+                              Collect
+                            </button>
+                          )}
+                          {canEdit && (
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteOrder(o)}
+                              className="crystal-btn inline-flex items-center gap-1 rounded-md border border-red-200 dark:border-red-900 px-2.5 py-1 text-xs font-bold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 whitespace-nowrap"
+                            >
+                              <Trash2 className="h-3 w-3" />
+                              Delete
+                            </button>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+                {db.bagOrders.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="px-4 py-8 text-center text-xs text-slate-500">
+                      No shopping bag orders yet. Click &quot;New Bag Order&quot; to create one.
                     </td>
                   </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      {/* Tab 2: Master Customer Layout Blueprints Library */}
-      {tab === 'blueprints' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          {bagBlueprints.map((bp) => (
-            <div
-              key={bp.id}
-              className="crystal-card crystal-hover rounded-xl p-4 flex flex-col justify-between gap-3"
-            >
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <p className="text-[11px] font-mono font-bold text-[#0F766E] dark:text-teal-400">
-                      {bp.blueprintCode} · {bp.version}
-                    </p>
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                      {bp.customerName}
-                    </h3>
-                    <p className="text-[11px] font-normal text-slate-500">{bp.customerPhone}</p>
-                  </div>
-                  <span className="rounded-md bg-blue-50/80 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono font-bold text-[#4F46E5] dark:text-blue-300">
-                    Used {bp.usageCount}x
-                  </span>
-                </div>
-
-                <BagBlueprintPreview
-                  widthIn={bp.widthIn}
-                  heightIn={bp.heightIn}
-                  gussetIn={bp.gussetIn}
-                  baseColor={bp.baseColor}
-                  inkColor={bp.inkColor}
-                  handleType={bp.handleType}
-                  printText={bp.printText}
-                  printPlacement={bp.printPlacement}
-                  sidesPrinted={bp.sidesPrinted}
-                  blueprintCode={bp.blueprintCode}
-                  plateNo={bp.plateNo}
-                  bagType={bp.bagType}
-                  gsm={bp.gsm}
-                  compact
-                />
-
-                <p className="text-[11px] text-slate-600 dark:text-slate-400">
-                  {bp.bagType} · {bp.gsm} GSM · {bp.handleType} · Plate <span className="font-mono">{bp.plateNo}</span>
-                </p>
-              </div>
-
-              <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800">
-                <button
-                  type="button"
-                  onClick={() => setSpecBlueprint(bp)}
-                  className="crystal-btn inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800"
-                >
-                  <Printer className="h-3 w-3" />
-                  Print Spec
-                </button>
-                {canCreate && (
-                  <button
-                    type="button"
-                    onClick={() => openNewOrderForBlueprint(bp)}
-                    className="crystal-btn inline-flex items-center gap-1 rounded-md bg-[#047857] px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
-                  >
-                    <RefreshCw className="h-3 w-3" />
-                    Repeat Order
-                  </button>
                 )}
-              </div>
-            </div>
-          ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
-      {/* Tab 3: Production Job Cards */}
-      {tab === 'jobs' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {db.bagJobCards.map((job) => {
-            const pct = Math.min(100, Math.round((job.actualQty / Math.max(1, job.plannedQty)) * 100));
-            return (
-              <div
-                key={job.id}
-                className="crystal-card crystal-hover rounded-xl p-5 space-y-3"
-              >
-                <div className="flex items-start justify-between">
-                  <div>
-                    <p className="text-xs font-mono text-slate-500">
-                      {job.jobNo} · {job.shiftLeader}
-                    </p>
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">
-                      {job.customerName}
-                    </h3>
-                  </div>
-                  {job.delayed && (
-                    <span className="text-xs font-bold text-red-600 dark:text-red-400">Delayed</span>
-                  )}
-                </div>
-
-                <div className="flex items-center justify-between text-xs font-mono tabular-nums">
-                  <span>
-                    Output: {job.actualQty.toLocaleString()} / {job.plannedQty.toLocaleString()} ({pct}%)
-                  </span>
-                  <span className="text-amber-700 dark:text-amber-400">Wastage: {job.wastageQty} pcs</span>
-                </div>
-
-                <div className="h-2 w-full rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
-                  <div className="h-full bg-[#0F766E]" style={{ width: `${pct}%` }} />
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800">
-                  {canCreate && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onUpdateJobStage(
-                          job.id,
-                          job.stage,
-                          Math.min(job.plannedQty, job.actualQty + 1000),
-                          job.wastageQty + 15
-                        )
-                      }
-                      className="crystal-btn rounded-md border border-slate-200 dark:border-slate-700 px-2.5 py-1 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
-                    >
-                      +1,000 Output Log
-                    </button>
-                  )}
-                  <select
-                    aria-label={`Stage for ${job.jobNo}`}
-                    value={job.stage}
-                    disabled={!canCreate}
-                    onChange={(e) => onUpdateJobStage(job.id, e.target.value as BagStage)}
-                    className="rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1 text-xs font-bold"
-                  >
-                    {BAG_STAGES.map((st) => (
-                      <option key={st} value={st}>
-                        {st}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            );
-          })}
+      {/* TAB: Customers */}
+      {tab === 'customers' && (
+        <div className="space-y-4">
+          <div className="crystal-card overflow-x-auto rounded-xl">
+            <table className="w-full text-left text-xs">
+              <thead className="crystal-card-header text-slate-800 dark:text-slate-100 font-bold">
+                <tr>
+                  <th className="px-4 py-3 font-bold">Customer</th>
+                  <th className="px-4 py-3 font-bold">Phone &amp; Address</th>
+                  <th className="px-4 py-3 font-bold">Notes</th>
+                  <th className="px-4 py-3 font-bold text-right">Orders / Value</th>
+                  <th className="px-4 py-3 font-bold text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/80 font-normal">
+                {bagCustomers.map((c) => {
+                  const custOrders = db.bagOrders.filter(
+                    (o) => o.customerName.trim().toLowerCase() === c.name.trim().toLowerCase()
+                  );
+                  const custValue = custOrders.reduce((s, o) => s + o.totalAmount, 0);
+                  return (
+                    <tr key={c.id} className="hover:bg-blue-50/40 dark:hover:bg-slate-800/30 transition-colors">
+                      <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">
+                        {c.name}
+                        <span className="block text-[11px] font-mono font-normal text-slate-500">
+                          {c.customerCode || c.id}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
+                        {c.phone}
+                        <span className="block text-[11px] font-normal text-slate-500">{c.address}</span>
+                      </td>
+                      <td className="px-4 py-3 text-slate-600 dark:text-slate-400 max-w-[220px] truncate">
+                        {c.notes || '—'}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-slate-900 dark:text-white">
+                        {custOrders.length}
+                        <span className="block text-[11px] font-normal text-slate-500">
+                          {formatPKR(custValue)}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 text-right whitespace-nowrap space-x-1.5">
+                        {canManageCustomers && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => openEditCustomer(c)}
+                              className="crystal-btn inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 px-2.5 py-1 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800"
+                            >
+                              <Edit3 className="h-3 w-3" />
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteCustomer(c)}
+                              className="crystal-btn inline-flex items-center gap-1 rounded-md border border-red-200 dark:border-red-900 px-2.5 py-1 text-xs font-bold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40"
+                            >
+                              <Trash2 className="h-3 w-3" />
+                              Delete
+                            </button>
+                          </>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+                {bagCustomers.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="px-4 py-8 text-center text-xs text-slate-500">
+                      No bag factory customers yet. They are added automatically with the first order, or click &quot;Add Customer&quot;.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
-      {/* Tab 4: Raw Material, BOM & Purchase Orders (GRN) */}
+      {/* TAB: Raw Material, BOM & Purchase Orders (GRN) */}
       {tab === 'materials' && (
         <div className="space-y-5">
           {canRestock && (
@@ -577,7 +631,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
             <table className="w-full text-left text-xs">
               <thead className="crystal-card-header text-slate-800 dark:text-slate-100 font-bold">
                 <tr>
-                  <th className="px-4 py-3 font-bold">SKU & Raw Material</th>
+                  <th className="px-4 py-3 font-bold">SKU &amp; Raw Material</th>
                   <th className="px-4 py-3 font-bold">Supplier</th>
                   <th className="px-4 py-3 font-bold text-right">Stock on Hand</th>
                   <th className="px-4 py-3 font-bold text-right">Reorder Level</th>
@@ -623,6 +677,13 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                     </tr>
                   );
                 })}
+                {bagMaterials.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="px-4 py-6 text-center text-xs text-slate-500">
+                      No raw materials yet.
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>
@@ -719,7 +780,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
         </div>
       )}
 
-      {/* Tab 5: Finished Bags Inventory */}
+      {/* TAB: Finished Bags Inventory */}
       {tab === 'inventory' && (
         <div className="space-y-3">
           {canRestock && (
@@ -738,7 +799,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
             <table className="w-full text-left text-xs">
               <thead className="crystal-card-header text-slate-800 dark:text-slate-100 font-bold">
                 <tr>
-                  <th className="px-4 py-3 font-bold">SKU & Item</th>
+                  <th className="px-4 py-3 font-bold">SKU &amp; Item</th>
                   <th className="px-4 py-3 font-bold">Category</th>
                   <th className="px-4 py-3 font-bold text-right">Stock Qty</th>
                   <th className="px-4 py-3 font-bold text-right">Cost / Sale Rate</th>
@@ -781,329 +842,175 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                     </td>
                   </tr>
                 ))}
+                {bagInventory.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="px-4 py-6 text-center text-xs text-slate-500">
+                      No finished bag inventory items yet.
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>
         </div>
       )}
 
-      {/* New Bag Order + First-Time vs Repeat Customer Layout Blueprint Modal */}
+      {/* New / Edit Bag Order Modal */}
       {showOrderModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 overflow-y-auto">
-          <div className="crystal-card w-full max-w-3xl rounded-xl p-6 shadow-2xl my-8">
+          <div className="crystal-card w-full max-w-xl rounded-xl p-6 shadow-2xl my-8">
             <div className="flex items-center justify-between border-b border-slate-200/70 dark:border-slate-800 pb-3">
               <div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                  New Shopping Bag Order & Layout Blueprint
+                  {editingOrder ? `Edit Order ${editingOrder.orderNo}` : 'New Shopping Bag Order'}
                 </h3>
                 <p className="text-[11px] text-slate-500">
-                  1st-time customers get a custom layout blueprint designed & saved; repeat orders automatically reuse their blueprint.
+                  Customer, quantity, rate and delivery details. Profit is estimated from standard material and labour cost.
                 </p>
               </div>
               <button
                 type="button"
                 aria-label="Close bag order modal"
-                onClick={() => setShowOrderModal(false)}
+                onClick={() => {
+                  setShowOrderModal(false);
+                  setEditingOrder(null);
+                }}
                 className="p-1 text-slate-400 hover:text-slate-800 dark:hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSubmitOrder} className="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-5">
-              {/* Left 7 columns: Customer Lookup & Order Inputs */}
-              <div className="lg:col-span-7 space-y-3">
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label htmlFor="bag-cust" className="block text-xs font-bold mb-1">
-                      Customer / Brand Name
-                    </label>
-                    <input
-                      id="bag-cust"
-                      type="text"
-                      list="bag-existing-customers"
-                      required
-                      value={customerName}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        setCustomerName(val);
-                        const match = findCustomerBlueprints(bagBlueprints, val, '');
-                        if (match.length > 0 && !customerPhone) {
-                          setCustomerPhone(match[0].customerPhone);
-                        }
-                      }}
-                      placeholder="Type new or existing brand..."
-                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
-                    />
-                    <datalist id="bag-existing-customers">
-                      {Array.from(
-                        new Set([
-                          ...bagBlueprints.map((b) => b.customerName),
-                          ...(db.customers || [])
-                            .filter((c) => c.businessUnitId === 'unit-bag')
-                            .map((c) => c.name),
-                        ])
-                      ).map((name) => (
-                        <option key={name} value={name} />
-                      ))}
-                    </datalist>
-                  </div>
-                  <div>
-                    <label htmlFor="bag-phone" className="block text-xs font-bold mb-1">
-                      Phone
-                    </label>
-                    <input
-                      id="bag-phone"
-                      type="text"
-                      value={customerPhone}
-                      onChange={(e) => setCustomerPhone(e.target.value)}
-                      placeholder="+92-300-..."
-                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
-                    />
-                  </div>
+            {orderError && (
+              <div className="mt-3 rounded-lg border border-red-300 bg-red-50 dark:bg-red-950/40 px-3 py-2 text-xs font-bold text-red-700 dark:text-red-300">
+                {orderError}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmitOrder} className="mt-4 space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="bag-cust" className="block text-xs font-bold mb-1">
+                    Customer / Brand Name *
+                  </label>
+                  <input
+                    id="bag-cust"
+                    type="text"
+                    list="bag-existing-customers"
+                    required
+                    value={customerName}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setCustomerName(val);
+                      if (!customerPhone) {
+                        const match = bagCustomers.find(
+                          (c) => c.name.trim().toLowerCase() === val.trim().toLowerCase()
+                        );
+                        if (match) setCustomerPhone(match.phone);
+                      }
+                    }}
+                    placeholder="Type new or existing brand..."
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
+                  />
+                  <datalist id="bag-existing-customers">
+                    {bagCustomers.map((c) => (
+                      <option key={c.id} value={c.name} />
+                    ))}
+                  </datalist>
                 </div>
+                <div>
+                  <label htmlFor="bag-phone" className="block text-xs font-bold mb-1">
+                    Phone
+                  </label>
+                  <input
+                    id="bag-phone"
+                    type="text"
+                    value={customerPhone}
+                    onChange={(e) => setCustomerPhone(e.target.value)}
+                    placeholder="+92-300-..."
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
+                  />
+                </div>
+              </div>
 
-                {/* Blueprint Detection Status Banner */}
-                {customerName.trim().length >= 2 && (
-                  isRepeatCustomer && activeSavedBlueprint ? (
-                    <div className="rounded-lg border border-emerald-600/30 bg-emerald-600/10 p-3 space-y-2">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">
-                          <CheckCircle2 className="h-4 w-4 shrink-0" />
-                          <span>
-                            Repeat Customer Detected — Reusing Saved Layout Blueprint ({activeSavedBlueprint.blueprintCode})
-                          </span>
-                        </div>
-                      </div>
-                      {matchedBlueprints.length > 1 && (
-                        <select
-                          aria-label="Select saved blueprint"
-                          value={activeSavedBlueprint.id}
-                          onChange={(e) => setSelectedBlueprintId(e.target.value)}
-                          className="w-full rounded border border-emerald-600/30 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs"
-                        >
-                          {matchedBlueprints.map((bp) => (
-                            <option key={bp.id} value={bp.id}>
-                              {bp.blueprintCode} — {bp.bagType} {bp.widthIn}x{bp.heightIn}&quot; (Used {bp.usageCount}x)
-                            </option>
-                          ))}
-                        </select>
-                      )}
-                      <label className="flex items-center gap-2 text-[11px] font-bold text-slate-700 dark:text-slate-300">
-                        <input
-                          type="checkbox"
-                          checked={forceNewBlueprint}
-                          onChange={(e) => setForceNewBlueprint(e.target.checked)}
-                        />
-                        Need a new bag size/design? Create a new layout variant instead
-                      </label>
-                    </div>
-                  ) : (
-                    <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 space-y-1">
-                      <div className="flex items-center gap-1.5 text-xs font-bold text-amber-800 dark:text-amber-300">
-                        <Sparkles className="h-4 w-4 shrink-0" />
-                        <span>
-                          First-Time Customer — Design Layout Blueprint Required
-                        </span>
-                      </div>
-                      <p className="text-[11px] font-normal text-slate-600 dark:text-slate-400">
-                        Configure the bag dimensions, handle, ink & print plate below. This blueprint will be archived and reused on all future orders.
-                      </p>
-                      {matchedBlueprints.length > 0 && (
-                        <button
-                          type="button"
-                          onClick={() => setForceNewBlueprint(false)}
-                          className="text-[11px] font-bold text-[#047857] dark:text-emerald-400 underline"
-                        >
-                          Switch back to customer&apos;s saved blueprint
-                        </button>
-                      )}
-                    </div>
-                  )
-                )}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label htmlFor="bag-type" className="block text-xs font-bold mb-1">
+                    Bag Type
+                  </label>
+                  <select
+                    id="bag-type"
+                    value={bagType}
+                    onChange={(e) => setBagType(e.target.value as BagOrder['bagType'])}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs font-bold"
+                  >
+                    {BAG_TYPES.map((t) => (
+                      <option key={t.value} value={t.value}>
+                        {t.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="bag-size" className="block text-xs font-bold mb-1">
+                    Size
+                  </label>
+                  <input
+                    id="bag-size"
+                    type="text"
+                    value={sizeSpec}
+                    onChange={(e) => setSizeSpec(e.target.value)}
+                    placeholder="14x18x4 in"
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs font-mono"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="bag-gsm" className="block text-xs font-bold mb-1">
+                    GSM
+                  </label>
+                  <input
+                    id="bag-gsm"
+                    type="number"
+                    value={gsm}
+                    onChange={(e) => setGsm(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs font-mono"
+                  />
+                </div>
+              </div>
 
-                {/* Inline Blueprint Designer (only shown when designing new/1st-time blueprint) */}
-                {(!isRepeatCustomer || !activeSavedBlueprint) && (
-                  <div className="rounded-lg border border-slate-200 dark:border-slate-700 p-3 space-y-2.5 bg-slate-50/70 dark:bg-slate-950/50">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                      Layout Blueprint Specifications
-                    </p>
-                    <div className="grid grid-cols-4 gap-2">
-                      <div>
-                        <label htmlFor="bp-type" className="block text-[11px] mb-1">Material</label>
-                        <select
-                          id="bp-type"
-                          value={bagType}
-                          onChange={(e) => setBagType(e.target.value as BagLayoutBlueprint['bagType'])}
-                          className="w-full rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5 text-xs"
-                        >
-                          <option value="Non-Woven">Non-Woven</option>
-                          <option value="Paper">Kraft Paper</option>
-                          <option value="Plastic">Biodeg. Plastic</option>
-                          <option value="Cloth">Cotton Cloth</option>
-                        </select>
-                      </div>
-                      <div>
-                        <label htmlFor="bp-w" className="block text-[11px] mb-1">Width (in)</label>
-                        <input
-                          id="bp-w"
-                          type="number"
-                          min={4}
-                          max={40}
-                          value={bpWidth}
-                          onChange={(e) => setBpWidth(e.target.value)}
-                          className="w-full rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5 text-xs font-mono"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="bp-h" className="block text-[11px] mb-1">Height (in)</label>
-                        <input
-                          id="bp-h"
-                          type="number"
-                          min={4}
-                          max={40}
-                          value={bpHeight}
-                          onChange={(e) => setBpHeight(e.target.value)}
-                          className="w-full rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5 text-xs font-mono"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="bp-g" className="block text-[11px] mb-1">Gusset (in)</label>
-                        <input
-                          id="bp-g"
-                          type="number"
-                          min={0}
-                          max={16}
-                          value={bpGusset}
-                          onChange={(e) => setBpGusset(e.target.value)}
-                          className="w-full rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5 text-xs font-mono"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-2">
-                      <div>
-                        <label htmlFor="bp-handle" className="block text-[11px] mb-1">Handle Type</label>
-                        <select
-                          id="bp-handle"
-                          value={bpHandle}
-                          onChange={(e) => setBpHandle(e.target.value as BagLayoutBlueprint['handleType'])}
-                          className="w-full rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5 text-xs"
-                        >
-                          <option value="Loop">Loop Handle</option>
-                          <option value="D-Cut">D-Cut</option>
-                          <option value="Twisted Paper">Twisted Paper</option>
-                          <option value="Die-Cut">Die-Cut</option>
-                        </select>
-                      </div>
-                      <div>
-                        <label htmlFor="bp-base-col" className="block text-[11px] mb-1">Bag Color</label>
-                        <input
-                          id="bp-base-col"
-                          type="color"
-                          value={bpBaseColor}
-                          onChange={(e) => setBpBaseColor(e.target.value)}
-                          className="w-full h-8 rounded border border-slate-300 dark:border-slate-700 bg-white px-1 cursor-pointer"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="bp-ink-col" className="block text-[11px] mb-1">Print Ink</label>
-                        <input
-                          id="bp-ink-col"
-                          type="color"
-                          value={bpInkColor}
-                          onChange={(e) => setBpInkColor(e.target.value)}
-                          className="w-full h-8 rounded border border-slate-300 dark:border-slate-700 bg-white px-1 cursor-pointer"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-2">
-                      <div>
-                        <label htmlFor="bp-text" className="block text-[11px] mb-1">Printed Text</label>
-                        <input
-                          id="bp-text"
-                          type="text"
-                          value={bpPrintText}
-                          onChange={(e) => setBpPrintText(e.target.value)}
-                          placeholder={customerName ? customerName.toUpperCase() : 'BRAND TEXT'}
-                          className="w-full rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5 text-xs"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="bp-place" className="block text-[11px] mb-1">Placement</label>
-                        <select
-                          id="bp-place"
-                          value={bpPlacement}
-                          onChange={(e) =>
-                            setBpPlacement(e.target.value as BagLayoutBlueprint['printPlacement'])
-                          }
-                          className="w-full rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5 text-xs"
-                        >
-                          <option value="Center">Center</option>
-                          <option value="Top Crest">Top Crest</option>
-                          <option value="Full Pattern">Full Pattern</option>
-                        </select>
-                      </div>
-                      <div>
-                        <label htmlFor="bp-plate" className="block text-[11px] mb-1">Cylinder / Plate #</label>
-                        <input
-                          id="bp-plate"
-                          type="text"
-                          value={bpPlateNo}
-                          onChange={(e) => setBpPlateNo(e.target.value)}
-                          placeholder="Auto / PLT-004"
-                          className="w-full rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5 text-xs font-mono"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                <div className="grid grid-cols-4 gap-2">
-                  <div>
-                    <label htmlFor="bag-gsm" className="block text-xs font-bold mb-1">
-                      GSM
-                    </label>
-                    <input
-                      id="bag-gsm"
-                      type="number"
-                      value={gsm}
-                      onChange={(e) => setGsm(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs font-mono"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="bag-qty" className="block text-xs font-bold mb-1">
-                      Quantity
-                    </label>
-                    <input
-                      id="bag-qty"
-                      type="number"
-                      min={100}
-                      required
-                      value={quantity}
-                      onChange={(e) => setQuantity(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs font-mono"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="bag-rate" className="block text-xs font-bold mb-1">
-                      Rate (PKR)
-                    </label>
-                    <input
-                      id="bag-rate"
-                      type="number"
-                      min={1}
-                      required
-                      value={ratePerUnit}
-                      onChange={(e) => setRatePerUnit(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs font-mono"
-                    />
-                  </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div>
+                  <label htmlFor="bag-qty" className="block text-xs font-bold mb-1">
+                    Quantity
+                  </label>
+                  <input
+                    id="bag-qty"
+                    type="number"
+                    min={100}
+                    required
+                    value={quantity}
+                    onChange={(e) => setQuantity(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs font-mono"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="bag-rate" className="block text-xs font-bold mb-1">
+                    Rate (PKR)
+                  </label>
+                  <input
+                    id="bag-rate"
+                    type="number"
+                    min={1}
+                    required
+                    value={ratePerUnit}
+                    onChange={(e) => setRatePerUnit(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs font-mono"
+                  />
+                </div>
+                {!editingOrder && (
                   <div>
                     <label htmlFor="bag-adv" className="block text-xs font-bold mb-1">
-                      Advance
+                      Advance Paid
                     </label>
                     <input
                       id="bag-adv"
@@ -1114,140 +1021,145 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                       className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs font-mono"
                     />
                   </div>
-                </div>
-
-                <div className="flex justify-end gap-2 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowOrderModal(false)}
-                    className="crystal-btn px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white"
-                  >
-                    {isRepeatCustomer && activeSavedBlueprint
-                      ? `Confirm Repeat Order (${activeSavedBlueprint.blueprintCode})`
-                      : 'Save Blueprint & Create 1st Order'}
-                  </button>
+                )}
+                <div>
+                  <label htmlFor="bag-delivery" className="block text-xs font-bold mb-1">
+                    Delivery Date
+                  </label>
+                  <input
+                    id="bag-delivery"
+                    type="date"
+                    value={deliveryDate}
+                    onChange={(e) => setDeliveryDate(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2 text-xs font-mono"
+                  />
                 </div>
               </div>
 
-              {/* Right 5 columns: Live Blueprint Technical Preview */}
-              <div className="lg:col-span-5 flex flex-col justify-between space-y-3">
-                <BagBlueprintPreview
-                  widthIn={activeSavedBlueprint ? activeSavedBlueprint.widthIn : Number(bpWidth) || 14}
-                  heightIn={activeSavedBlueprint ? activeSavedBlueprint.heightIn : Number(bpHeight) || 18}
-                  gussetIn={activeSavedBlueprint ? activeSavedBlueprint.gussetIn : Number(bpGusset) || 4}
-                  baseColor={activeSavedBlueprint ? activeSavedBlueprint.baseColor : bpBaseColor}
-                  inkColor={activeSavedBlueprint ? activeSavedBlueprint.inkColor : bpInkColor}
-                  handleType={activeSavedBlueprint ? activeSavedBlueprint.handleType : bpHandle}
-                  printText={
-                    activeSavedBlueprint
-                      ? activeSavedBlueprint.printText
-                      : bpPrintText || customerName.toUpperCase() || 'BRAND LOGO'
-                  }
-                  printPlacement={activeSavedBlueprint ? activeSavedBlueprint.printPlacement : bpPlacement}
-                  sidesPrinted={activeSavedBlueprint ? activeSavedBlueprint.sidesPrinted : bpSides}
-                  blueprintCode={
-                    activeSavedBlueprint
-                      ? `${activeSavedBlueprint.blueprintCode} (REUSED #${activeSavedBlueprint.usageCount + 1})`
-                      : `NEW BLP-BAG-${String(bagBlueprints.length + 1).padStart(3, '0')}`
-                  }
-                  plateNo={activeSavedBlueprint ? activeSavedBlueprint.plateNo : bpPlateNo || 'Auto'}
-                  bagType={activeSavedBlueprint ? activeSavedBlueprint.bagType : bagType}
-                  gsm={Number(gsm) || 80}
-                />
-
-                <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1 font-mono">
-                  <div className="flex justify-between text-slate-500">
-                    <span>Order Total:</span>
-                    <span className="font-bold text-slate-900 dark:text-white">
-                      {formatPKR((Number(quantity) || 0) * (Number(ratePerUnit) || 0))}
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-slate-500">
-                    <span>Balance on Delivery:</span>
-                    <span className="font-bold">
-                      {formatPKR(
-                        Math.max(
-                          0,
-                          (Number(quantity) || 0) * (Number(ratePerUnit) || 0) -
-                            (Number(advancePaid) || 0)
-                        )
-                      )}
-                    </span>
-                  </div>
+              <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1 font-mono">
+                <div className="flex justify-between text-slate-500">
+                  <span>Order Total:</span>
+                  <span className="font-bold text-slate-900 dark:text-white">
+                    {formatPKR(modalTotal)}
+                  </span>
                 </div>
+                <div className="flex justify-between text-slate-500">
+                  <span>{editingOrder ? 'Already Collected:' : 'Advance Paid:'}</span>
+                  <span className="font-bold text-[#047857] dark:text-emerald-400">
+                    {formatPKR(modalPaid)}
+                  </span>
+                </div>
+                <div className="flex justify-between text-slate-500">
+                  <span>Balance Due:</span>
+                  <span className="font-bold text-amber-700 dark:text-amber-400">
+                    {formatPKR(Math.max(0, modalTotal - modalPaid))}
+                  </span>
+                </div>
+                <div className="flex justify-between text-slate-500">
+                  <span>Est. Profit (after material &amp; labour):</span>
+                  <span className="font-bold text-[#047857] dark:text-emerald-400">
+                    {formatPKR(Math.round(modalTotal * 0.3))}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowOrderModal(false);
+                    setEditingOrder(null);
+                  }}
+                  className="crystal-btn px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60"
+                >
+                  {busy ? 'Saving...' : editingOrder ? 'Save Changes' : 'Create Order'}
+                </button>
               </div>
             </form>
           </div>
         </div>
       )}
 
-      {/* Printable Blueprint Spec Sheet Modal */}
-      {specBlueprint && (
+      {/* Add / Edit Bag Customer Modal */}
+      {showCustModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-lg rounded-xl border border-slate-200 bg-white text-slate-900 p-6 shadow-2xl space-y-4">
-            <div className="flex items-start justify-between border-b-2 border-slate-900 pb-3">
+          <div className="crystal-card w-full max-w-md rounded-xl p-6 shadow-2xl">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              {editingCustomer ? `Edit Customer (${editingCustomer.customerCode || editingCustomer.id})` : 'Add Shopping Bag Customer'}
+            </h3>
+            <form onSubmit={handleSubmitCustomer} className="mt-4 space-y-3 text-xs">
               <div>
-                <p className="text-[11px] font-mono font-bold uppercase text-[#047857]">
-                  {db.settings.brandName} · Bag Production Blueprint
-                </p>
-                <h3 className="text-base font-bold">
-                  {specBlueprint.blueprintCode} — {specBlueprint.customerName}
-                </h3>
-                <p className="text-xs font-normal text-slate-600">
-                  Plate: {specBlueprint.plateNo} · Version {specBlueprint.version} · Reused {specBlueprint.usageCount} times
-                </p>
+                <label htmlFor="bag-cust-name" className="block font-bold mb-1">
+                  Customer / Brand Name *
+                </label>
+                <input
+                  id="bag-cust-name"
+                  required
+                  value={custName}
+                  onChange={(e) => setCustName(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
+                />
               </div>
-              <button
-                type="button"
-                onClick={() => setSpecBlueprint(null)}
-                className="p-1 text-slate-400 hover:text-slate-800 no-print"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <BagBlueprintPreview
-              widthIn={specBlueprint.widthIn}
-              heightIn={specBlueprint.heightIn}
-              gussetIn={specBlueprint.gussetIn}
-              baseColor={specBlueprint.baseColor}
-              inkColor={specBlueprint.inkColor}
-              handleType={specBlueprint.handleType}
-              printText={specBlueprint.printText}
-              printPlacement={specBlueprint.printPlacement}
-              sidesPrinted={specBlueprint.sidesPrinted}
-              blueprintCode={specBlueprint.blueprintCode}
-              plateNo={specBlueprint.plateNo}
-              bagType={specBlueprint.bagType}
-              gsm={specBlueprint.gsm}
-            />
-
-            <p className="text-xs text-slate-700 bg-slate-50 rounded-lg p-3">
-              <strong>Design Notes:</strong> {specBlueprint.designNotes}
-            </p>
-
-            <div className="flex justify-end gap-2 no-print">
-              <button
-                type="button"
-                onClick={() => setSpecBlueprint(null)}
-                className="crystal-btn px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold"
-              >
-                Close
-              </button>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="crystal-btn inline-flex items-center gap-1 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] px-3.5 py-1.5 text-xs font-bold text-white"
-              >
-                <Printer className="h-3.5 w-3.5" /> Print Blueprint
-              </button>
-            </div>
+              <div>
+                <label htmlFor="bag-cust-phone" className="block font-bold mb-1">
+                  Mobile Number *
+                </label>
+                <input
+                  id="bag-cust-phone"
+                  required
+                  value={custPhone}
+                  onChange={(e) => setCustPhone(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label htmlFor="bag-cust-addr" className="block font-bold mb-1">
+                  Address
+                </label>
+                <input
+                  id="bag-cust-addr"
+                  value={custAddress}
+                  onChange={(e) => setCustAddress(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label htmlFor="bag-cust-notes" className="block font-bold mb-1">
+                  Notes
+                </label>
+                <input
+                  id="bag-cust-notes"
+                  value={custNotes}
+                  onChange={(e) => setCustNotes(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
+                />
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowCustModal(false);
+                    setEditingCustomer(null);
+                  }}
+                  className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#047857] hover:bg-emerald-700 text-xs font-bold text-white"
+                >
+                  {editingCustomer ? 'Save Changes' : 'Save Customer'}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}
@@ -1309,7 +1221,7 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
                 <div>
                   <h3 className="text-base font-bold uppercase">{db.settings.brandName} — Packaging Unit</h3>
                   <p className="text-xs font-normal text-slate-600">
-                    Tax Invoice & Delivery Challan · {invoiceOrder.orderNo}
+                    Tax Invoice &amp; Delivery Challan · {invoiceOrder.orderNo}
                   </p>
                 </div>
               </div>
@@ -1321,17 +1233,10 @@ export const BagFactoryModule: React.FC<BagFactoryModuleProps> = ({
               </p>
               <p>
                 <strong>Specification:</strong> {invoiceOrder.bagType} · {invoiceOrder.sizeSpec} ·{' '}
-                {invoiceOrder.gsm} GSM · {invoiceOrder.handleType}
+                {invoiceOrder.gsm} GSM
               </p>
-              {invoiceOrder.blueprintCode && (
-                <p>
-                  <strong>Layout Blueprint:</strong>{' '}
-                  <span className="font-mono font-bold">{invoiceOrder.blueprintCode}</span> (
-                  {invoiceOrder.isRepeatBlueprint ? 'Repeat Archived Spec' : 'Initial Master Blueprint'})
-                </p>
-              )}
               <p>
-                <strong>Quantity & Rate:</strong> {invoiceOrder.quantity.toLocaleString()} pcs @{' '}
+                <strong>Quantity &amp; Rate:</strong> {invoiceOrder.quantity.toLocaleString()} pcs @{' '}
                 {db.settings.currencyLabel} {invoiceOrder.ratePerUnit}
               </p>
               <div className="mt-3 pt-3 border-t border-slate-200 font-mono space-y-1">

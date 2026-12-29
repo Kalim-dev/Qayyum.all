@@ -46,7 +46,6 @@ import { SharedFinanceHrModule } from './components/SharedFinanceHrModule';
 import { WaterCursorHalo } from './components/WaterCursorHalo';
 import type {
   AppModule,
-  BagStage,
   CarpenterStage,
   CncMachine,
   CustomerRecord,
@@ -895,21 +894,17 @@ export default function App() {
               hijri={hijri}
               role={effectiveRole}
               onCreateOrder={async (payload) => {
-                const res = await apiRequest<{
-                  blueprint: { blueprintCode: string };
-                  isRepeatBlueprint: boolean;
-                }>('/api/bag-factory/orders', {
-                  method: 'POST',
-                  token,
-                  previewRole,
-                  body: payload,
-                });
-                await refreshData();
-                showToast(
-                  res.isRepeatBlueprint
-                    ? `Repeat order created reusing blueprint ${res.blueprint.blueprintCode}`
-                    : `1st-time layout blueprint ${res.blueprint.blueprintCode} designed & order created`
+                const res = await apiRequest<{ order: { orderNo?: string } }>(
+                  '/api/bag-factory/orders',
+                  {
+                    method: 'POST',
+                    token,
+                    previewRole,
+                    body: payload,
+                  }
                 );
+                await refreshData();
+                showToast(`Bag order ${res.order?.orderNo || ''} created`);
               }}
               onUpdateOrder={async (orderId, payload) => {
                 await apiRequest(`/api/bag-factory/orders/${orderId}`, {
@@ -921,15 +916,43 @@ export default function App() {
                 await refreshData();
                 showToast('Bag order updated');
               }}
-              onUpdateJobStage={async (jobId, stage: BagStage, actualQty?: number, wastageQty?: number) => {
-                await apiRequest(`/api/bag-factory/job-cards/${jobId}/stage`, {
+              onDeleteOrder={async (orderId) => {
+                await apiRequest(`/api/bag-factory/orders/${orderId}`, {
+                  method: 'DELETE',
+                  token,
+                  previewRole,
+                });
+                await refreshData();
+                showToast('Bag order deleted & payments reversed');
+              }}
+              onAddCustomer={async (payload) => {
+                await apiRequest('/api/customers', {
+                  method: 'POST',
+                  token,
+                  previewRole,
+                  body: payload,
+                });
+                await refreshData();
+                showToast(`Bag customer "${payload.name}" added`);
+              }}
+              onUpdateCustomer={async (custId, payload) => {
+                await apiRequest(`/api/customers/${custId}`, {
                   method: 'PATCH',
                   token,
                   previewRole,
-                  body: { stage, actualQty, wastageQty },
+                  body: payload,
                 });
                 await refreshData();
-                showToast(`Job card updated (${stage})`);
+                showToast(`Customer "${payload.name}" updated`);
+              }}
+              onDeleteCustomer={async (custId) => {
+                await apiRequest(`/api/customers/${custId}`, {
+                  method: 'DELETE',
+                  token,
+                  previewRole,
+                });
+                await refreshData();
+                showToast('Customer deleted');
               }}
               onRestockMaterial={async (materialId, addQty) => {
                 await apiRequest('/api/inventory/restock', {
@@ -1020,6 +1043,15 @@ export default function App() {
                 await refreshData();
                 showToast('CNC order updated');
               }}
+              onDeleteOrder={async (orderId) => {
+                await apiRequest(`/api/carpenter/orders/${orderId}`, {
+                  method: 'DELETE',
+                  token,
+                  previewRole,
+                });
+                await refreshData();
+                showToast('CNC order deleted & payments reversed');
+              }}
               onAddOrderPayment={async (orderId, payload) => {
                 await apiRequest(`/api/carpenter/orders/${orderId}/payments`, {
                   method: 'POST',
@@ -1108,16 +1140,6 @@ export default function App() {
                 await refreshData();
                 showToast('Partnership entry verified');
               }}
-              onCreateDesign={async (payload) => {
-                await apiRequest('/api/carpenter/designs', {
-                  method: 'POST',
-                  token,
-                  previewRole,
-                  body: payload,
-                });
-                await refreshData();
-                showToast(`CAD design ${payload.designCode} added`);
-              }}
               onAddCustomer={async (payload) => {
                 const res = await apiRequest<{ customer: CustomerRecord }>('/api/customers', {
                   method: 'POST',
@@ -1138,6 +1160,15 @@ export default function App() {
                 });
                 await refreshData();
                 showToast(`Customer "${payload.name}" updated`);
+              }}
+              onDeleteCustomer={async (custId) => {
+                await apiRequest(`/api/customers/${custId}`, {
+                  method: 'DELETE',
+                  token,
+                  previewRole,
+                });
+                await refreshData();
+                showToast('CNC customer deleted');
               }}
               onAddRawMaterial={async (payload) => {
                 await apiRequest('/api/raw-materials', {

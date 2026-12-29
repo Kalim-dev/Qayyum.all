@@ -24,6 +24,7 @@ interface CarpenterCustomerKhataPanelProps {
     id: string,
     payload: { name: string; phone: string; address: string; notes?: string }
   ) => Promise<void>;
+  onDeleteCustomer: (id: string) => Promise<void>;
   onOpenPrintKhata: (c: { id?: string; name: string; phone?: string }) => void;
   onOpenPaymentReceipt: (payment: CarpenterPaymentRecord) => void;
 }
@@ -37,6 +38,7 @@ export const CarpenterCustomerKhataPanel: React.FC<CarpenterCustomerKhataPanelPr
   onSelectCustomer,
   onAddCustomer,
   onUpdateCustomer,
+  onDeleteCustomer,
   onOpenPrintKhata,
   onOpenPaymentReceipt,
 }) => {
@@ -544,20 +546,37 @@ export const CarpenterCustomerKhataPanel: React.FC<CarpenterCustomerKhataPanelPr
                   className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs"
                 />
               </div>
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex items-center justify-between gap-2 pt-2">
                 <button
                   type="button"
-                  onClick={() => setEditingCustomer(null)}
-                  className="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs font-bold"
+                  onClick={async () => {
+                    const ok = window.confirm(
+                      `Delete customer "${editingCustomer.name}" from the CNC directory? Existing orders are kept.`
+                    );
+                    if (!ok) return;
+                    await onDeleteCustomer(editingCustomer.id);
+                    setEditingCustomer(null);
+                    onSelectCustomer({ name: '', phone: '' });
+                  }}
+                  className="rounded-lg border border-red-200 dark:border-red-900 px-3 py-1.5 text-xs font-bold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40"
                 >
-                  Cancel
+                  Delete Customer
                 </button>
-                <button
-                  type="submit"
-                  className="rounded-lg bg-[#4F46E5] px-4 py-1.5 text-xs font-bold text-white"
-                >
-                  Save Profile
-                </button>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setEditingCustomer(null)}
+                    className="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs font-bold"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="rounded-lg bg-[#4F46E5] px-4 py-1.5 text-xs font-bold text-white"
+                  >
+                    Save Profile
+                  </button>
+                </div>
               </div>
             </form>
           </div>

@@ -3,12 +3,14 @@ import {
   AlertTriangle,
   CalendarRange,
   CheckCircle2,
+  Edit3,
   History,
   Plus,
   Printer,
   QrCode,
   Receipt,
   Search,
+  Trash2,
   UserPlus,
   X,
 } from 'lucide-react';
@@ -65,11 +67,8 @@ interface CarpenterModuleProps {
     siteAddress: string;
     orderDate?: string;
     workType?: string;
-    designId: string;
+    designId?: string;
     designName?: string;
-    designDescription?: string;
-    designAttachmentName?: string;
-    designAttachmentDataUrl?: string;
     material?: string;
     measurementUnit?: MeasurementUnit;
     widthInput?: number;
@@ -101,8 +100,25 @@ interface CarpenterModuleProps {
       paymentMethod?: CarpenterPaymentMethod;
       paymentType?: CarpenterPaymentType;
       warrantyStatus?: CarpenterOrder['warrantyStatus'];
+      customerName?: string;
+      customerPhone?: string;
+      siteAddress?: string;
+      workType?: CarpenterWorkType;
+      material?: string;
+      measurementUnit?: MeasurementUnit;
+      widthInput?: number;
+      heightInput?: number;
+      thicknessMm?: number;
+      quantity?: number;
+      pricingMode?: 'Per Sq.ft' | 'Per Piece';
+      ratePerUnit?: number;
+      additionalCharges?: number;
+      discount?: number;
+      deliveryDate?: string;
     }
   ) => Promise<void>;
+  onDeleteOrder: (orderId: string) => Promise<void>;
+  onDeleteCustomer: (id: string) => Promise<void>;
   onAddOrderPayment: (
     orderId: string,
     payload: {
@@ -233,18 +249,6 @@ interface CarpenterModuleProps {
     referenceNo?: string;
     notes?: string;
   }) => Promise<void>;
-  onCreateDesign: (payload: {
-    designCode: string;
-    category: 'Door' | 'Window' | 'Frame' | 'Cabinet' | 'Custom';
-    name: string;
-    material: 'Solid Wood' | 'MDF' | 'Aluminum' | 'uPVC';
-    finish: string;
-    defaultWidthIn: number;
-    defaultHeightIn: number;
-    ratePerSqFt: number;
-    cadFileName: string;
-    cadFormat: 'DXF' | 'DWG' | 'SVG' | 'G-code';
-  }) => Promise<void>;
   onCreatePartnerEntry: (payload: {
     type: PartnerShareEntry['type'];
     partnerName: PartnerShareEntry['partnerName'];
@@ -273,6 +277,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
   currentUserName,
   onCreateOrder,
   onUpdateOrder,
+  onDeleteOrder,
   onAddOrderPayment,
   onUpdateJobStage,
   onUpdateMachine,
@@ -285,22 +290,21 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
   onReverseCarpenterExpense,
   onAddCustomer,
   onUpdateCustomer,
+  onDeleteCustomer,
   onAddRawMaterial,
   onRecordStockMovement,
   onAddSupplier,
   onRecordSupplierBill,
   onRecordSupplierPayment,
-  onCreateDesign,
   onCreatePartnerEntry,
   onVerifyPartnerEntry,
 }) => {
   const [tab, setTab] = useState<
-    'orders' | 'khata' | 'machines' | 'inventory' | 'finance' | 'monthly' | 'designs' | 'partnership'
+    'orders' | 'khata' | 'machines' | 'inventory' | 'finance' | 'monthly' | 'partnership'
   >('orders');
 
   // Modals
   const [showOrderModal, setShowOrderModal] = useState(false);
-  const [showDesignModal, setShowDesignModal] = useState(false);
   const [showPartnerModal, setShowPartnerModal] = useState(false);
   const [historyOrder, setHistoryOrder] = useState<CarpenterOrder | null>(null);
 
@@ -355,19 +359,15 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
   const [deliveryDate, setDeliveryDate] = useState(
     new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10)
   );
-  const [workType, setWorkType] = useState<string>('MDF Jali Design');
-  const [designId, setDesignId] = useState(db.carpenterDesigns[0]?.id || '');
-  const [designDescription, setDesignDescription] = useState('');
-  const [designAttachName, setDesignAttachName] = useState('');
-  const [designAttachDataUrl, setDesignAttachDataUrl] = useState('');
-  const [material, setMaterial] = useState(db.carpenterDesigns[0]?.material || 'MDF');
+  const [workType, setWorkType] = useState<string>('2D CNC Cutting');
+  const [material, setMaterial] = useState('MDF');
   const [measurementUnit, setMeasurementUnit] = useState<MeasurementUnit>('in');
   const [widthInput, setWidthInput] = useState('48');
   const [heightInput, setHeightInput] = useState('96');
-  const [thicknessMm, setThicknessMm] = useState('16');
+  const [thicknessMm, setThicknessMm] = useState('18');
   const [quantity, setQuantity] = useState('2');
   const [pricingMode, setPricingMode] = useState<'Per Sq.ft' | 'Per Piece'>('Per Sq.ft');
-  const [ratePerUnit, setRatePerUnit] = useState(String(db.carpenterDesigns[0]?.ratePerSqFt || 1500));
+  const [ratePerUnit, setRatePerUnit] = useState('1500');
   const [additionalCharges, setAdditionalCharges] = useState('0');
   const [discount, setDiscount] = useState('0');
   const [usePriceOverride, setUsePriceOverride] = useState(false);
@@ -379,17 +379,24 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
   const [orderAllowCredit, setOrderAllowCredit] = useState(false);
   const [initialStatus, setInitialStatus] = useState<CarpenterOrderStatus>('New Order');
 
-  // CAD Design creation state
-  const [cadCode, setCadCode] = useState('CAD-DR-105');
-  const [cadName, setCadName] = useState('');
-  const [cadCategory, setCadCategory] = useState<'Door' | 'Window' | 'Frame' | 'Cabinet' | 'Custom'>('Door');
-  const [cadMaterial, setCadMaterial] = useState<'Solid Wood' | 'MDF' | 'Aluminum' | 'uPVC'>('Solid Wood');
-  const [cadFinish, setCadFinish] = useState('Matte Lacquer Walnut');
-  const [cadWidth, setCadWidth] = useState('36');
-  const [cadHeight, setCadHeight] = useState('84');
-  const [cadRate, setCadRate] = useState('2200');
-  const [cadFileName, setCadFileName] = useState('ash-cnc-panel-105.dxf');
-  const [cadFormat, setCadFormat] = useState<'DXF' | 'DWG' | 'SVG' | 'G-code'>('DXF');
+  // Edit Order modal state
+  const [editingOrder, setEditingOrder] = useState<CarpenterOrder | null>(null);
+  const [editError, setEditError] = useState('');
+  const [editCustomerName, setEditCustomerName] = useState('');
+  const [editCustomerPhone, setEditCustomerPhone] = useState('');
+  const [editSiteAddress, setEditSiteAddress] = useState('');
+  const [editWorkType, setEditWorkType] = useState('');
+  const [editMaterial, setEditMaterial] = useState('MDF');
+  const [editUnit, setEditUnit] = useState<MeasurementUnit>('in');
+  const [editWidth, setEditWidth] = useState('48');
+  const [editHeight, setEditHeight] = useState('96');
+  const [editThickness, setEditThickness] = useState('18');
+  const [editQty, setEditQty] = useState('1');
+  const [editPricingMode, setEditPricingMode] = useState<'Per Sq.ft' | 'Per Piece'>('Per Sq.ft');
+  const [editRate, setEditRate] = useState('1500');
+  const [editCharges, setEditCharges] = useState('0');
+  const [editDiscount, setEditDiscount] = useState('0');
+  const [editDeliveryDate, setEditDeliveryDate] = useState('');
 
   const [psType, setPsType] = useState<PartnerShareEntry['type']>('Partner Drawing');
   const [psPartner, setPsPartner] = useState<PartnerShareEntry['partnerName']>('Tariq Mahmood (50% Partner)');
@@ -404,7 +411,6 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
   const canManageStock = ['owner', 'manager', 'supervisor', 'storekeeper'].includes(role);
   const canVerifyPartner = ['owner', 'partner'].includes(role);
 
-  const selectedDesign = db.carpenterDesigns.find((d) => d.id === designId) || db.carpenterDesigns[0];
   const autoOrderPreviewNo = `QACNC-${(orderDate || TODAY_ISO).slice(0, 4)}-${String(
     db.carpenterOrders.length + 1
   ).padStart(4, '0')}`;
@@ -416,6 +422,12 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
       .map((c) => c.name);
     return Array.from(new Set([...CNC_WORK_TYPES, ...activeCats]));
   }, [db.settings.categories]);
+
+  const workTypeLabel = (wt: string) => {
+    if (wt === 'MDF Jali Design') return 'MDF Jali Cutting';
+    if (wt === 'Door Design') return 'Door Making';
+    return wt;
+  };
 
   const carpCustomers = useMemo(
     () => (db.customers || []).filter((c) => c.businessUnitId === 'unit-carp'),
@@ -440,11 +452,11 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
 
   const liveEstimate = useMemo(() => {
     return calculateCarpenterOrderPrice({
-      widthIn: Number(widthInput) || selectedDesign?.defaultWidthIn || 36,
-      heightIn: Number(heightInput) || selectedDesign?.defaultHeightIn || 84,
+      widthIn: Number(widthInput) || 36,
+      heightIn: Number(heightInput) || 84,
       measurementUnit,
-      ratePerSqFt: Number(ratePerUnit) || selectedDesign?.ratePerSqFt || 2000,
-      ratePerUnit: Number(ratePerUnit) || selectedDesign?.ratePerSqFt || 2000,
+      ratePerSqFt: Number(ratePerUnit) || 1500,
+      ratePerUnit: Number(ratePerUnit) || 1500,
       pricingMode,
       quantity: Number(quantity) || 1,
       additionalCharges: Number(additionalCharges) || 0,
@@ -453,7 +465,6 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
         usePriceOverride && priceOverrideAmount !== '' ? Number(priceOverrideAmount) : undefined,
     });
   }, [
-    selectedDesign,
     widthInput,
     heightInput,
     measurementUnit,
@@ -465,6 +476,20 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
     usePriceOverride,
     priceOverrideAmount,
   ]);
+
+  const editEstimate = useMemo(() => {
+    return calculateCarpenterOrderPrice({
+      widthIn: Number(editWidth) || 36,
+      heightIn: Number(editHeight) || 84,
+      measurementUnit: editUnit,
+      ratePerSqFt: Number(editRate) || 1500,
+      ratePerUnit: Number(editRate) || 1500,
+      pricingMode: editPricingMode,
+      quantity: Number(editQty) || 1,
+      additionalCharges: Number(editCharges) || 0,
+      discount: Number(editDiscount) || 0,
+    });
+  }, [editWidth, editHeight, editUnit, editQty, editPricingMode, editRate, editCharges, editDiscount]);
 
   const monthlyReport = useMemo(
     () =>
@@ -507,9 +532,66 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
     setPriceOverrideAmount('');
     setPriceAdjustmentReason('');
     setOrderAllowCredit(false);
-    setDesignAttachName('');
-    setDesignAttachDataUrl('');
     setShowOrderModal(true);
+  };
+
+  const openEditOrder = (o: CarpenterOrder) => {
+    setEditingOrder(o);
+    setEditError('');
+    setEditCustomerName(o.customerName);
+    setEditCustomerPhone(o.customerPhone);
+    setEditSiteAddress(o.siteAddress);
+    setEditWorkType(o.workType || o.designName || '2D CNC Cutting');
+    setEditMaterial(o.material || 'MDF');
+    setEditUnit(o.measurementUnit || 'in');
+    setEditWidth(String(o.widthInput ?? o.widthIn));
+    setEditHeight(String(o.heightInput ?? o.heightIn));
+    setEditThickness(String(o.thicknessMm || 18));
+    setEditQty(String(o.quantity));
+    setEditPricingMode(o.pricingMode || 'Per Sq.ft');
+    setEditRate(String(o.ratePerUnit || 1500));
+    setEditCharges(String(o.additionalCharges || 0));
+    setEditDiscount(String(o.discount || 0));
+    setEditDeliveryDate(o.deliveryDate);
+  };
+
+  const handleSubmitEditOrder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingOrder) return;
+    setEditError('');
+    setBusy(true);
+    try {
+      await onUpdateOrder(editingOrder.id, {
+        customerName: editCustomerName.trim(),
+        customerPhone: editCustomerPhone.trim(),
+        siteAddress: editSiteAddress.trim(),
+        workType: editWorkType as CarpenterWorkType,
+        material: editMaterial,
+        measurementUnit: editUnit,
+        widthInput: Number(editWidth) || 36,
+        heightInput: Number(editHeight) || 84,
+        thicknessMm: Number(editThickness) || 18,
+        quantity: Number(editQty) || 1,
+        pricingMode: editPricingMode,
+        ratePerUnit: Number(editRate) || 1500,
+        additionalCharges: Number(editCharges) || 0,
+        discount: Number(editDiscount) || 0,
+        deliveryDate: editDeliveryDate,
+      });
+      setEditingOrder(null);
+    } catch (err) {
+      setEditError((err as Error).message || 'Could not update order.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleDeleteOrder = async (o: CarpenterOrder) => {
+    const ok = window.confirm(
+      `Delete order ${o.orderNo} for ${o.customerName}? Its payments (PKR ${o.advancePaid.toLocaleString()}) will be reversed and linked job card removed. This cannot be undone.`
+    );
+    if (!ok) return;
+    await onDeleteOrder(o.id);
   };
 
   const handleSelectExistingCustomer = (custId: string) => {
@@ -558,38 +640,6 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
     }
   };
 
-  const handleSelectDesign = (id: string) => {
-    setDesignId(id);
-    const d = db.carpenterDesigns.find((item) => item.id === id);
-    if (d) {
-      setMaterial(d.material);
-      setMeasurementUnit('in');
-      setWidthInput(String(d.defaultWidthIn));
-      setHeightInput(String(d.defaultHeightIn));
-      if (pricingMode === 'Per Sq.ft') {
-        setRatePerUnit(String(d.ratePerSqFt));
-      }
-    }
-  };
-
-  const handleAttachmentUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (file.size > 1_450_000) {
-      setOrderError('Design reference file must be under 1.5 MB (PNG, JPEG, WebP, or PDF).');
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setDesignAttachName(file.name);
-        setDesignAttachDataUrl(reader.result);
-        setOrderError('');
-      }
-    };
-    reader.readAsDataURL(file);
-  };
-
   const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     setOrderError('');
@@ -602,11 +652,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
         siteAddress,
         orderDate,
         workType: workType as CarpenterWorkType,
-        designId,
-        designName: selectedDesign?.name || workType,
-        designDescription,
-        designAttachmentName: designAttachName || undefined,
-        designAttachmentDataUrl: designAttachDataUrl || undefined,
+        designName: workType,
         material,
         measurementUnit,
         widthInput: Number(widthInput) || 36,
@@ -635,7 +681,6 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
       setCustomerName('');
       setCustomerPhone('');
       setSiteAddress('');
-      setDesignDescription('');
       setOrderAdvRefNo('');
     } catch (err) {
       setOrderError((err as Error).message || 'Could not create order.');
@@ -663,7 +708,6 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
               ['inventory', 'MDF Stock & Suppliers'],
               ['finance', 'Finance & Analytics'],
               ['monthly', 'Monthly Report'],
-              ['designs', `CAD Designs (${db.carpenterDesigns.length})`],
               ['partnership', '50/50 JV'],
             ] as const
           ).map(([key, label]) => (
@@ -755,7 +799,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
               <thead className="crystal-card-header text-slate-800 dark:text-slate-100 font-bold">
                 <tr>
                   <th className="px-3 py-3 font-bold">Order / Invoice &amp; Customer</th>
-                  <th className="px-3 py-3 font-bold">Work Type &amp; Design</th>
+                  <th className="px-3 py-3 font-bold">Work Type &amp; Material</th>
                   <th className="px-3 py-3 font-bold">Size &amp; Qty</th>
                   <th className="px-3 py-3 font-bold text-right whitespace-nowrap">Bill / Paid / Due</th>
                   <th className="px-3 py-3 font-bold">Production &amp; Pay Status</th>
@@ -804,16 +848,9 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                       </td>
                       <td className="px-3 py-3 text-slate-700 dark:text-slate-300">
                         <span className="font-bold text-slate-900 dark:text-white">
-                          {o.workType || 'Custom CNC'}
+                          {workTypeLabel(o.workType || 'Custom CNC')}
                         </span>
-                        <span className="block text-[11px] max-w-[200px] truncate">
-                          {o.designName} ({o.material})
-                        </span>
-                        {o.designAttachmentName && (
-                          <span className="block text-[10px] font-bold text-[#4F46E5] dark:text-[#A5B4FC]">
-                            File: {o.designAttachmentName}
-                          </span>
-                        )}
+                        <span className="block text-[11px]">{o.material}</span>
                       </td>
                       <td className="px-3 py-3 font-mono text-slate-700 dark:text-slate-300 whitespace-nowrap">
                         {dispW} × {dispH} {uLabel}
@@ -882,6 +919,16 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                         {canEdit && (
                           <button
                             type="button"
+                            onClick={() => openEditOrder(o)}
+                            className="crystal-btn inline-flex items-center gap-1 rounded-md border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900 px-2.5 py-1 text-xs font-bold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800"
+                          >
+                            <Edit3 className="h-3 w-3" />
+                            Edit
+                          </button>
+                        )}
+                        {canEdit && (
+                          <button
+                            type="button"
                             onClick={() => {
                               setPayOrderTarget(o);
                               setPayOrderAmt(String(due > 0 ? due : 0));
@@ -907,6 +954,16 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                           <Printer className="h-3 w-3 text-[#4F46E5] dark:text-[#A5B4FC]" />
                           Bill
                         </button>
+                        {canEdit && (
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteOrder(o)}
+                            className="crystal-btn inline-flex items-center gap-1 rounded-md border border-red-200 dark:border-red-900 bg-white/80 dark:bg-slate-900 px-2.5 py-1 text-xs font-bold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40"
+                          >
+                            <Trash2 className="h-3 w-3" />
+                            Delete
+                          </button>
+                        )}
                       </td>
                     </tr>
                   );
@@ -920,9 +977,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
               <div key={job.id} className="crystal-card crystal-hover rounded-xl p-4 space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-xs font-mono text-slate-500">
-                      {job.jobNo} · {job.designCode}
-                    </p>
+                    <p className="text-xs font-mono text-slate-500">{job.jobNo}</p>
                     <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                       {job.customerName}
                     </h4>
@@ -982,6 +1037,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
             });
           }}
           onUpdateCustomer={onUpdateCustomer}
+          onDeleteCustomer={onDeleteCustomer}
           onOpenPrintKhata={(c) => setKhataModalTarget(c)}
           onOpenPaymentReceipt={(p) => setReceiptModalTarget(p)}
         />
@@ -1164,55 +1220,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
         </div>
       )}
 
-      {/* TAB 7: CAD DESIGNS */}
-      {tab === 'designs' && (
-        <div className="space-y-4">
-          {canCreate && (
-            <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={() => {
-                  setCadCode(`CAD-DR-${101 + db.carpenterDesigns.length}`);
-                  setShowDesignModal(true);
-                }}
-                className="crystal-btn inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] hover:bg-teal-700 px-3.5 py-2 text-xs font-bold text-white"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                Add CAD / CNC Design
-              </button>
-            </div>
-          )}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {db.carpenterDesigns.map((d) => (
-              <div key={d.id} className="crystal-card crystal-hover rounded-xl p-5">
-                <p className="text-xs font-mono font-bold text-[#4F46E5] dark:text-blue-400">
-                  {d.designCode} · {d.category} · {d.version}
-                </p>
-                <h3 className="mt-1 text-sm font-bold text-slate-900 dark:text-white">{d.name}</h3>
-                <p className="mt-1 text-xs font-normal text-slate-500">
-                  {d.material} · {d.finish}
-                </p>
-                <div className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 space-y-1 text-xs font-mono">
-                  <div className="flex justify-between">
-                    <span className="font-sans font-normal text-slate-500">Rate / Sq.ft</span>
-                    <span className="font-bold">{formatPKR(d.ratePerSqFt)}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="font-sans font-normal text-slate-500">Default Size</span>
-                    <span className="font-bold">{d.defaultWidthIn}&quot; × {d.defaultHeightIn}&quot;</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="font-sans font-normal text-slate-500">CNC File</span>
-                    <span className="text-[#047857] dark:text-emerald-400 font-bold">{d.cadFileName}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* TAB 8: 50/50 PARTNERSHIP */}
+      {/* TAB: 50/50 PARTNERSHIP */}
       {tab === 'partnership' && (
         <div className="space-y-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -1455,7 +1463,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div>
                   <label htmlFor="crp-worktype" className="block text-[11px] font-bold mb-1">
-                    Work Type (Settings Category)
+                    Work Type
                   </label>
                   <select
                     id="crp-worktype"
@@ -1465,7 +1473,7 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                   >
                     {workTypeOptions.map((wt) => (
                       <option key={wt} value={wt}>
-                        {wt}
+                        {workTypeLabel(wt)}
                       </option>
                     ))}
                   </select>
@@ -1497,23 +1505,6 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <div>
-                  <label htmlFor="crp-design" className="block text-[11px] font-bold mb-1">
-                    CAD / CNC Pattern
-                  </label>
-                  <select
-                    id="crp-design"
-                    value={designId}
-                    onChange={(e) => handleSelectDesign(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs"
-                  >
-                    {db.carpenterDesigns.map((d) => (
-                      <option key={d.id} value={d.id}>
-                        {d.designCode} — {d.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
                 <div>
                   <label htmlFor="crp-mat" className="block text-[11px] font-bold mb-1">
                     Material
@@ -1548,29 +1539,6 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                       </option>
                     ))}
                   </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <input
-                  id="crp-desc"
-                  type="text"
-                  placeholder="Design Notes / Pattern Details (ڈیزائن کی تفصیل)"
-                  value={designDescription}
-                  onChange={(e) => setDesignDescription(e.target.value)}
-                  className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
-                />
-                <div>
-                  <input
-                    type="file"
-                    aria-label="Design Reference Attachment"
-                    accept="image/png,image/jpeg,image/webp,application/pdf"
-                    onChange={handleAttachmentUpload}
-                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-1.5 text-[11px]"
-                  />
-                  {designAttachName && (
-                    <span className="text-[10px] font-bold text-[#047857]">Attached: {designAttachName}</span>
-                  )}
                 </div>
               </div>
 
@@ -1834,6 +1802,287 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
         </div>
       )}
 
+      {/* MODAL: EDIT CNC ORDER (CUSTOMER, WORK, SIZE, PRICING) */}
+      {editingOrder && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 overflow-y-auto">
+          <div className="crystal-card w-full max-w-2xl rounded-xl p-6 shadow-2xl my-6">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  Edit Order {editingOrder.orderNo}
+                </h3>
+                <p className="text-[11px] text-slate-500">
+                  Update customer, work type, dimensions and pricing. Bill and profit are recalculated automatically.
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Close edit order modal"
+                onClick={() => setEditingOrder(null)}
+                className="p-1 text-slate-400 hover:text-slate-700"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {editError && (
+              <div className="mt-3 rounded-lg border border-red-300 bg-red-50 dark:bg-red-950/40 px-3 py-2 text-xs font-bold text-red-700 dark:text-red-300 flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 shrink-0" />
+                <span>{editError}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmitEditOrder} className="mt-4 space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div>
+                  <label htmlFor="edit-cust" className="block text-[11px] font-bold mb-1">
+                    Customer Name *
+                  </label>
+                  <input
+                    id="edit-cust"
+                    type="text"
+                    required
+                    value={editCustomerName}
+                    onChange={(e) => setEditCustomerName(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="edit-phone" className="block text-[11px] font-bold mb-1">
+                    Mobile Number
+                  </label>
+                  <input
+                    id="edit-phone"
+                    type="text"
+                    value={editCustomerPhone}
+                    onChange={(e) => setEditCustomerPhone(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="edit-addr" className="block text-[11px] font-bold mb-1">
+                    Site Address
+                  </label>
+                  <input
+                    id="edit-addr"
+                    type="text"
+                    value={editSiteAddress}
+                    onChange={(e) => setEditSiteAddress(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div>
+                  <label htmlFor="edit-wt" className="block text-[11px] font-bold mb-1">
+                    Work Type
+                  </label>
+                  <select
+                    id="edit-wt"
+                    value={editWorkType}
+                    onChange={(e) => setEditWorkType(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2 text-xs font-bold"
+                  >
+                    {Array.from(new Set([editWorkType, ...workTypeOptions].filter(Boolean))).map((wt) => (
+                      <option key={wt} value={wt}>
+                        {workTypeLabel(wt)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="edit-mat" className="block text-[11px] font-bold mb-1">
+                    Material
+                  </label>
+                  <select
+                    id="edit-mat"
+                    value={editMaterial}
+                    onChange={(e) => setEditMaterial(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2 text-xs font-bold"
+                  >
+                    <option value="MDF">MDF</option>
+                    <option value="Solid Wood">Solid Wood</option>
+                    <option value="uPVC">uPVC</option>
+                    <option value="Aluminum">Aluminum</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="edit-unit" className="block text-[11px] font-bold mb-1">
+                    Unit
+                  </label>
+                  <select
+                    id="edit-unit"
+                    value={editUnit}
+                    onChange={(e) => setEditUnit(e.target.value as MeasurementUnit)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2 text-xs font-bold"
+                  >
+                    <option value="in">Inches (in)</option>
+                    <option value="ft">Feet (ft)</option>
+                    <option value="mm">mm</option>
+                    <option value="cm">cm</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="edit-ddate" className="block text-[11px] font-bold mb-1">
+                    Delivery Date
+                  </label>
+                  <input
+                    id="edit-ddate"
+                    type="date"
+                    value={editDeliveryDate}
+                    onChange={(e) => setEditDeliveryDate(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2 text-xs font-mono"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                <div>
+                  <label htmlFor="edit-w" className="block text-[11px] font-bold mb-1">
+                    Width ({editUnit})
+                  </label>
+                  <input
+                    id="edit-w"
+                    type="number"
+                    step="0.1"
+                    min={0.1}
+                    value={editWidth}
+                    onChange={(e) => setEditWidth(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2 text-xs font-mono"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="edit-h" className="block text-[11px] font-bold mb-1">
+                    Height ({editUnit})
+                  </label>
+                  <input
+                    id="edit-h"
+                    type="number"
+                    step="0.1"
+                    min={0.1}
+                    value={editHeight}
+                    onChange={(e) => setEditHeight(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2 text-xs font-mono"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="edit-thick" className="block text-[11px] font-bold mb-1">
+                    Thick (mm)
+                  </label>
+                  <input
+                    id="edit-thick"
+                    type="number"
+                    min={1}
+                    value={editThickness}
+                    onChange={(e) => setEditThickness(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2 text-xs font-mono"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="edit-qty" className="block text-[11px] font-bold mb-1">
+                    Qty
+                  </label>
+                  <input
+                    id="edit-qty"
+                    type="number"
+                    min={1}
+                    value={editQty}
+                    onChange={(e) => setEditQty(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2 text-xs font-mono"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="edit-pmode" className="block text-[11px] font-bold mb-1">
+                    Rate Mode
+                  </label>
+                  <select
+                    id="edit-pmode"
+                    value={editPricingMode}
+                    onChange={(e) => setEditPricingMode(e.target.value as 'Per Sq.ft' | 'Per Piece')}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2 text-xs font-bold"
+                  >
+                    <option value="Per Sq.ft">Per Sq.ft</option>
+                    <option value="Per Piece">Per Piece</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2">
+                <div>
+                  <label htmlFor="edit-rate" className="block text-[11px] font-bold mb-1">
+                    Rate (PKR)
+                  </label>
+                  <input
+                    id="edit-rate"
+                    type="number"
+                    min={1}
+                    value={editRate}
+                    onChange={(e) => setEditRate(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2 text-xs font-mono"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="edit-charges" className="block text-[11px] font-bold mb-1">
+                    Extra Charges
+                  </label>
+                  <input
+                    id="edit-charges"
+                    type="number"
+                    min={0}
+                    value={editCharges}
+                    onChange={(e) => setEditCharges(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2 text-xs font-mono"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="edit-disc" className="block text-[11px] font-bold mb-1">
+                    Discount (PKR)
+                  </label>
+                  <input
+                    id="edit-disc"
+                    type="number"
+                    min={0}
+                    value={editDiscount}
+                    onChange={(e) => setEditDiscount(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2 text-xs font-mono"
+                  />
+                </div>
+              </div>
+
+              <div className="rounded-lg bg-slate-50/80 dark:bg-slate-950 p-3 text-xs font-mono flex flex-wrap justify-between gap-2">
+                <span>
+                  Area: {editEstimate.areaSqFt} sq.ft/pc ({editEstimate.widthInches}&quot; × {editEstimate.heightInches}&quot;)
+                </span>
+                <span className="font-bold text-slate-900 dark:text-white">
+                  New Bill: {formatPKR(editEstimate.netAmount)}
+                </span>
+                <span className="font-bold text-[#047857] dark:text-emerald-400">
+                  Paid: {formatPKR(editingOrder.advancePaid)}
+                </span>
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setEditingOrder(null)}
+                  className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white disabled:opacity-60"
+                >
+                  {busy ? 'Saving...' : 'Save Changes'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
       {/* MODAL: COLLECT / ADJUST ORDER PAYMENT */}
       {payOrderTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
@@ -2013,13 +2262,13 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
           <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white text-slate-900 p-6 shadow-2xl text-center">
             {(() => {
-              const qr = buildQrMatrix(`${qrJob.jobNo}|${qrJob.designCode}|${qrJob.customerName}`);
+              const qr = buildQrMatrix(`${qrJob.jobNo}|${qrJob.customerName}|${qrJob.stage}`);
               return (
                 <>
                   <p className="text-xs font-mono font-bold text-slate-500">Q&amp;A CNC JOB TAG</p>
                   <h3 className="text-base font-bold mt-1">{qrJob.jobNo}</h3>
                   <p className="text-xs font-normal text-slate-600 mb-4">
-                    {qrJob.customerName} · {qrJob.designCode}
+                    {qrJob.customerName}
                   </p>
                   <svg viewBox="0 0 21 21" className="h-32 w-32 mx-auto" aria-label="Job Card QR">
                     {qr.map((row, r) =>
@@ -2120,140 +2369,6 @@ export const CarpenterModule: React.FC<CarpenterModuleProps> = ({
                 </button>
                 <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-xs font-bold text-white">
                   Post Entry
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {showDesignModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
-          <div className="crystal-card w-full max-w-md rounded-xl p-6 shadow-2xl">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
-              Add CAD / CNC Millwork Design
-            </h3>
-            <form
-              onSubmit={async (e) => {
-                e.preventDefault();
-                await onCreateDesign({
-                  designCode: cadCode,
-                  category: cadCategory,
-                  name: cadName,
-                  material: cadMaterial,
-                  finish: cadFinish,
-                  defaultWidthIn: Number(cadWidth) || 36,
-                  defaultHeightIn: Number(cadHeight) || 84,
-                  ratePerSqFt: Number(cadRate) || 1800,
-                  cadFileName: cadFileName || 'design.dxf',
-                  cadFormat,
-                });
-                setShowDesignModal(false);
-                setCadName('');
-              }}
-              className="mt-4 space-y-3"
-            >
-              <div className="grid grid-cols-2 gap-3">
-                <input
-                  type="text"
-                  required
-                  value={cadCode}
-                  onChange={(e) => setCadCode(e.target.value)}
-                  className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs font-mono"
-                />
-                <select
-                  value={cadCategory}
-                  onChange={(e) => setCadCategory(e.target.value as typeof cadCategory)}
-                  className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs"
-                >
-                  <option value="Door">Door</option>
-                  <option value="Window">Window</option>
-                  <option value="Frame">Frame</option>
-                  <option value="Cabinet">Cabinet</option>
-                  <option value="Custom">Custom</option>
-                </select>
-              </div>
-              <input
-                type="text"
-                required
-                placeholder="Design Name"
-                value={cadName}
-                onChange={(e) => setCadName(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
-              />
-              <div className="grid grid-cols-2 gap-3">
-                <select
-                  value={cadMaterial}
-                  onChange={(e) => setCadMaterial(e.target.value as typeof cadMaterial)}
-                  className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs"
-                >
-                  <option value="Solid Wood">Solid Wood</option>
-                  <option value="MDF">MDF</option>
-                  <option value="Aluminum">Aluminum</option>
-                  <option value="uPVC">uPVC</option>
-                </select>
-                <input
-                  type="number"
-                  min={100}
-                  required
-                  placeholder="Rate / Sq.ft"
-                  value={cadRate}
-                  onChange={(e) => setCadRate(e.target.value)}
-                  className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs font-mono"
-                />
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                <input
-                  type="number"
-                  value={cadWidth}
-                  onChange={(e) => setCadWidth(e.target.value)}
-                  placeholder="Width in"
-                  className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs font-mono"
-                />
-                <input
-                  type="number"
-                  value={cadHeight}
-                  onChange={(e) => setCadHeight(e.target.value)}
-                  placeholder="Height in"
-                  className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs font-mono"
-                />
-                <select
-                  value={cadFormat}
-                  onChange={(e) => setCadFormat(e.target.value as typeof cadFormat)}
-                  className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2 text-xs"
-                >
-                  <option value="DXF">DXF</option>
-                  <option value="DWG">DWG</option>
-                  <option value="SVG">SVG</option>
-                  <option value="G-code">G-code</option>
-                </select>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                <input
-                  type="text"
-                  placeholder="Finish"
-                  value={cadFinish}
-                  onChange={(e) => setCadFinish(e.target.value)}
-                  className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
-                />
-                <input
-                  type="text"
-                  placeholder="CAD File Name"
-                  value={cadFileName}
-                  onChange={(e) => setCadFileName(e.target.value)}
-                  className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs font-mono"
-                />
-              </div>
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setShowDesignModal(false)}
-                  className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold"
-                >
-                  Cancel
-                </button>
-                <button type="submit" className="crystal-btn px-4 py-2 rounded-lg bg-[#0F766E] text-xs font-bold text-white">
-                  Save CAD Design
                 </button>
               </div>
             </form>

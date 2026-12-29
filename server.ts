@@ -1386,7 +1386,10 @@ async function startServer() {
         advancePaid: Math.min(total, Math.max(0, Math.round(Number(advancePaid) || 0))),
         materialCost: Math.round(total * 0.54),
         laborOverheadCost: Math.round(total * 0.16),
-        deliveryDate: new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10),
+        deliveryDate:
+          typeof req.body?.deliveryDate === 'string' && req.body.deliveryDate
+            ? req.body.deliveryDate
+            : new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10),
         status: 'In Production' as const,
         blueprintId: activeBlueprint.id,
         blueprintCode: activeBlueprint.blueprintCode,
@@ -1484,11 +1487,13 @@ async function startServer() {
       }
 
       const cleanCustomer = String(b.customerName || '').trim();
-      const design = db.carpenterDesigns.find((d) => d.id === b.designId) || db.carpenterDesigns[0];
-      if (!cleanCustomer || (!design && !b.designName)) {
-        res.status(400).json({ error: 'Customer name and design or work description are required.' });
+      if (!cleanCustomer) {
+        res.status(400).json({ error: 'Customer name is required.' });
         return;
       }
+      const design = b.designId
+        ? db.carpenterDesigns.find((d) => d.id === b.designId)
+        : undefined;
 
       const validWorkTypes: CarpenterWorkType[] = [
         '2D CNC Cutting',
@@ -2315,20 +2320,93 @@ async function startServer() {
         res.status(404).json({ error: 'Bag order not found.' });
         return;
       }
+      const b = req.body || {};
       const validStatuses = ['Quoted', 'In Production', 'Ready', 'Delivered'];
-      if (req.body?.status && validStatuses.includes(req.body.status)) {
-        order.status = req.body.status;
+      if (b.status && validStatuses.includes(b.status)) {
+        order.status = b.status;
       }
-      const addPayment = Math.max(0, Math.round(Number(req.body?.addPayment) || 0));
+      const prevQty = order.quantity;
+      const prevRate = order.ratePerUnit;
+      if (typeof b.customerName === 'string' && b.customerName.trim()) {
+        order.customerName = b.customerName.trim().slice(0, 120);
+      }
+      if (typeof b.customerPhone === 'string') {
+        order.customerPhone = b.customerPhone.trim().slice(0, 40) || order.customerPhone;
+      }
+      if (typeof b.bagType === 'string' && ['Paper', 'Non-Woven', 'Plastic', 'Cloth'].includes(b.bagType)) {
+        order.bagType = b.bagType as (typeof order.bagType);
+      }
+      if (typeof b.sizeSpec === 'string' && b.sizeSpec.trim()) {
+        order.sizeSpec = b.sizeSpec.trim().slice(0, 60);
+      }
+      if (b.gsm !== undefined && Number(b.gsm) > 0) {
+        order.gsm = Math.round(Number(b.gsm));
+      }
+      if (b.quantity !== undefined && Number(b.quantity) > 0) {
+        order.quantity = Math.max(100, Math.round(Number(b.quantity)));
+      }
+      if (b.ratePerUnit !== undefined && Number(b.ratePerUnit) > 0) {
+        order.ratePerUnit = Math.max(1, Math.round(Number(b.ratePerUnit)));
+      }
+      if (typeof b.deliveryDate === 'string' && b.deliveryDate) {
+        order.deliveryDate = b.deliveryDate;
+      }
+      if (order.quantity !== prevQty || order.ratePerUnit !== prevRate) {
+        order.totalAmount = order.quantity * order.ratePerUnit;
+        order.materialCost = Math.round(order.totalAmount * 0.54);
+        order.laborOverheadCost = Math.round(order.totalAmount * 0.16);
+        order.advancePaid = Math.min(order.advancePaid, order.totalAmount);
+        const job = db.bagJobCards.find((j) => j.orderId === order.id);
+        if (job) {
+          job.customerName = order.customerName;
+          job.plannedQty = order.quantity;
+          job.actualQty = Math.min(job.actualQty, order.quantity);
+          job.dueDate = order.deliveryDate;
+        }
+      } else {
+        const job = db.bagJobCards.find((j) => j.orderId === order.id);
+        if (job) {
+          job.customerName = order.customerName;
+          job.dueDate = order.deliveryDate;
+        }
+      }
+      const addPayment = Math.max(0, Math.round(Number(b.addPayment) || 0));
       if (addPayment > 0) {
         const capped = Math.min(addPayment, Math.max(0, order.totalAmount - order.advancePaid));
         order.advancePaid += capped;
         const unit = db.businessUnits.find((u) => u.id === order.businessUnitId);
         if (unit) unit.bankBalance += capped;
       }
-      appendAudit(req, 'bag_factory', 'UPDATE_BAG_ORDER', `${order.orderNo} (${order.status}, Paid: PKR ${order.advancePaid})`);
+      appendAudit(req, 'bag_factory', 'UPDATE_BAG_ORDER', `${order.orderNo} (${order.status}, Total: PKR ${order.totalAmount}, Paid: PKR ${order.advancePaid})`);
       saveDatabase();
       res.json({ order });
+    }
+  );
+
+  app.delete(
+    '/api/bag-factory/orders/:id',
+    requireAuth,
+    requirePermission('bag_factory', 'edit'),
+    (req: AuthenticatedRequest, res) => {
+      const idx = db.bagOrders.findIndex((o) => o.id === req.params.id);
+      if (idx === -1) {
+        res.status(404).json({ error: 'Bag order not found.' });
+        return;
+      }
+      const [order] = db.bagOrders.splice(idx, 1);
+      const unit = db.businessUnits.find((u) => u.id === order.businessUnitId);
+      if (unit && order.advancePaid > 0) {
+        unit.bankBalance = Math.max(0, unit.bankBalance - order.advancePaid);
+      }
+      db.bagJobCards = db.bagJobCards.filter((j) => j.orderId !== order.id);
+      appendAudit(
+        req,
+        'bag_factory',
+        'DELETE_BAG_ORDER',
+        `${order.orderNo} (${order.customerName}) deleted; PKR ${order.advancePaid} collections reversed`
+      );
+      saveDatabase();
+      res.json({ ok: true });
     }
   );
 
@@ -2491,6 +2569,88 @@ async function startServer() {
         res.status(404).json({ error: 'Carpenter order not found.' });
         return;
       }
+      const b = req.body || {};
+      if (typeof b.customerName === 'string' && b.customerName.trim()) {
+        order.customerName = b.customerName.trim().slice(0, 120);
+      }
+      if (typeof b.customerPhone === 'string' && b.customerPhone.trim()) {
+        order.customerPhone = b.customerPhone.trim().slice(0, 40);
+      }
+      if (typeof b.siteAddress === 'string') {
+        order.siteAddress = b.siteAddress.trim().slice(0, 220) || order.siteAddress;
+      }
+      if (typeof b.workType === 'string' && b.workType.trim()) {
+        order.workType = b.workType.trim() as CarpenterWorkType;
+      }
+      if (typeof b.material === 'string' && b.material.trim()) {
+        order.material = b.material.trim();
+      }
+      if (typeof b.deliveryDate === 'string' && b.deliveryDate) {
+        if (order.orderDate && b.deliveryDate < order.orderDate) {
+          res.status(400).json({ error: 'Delivery date cannot be earlier than order date.' });
+          return;
+        }
+        order.deliveryDate = b.deliveryDate;
+      }
+      const pricingFields = [
+        'measurementUnit',
+        'widthInput',
+        'heightInput',
+        'quantity',
+        'pricingMode',
+        'ratePerUnit',
+        'additionalCharges',
+        'discount',
+        'thicknessMm',
+      ];
+      if (pricingFields.some((k) => b[k] !== undefined)) {
+        const measurementUnit = (['in', 'ft', 'mm', 'cm'].includes(b.measurementUnit)
+          ? b.measurementUnit
+          : order.measurementUnit || 'in') as 'in' | 'ft' | 'mm' | 'cm';
+        const widthInput = Math.max(0.1, Number(b.widthInput ?? order.widthInput ?? order.widthIn) || 36);
+        const heightInput = Math.max(0.1, Number(b.heightInput ?? order.heightInput ?? order.heightIn) || 84);
+        const quantity = Math.max(1, Math.round(Number(b.quantity ?? order.quantity) || 1));
+        const pricingMode: 'Per Sq.ft' | 'Per Piece' =
+          (b.pricingMode ?? order.pricingMode) === 'Per Piece' ? 'Per Piece' : 'Per Sq.ft';
+        const ratePerUnit =
+          Number(b.ratePerUnit ?? order.ratePerUnit) > 0
+            ? Math.round(Number(b.ratePerUnit ?? order.ratePerUnit))
+            : 2000;
+        const additionalCharges = Math.max(
+          0,
+          Math.round(Number(b.additionalCharges ?? order.additionalCharges) || 0)
+        );
+        const discount = Math.max(0, Math.round(Number(b.discount ?? order.discount) || 0));
+        const thicknessMm = Math.max(1, Math.round(Number(b.thicknessMm ?? order.thicknessMm) || 18));
+        const calc = calculateCarpenterOrderPrice({
+          widthIn: widthInput,
+          heightIn: heightInput,
+          measurementUnit,
+          ratePerSqFt: ratePerUnit,
+          ratePerUnit,
+          pricingMode,
+          quantity,
+          additionalCharges,
+          discount,
+        });
+        order.measurementUnit = measurementUnit;
+        order.widthInput = widthInput;
+        order.heightInput = heightInput;
+        order.widthIn = convertToInches(widthInput, measurementUnit);
+        order.heightIn = convertToInches(heightInput, measurementUnit);
+        order.thicknessMm = thicknessMm;
+        order.quantity = quantity;
+        order.pricingMode = pricingMode;
+        order.ratePerUnit = ratePerUnit;
+        order.additionalCharges = additionalCharges;
+        order.discount = discount;
+        order.priceOverrideAmount = undefined;
+        order.priceAdjustmentReason = undefined;
+        order.totalAmount = calc.netAmount;
+        order.materialCost = Math.round(calc.netAmount * 0.44);
+        order.machiningLaborCost = Math.round(calc.netAmount * 0.14);
+        order.paymentStatus = computeOrderPaymentStatus(calc.netAmount, order.advancePaid);
+      }
       const validStatuses: CarpenterOrderStatus[] = [
         'New Order',
         'Design Pending',
@@ -2561,6 +2721,46 @@ async function startServer() {
       );
       saveDatabase();
       res.json({ order });
+    }
+  );
+
+  app.delete(
+    '/api/carpenter/orders/:id',
+    requireAuth,
+    requirePermission('carpenter', 'edit'),
+    (req: AuthenticatedRequest, res) => {
+      const idx = db.carpenterOrders.findIndex((o) => o.id === req.params.id);
+      if (idx === -1) {
+        res.status(404).json({ error: 'Carpenter order not found.' });
+        return;
+      }
+      const [order] = db.carpenterOrders.splice(idx, 1);
+      const linkedPayments = (db.carpenterPayments || []).filter((p) => p.orderId === order.id);
+      const unit = db.businessUnits.find((u) => u.id === order.businessUnitId);
+      for (const p of linkedPayments) {
+        if (unit) {
+          if (p.method === 'Cash') unit.cashInHand = Math.max(0, unit.cashInHand - p.amount);
+          else unit.bankBalance = Math.max(0, unit.bankBalance - p.amount);
+        }
+        const assetAcc = db.accounts.find(
+          (a) => a.id === (p.method === 'Cash' ? 'acc-1001' : 'acc-1002')
+        );
+        const revAcc = db.accounts.find((a) => a.id === 'acc-4001');
+        if (assetAcc) assetAcc.balance = Math.max(0, assetAcc.balance - p.amount);
+        if (revAcc) revAcc.balance = Math.max(0, revAcc.balance - p.amount);
+      }
+      if (Array.isArray(db.carpenterPayments)) {
+        db.carpenterPayments = db.carpenterPayments.filter((p) => p.orderId !== order.id);
+      }
+      db.carpenterJobCards = db.carpenterJobCards.filter((j) => j.orderId !== order.id);
+      appendAudit(
+        req,
+        'carpenter',
+        'DELETE_CARPENTER_ORDER',
+        `${order.orderNo} (${order.customerName}) deleted; ${linkedPayments.length} payment(s) reversed`
+      );
+      saveDatabase();
+      res.json({ ok: true });
     }
   );
 
@@ -3941,6 +4141,27 @@ async function startServer() {
     appendAudit(req, 'customers', 'EDIT_CUSTOMER', `${customer.customerCode || customer.id} ${customer.name}`);
     saveDatabase();
     res.json({ customer });
+  });
+
+  app.delete('/api/customers/:id', requireAuth, (req: AuthenticatedRequest, res) => {
+    if (!['owner', 'manager', 'supervisor', 'accountant', 'agent'].includes(req.effectiveRole!)) {
+      res.status(403).json({ error: 'Permission denied for deleting customers.' });
+      return;
+    }
+    const idx = db.customers.findIndex((c) => c.id === req.params.id);
+    if (idx === -1) {
+      res.status(404).json({ error: 'Customer not found.' });
+      return;
+    }
+    const [removed] = db.customers.splice(idx, 1);
+    appendAudit(
+      req,
+      'customers',
+      'DELETE_CUSTOMER',
+      `${removed.customerCode || removed.id} ${removed.name} (${removed.businessUnitId})`
+    );
+    saveDatabase();
+    res.json({ ok: true });
   });
 
   app.post('/api/suppliers', requireAuth, (req: AuthenticatedRequest, res) => {

@@ -30,9 +30,7 @@ export const CNC_WORK_TYPES: CarpenterWorkType[] = [
 
 export const CNC_ORDER_STATUSES: CarpenterOrderStatus[] = [
   'New Order',
-  'Design Pending',
-  'Design Completed',
-  'Machine Processing',
+  'In Production',
   'Work Completed',
   'Delivered',
   'Payment Pending',
